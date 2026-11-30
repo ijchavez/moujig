@@ -2,4 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MouJig.Core/MouJig.Core.csproj" />
+  </ItemGroup>
 </Project>

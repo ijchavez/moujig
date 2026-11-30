@@ -2,7 +2,7 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-MouJig is at **MJ-H00, version 0.1.0**. The current WinForms shell shows the development stage and closes like a standard Windows application. Both engines are planned.
+MouJig is at **MJ-H01.1, version 0.1.0**. The managed session engine handles start, stop, expiration, and cleanup. The WinForms shell still shows its bootstrap status. Both native modes and UI wiring remain planned. See the [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
 
 ## Planned features
 

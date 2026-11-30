@@ -1,6 +1,6 @@
 # Product requirements
 
-These requirements describe planned product behavior. The [roadmap](ROADMAP.md) maps them to milestones. H00 acceptance concerns the development shell, repository setup, architecture checks, documentation, and CI configuration.
+The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle and leaves native behavior and UI wiring for later milestones. See the [managed session lifecycle](SESSION_LIFECYCLE.md).
 
 ## Functional requirements
 
@@ -22,6 +22,15 @@ These requirements describe planned product behavior. The [roadmap](ROADMAP.md) 
 | RF-14 | Release resources on stop or close, with no MouJig process remaining after Exit. | MJ-H01, MJ-H03 |
 | RF-15 | Enforce a single instance with the intended Windows session scope. | MJ-H02, MJ-H03 |
 | RF-16 | Restore normal system behavior on session end by releasing requests owned by MouJig. | MJ-H01, MJ-H03 |
+
+## Managed evidence in MJ-H01.1
+
+| Requirements | Evidence |
+| --- | --- |
+| RF-01, RF-06 | Explicit start and stop, one active session, monotonic elapsed time, and optional automatic expiration. |
+| RF-14, RF-16 | Cancellation drains strategy work before cleanup completes. Engine tests verify release through test doubles. Native restoration and process Exit require later evidence. |
+| RNF-05, RNF-06 | The engine awaits work and cleanup without blocking waits or overlapping sessions. UI responsiveness and native resource counts remain pending. |
+| RNF-08, RNF-09 | Immutable options validate mode and duration. Startup, work, and cleanup failures are observable, with restart allowed only after successful release. |
 
 ## Non-functional requirements
 

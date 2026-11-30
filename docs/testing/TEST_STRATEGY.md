@@ -15,6 +15,12 @@ The future framework will be open source, use C#, and live in a separate E2E tes
 
 Run graphical E2E tests locally on demand. Development CI excludes automatic graphical E2E execution. E2E uses existing developer or QA workstations without dedicated infrastructure or self-hosted runners. Automation dependencies stay in the test project and out of the distributed product. H00.1 records this decision as documentation only.
 
+## MJ-H01.1 verification
+
+- The existing architecture tests still verify project and WinForms boundaries. The managed session suite tests Core configuration and Application lifecycle through strategy doubles. No native calls, desktop fixtures, or E2E automation run in development CI.
+- The session tests cover start and stop races, expiration, cleanup after partial startup, work and cleanup failures, safe restart, and the absence of work after stop. `FakeTimeProvider` drives virtual time. Completion signals control interleavings, and timeouts serve only as deadlock guards.
+- See the [session lifecycle contract](../architecture/SESSION_LIFECYCLE.md) for the documented transition and recovery semantics.
+
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |

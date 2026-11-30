@@ -3,8 +3,9 @@
 | Milestone | Scope | Evidence before progression |
 | --- | --- | --- |
 | MJ-H00 — Project Bootstrap | Architecture, solution, shell, public documentation, CI configuration and meaningful architecture checks. | Review the local [delivery report](../delivery/mj-h00/DELIVERY_REPORT.md) and validation evidence. |
-| MJ-H00.1 — Repository Baseline & Bootstrap Closure | Baseline and publication checks. Document quality engineering ownership and the future E2E approach. | Review the [closure report](../delivery/mj-h00-1/DELIVERY_REPORT.md) and obtain approval for the initial publication. |
+| MJ-H00.1 — Repository Baseline & Bootstrap Closure | Baseline and publication checks. Document quality engineering ownership and the future E2E approach. | Review the [closure report](../delivery/mj-h00-1/DELIVERY_REPORT.md) and review the [verified baseline CI](https://github.com/ijchavez/moujig/actions/runs/46481676634). |
 | MJ-H01 — Core Engine | Mouse Jiggler and Keep Awake engines, strategies, contracts, session lifecycle and unit tests. | Resolve native API choices in ADRs and verify independent lifecycle and cleanup. |
+| MJ-H01.1 — Managed Session Engine | Session model, strategy contract, orchestration, cancellation, deadline and cleanup. | Review the [lifecycle contract](SESSION_LIFECYCLE.md) and managed tests. Native strategy integration remains a separate milestone. |
 | MJ-H02 — Desktop Experience | WinForms UI, system tray, preferences, controls, keyboard access and manual composition. | Verify the intended user journeys, accessibility and explicit Exit. |
 | MJ-H03 — Reliability & QA | Integration, concurrency, security and long-run performance testing on Windows. | Record 8- and 24-hour results, CPU and memory evidence, and Windows scenario coverage. |
 | MJ-H04 — Packaging & Distribution | Self-contained Windows x64 build, portable packaging, single-file evaluation and SHA-256 checksums. | Validate the artifact on a clean machine and document its contents. |
