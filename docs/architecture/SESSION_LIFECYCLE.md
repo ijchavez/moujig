@@ -1,6 +1,6 @@
 # Managed session lifecycle
 
-The managed engine handles one session and one mode at a time. Mouse Jiggler and Keep Awake have separate strategy slots. Application owns their lifecycle, while adapters own the resources they acquire. MJ-H01.2 implements the Keep Awake strategy. The WinForms shell has no engine wiring.
+The managed engine handles one session and one mode at a time. Mouse Jiggler and Keep Awake have separate strategy slots. Application owns their lifecycle, while adapters own the resources they acquire. Both strategy components are implemented. The WinForms shell has no engine wiring.
 
 | State | Entry | Exit |
 | --- | --- | --- |
@@ -25,6 +25,12 @@ Use one `KeepAwakeStrategy` instance per engine and let the engine call Start, R
 
 `RunAsync` waits on the cancellation token without polling, generating input, or calling Windows. When Stop or the deadline wins, the engine drains the wait. `StopAsync` queues cleanup on the thread pool. It clears each acquired count in reverse order and attempts to close the handle even if a clear fails. Cleanup failures reach the caller and keep the engine faulted with the session slot retained. A subsequent Stop surfaces the same cleanup failure. See the [Windows API decision](../adr/ADR-004-native-windows-integration.md).
 
-A one-shot `Task.Delay` fits a single session deadline. `PeriodicTimer` would add a tick loop with no current caller. The engine uses `StopAsync` for coordinated cleanup and fault reporting. An adapter can use `IAsyncDisposable` internally when it owns asynchronous resources.
-
 Traces to RF-01, RF-05, RF-06, RF-07, RF-14, RF-16, RNF-05, RNF-06, RNF-08, and RNF-09. Component tests verify the lifecycle with doubles. Windows power behavior and UI responsiveness require separate validation.
+
+## Mouse Jiggler strategy
+
+Use one `MouseJigglerStrategy` instance per engine. Start validates the mode and observes cancellation. The strategy owns immutable options and arms no timer or native work during Start. Run waits the full first interval and begins each subsequent delay after the previous attempt finishes. A worker performs each attempt synchronously with cancellation checks, so missed intervals never accumulate into a batch.
+
+An attempt can request one small horizontal relative movement after sampling the console session, input desktop, recent activity, and geometry. A blocked or unknown safety check skips the attempt. Zero insertion or an unexpected event count ends Run with a fault visible in `Snapshot.Failure`. The engine cancels and waits for Run and its in-flight call before strategy Stop. The delay ends with cancellation, and the adapter owns no desktop handles or restorable pointer state. After successful engine Stop, the strategy makes no further native calls for that session. Windows may still deliver an event it already accepted. See the [Windows API decision](../adr/ADR-004-native-windows-integration.md#mouse-jiggler-decision).
+
+Traces to RF-01, RF-02, RF-03, RF-05, RF-06, RF-14, RF-16, RNF-05, RNF-06, RNF-08, RNF-09, RNF-10, RNF-11, RNF-14, and RNF-15. Doubles exercise motion and cleanup decisions. Real interactive behavior remains pending.
