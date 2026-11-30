@@ -82,15 +82,19 @@ La revisión técnica preliminar fue favorable. El propietario confirmó **2026*
 | Cinco pruebas de arquitectura | PASS | Reejecución desde el build Release aislado, con 5 aprobadas, 0 fallidas y 0 omitidas. El control TRX corroboró `total 5, executed 5, passed 5, failed 0`. El resultado nuevo quedó en `TestResults/mj-h00-1-final/moujig.trx`. |
 | Smoke de apertura y cierre | PASS | Evidencia local de H00.1. El shell aislado abrió `MouJig 0.1.0`, recibió la solicitud estándar de cierre y terminó con código 0, sin procesos de ese ejecutable. |
 | Validación visual | Inconclusa | La captura de H00.1 no confirmó el contenido de la ventana. El resultado del smoke verifica el ciclo de vida del shell. |
-| Inventario y staging de ensayo | PASS | Se revisaron los 43 archivos versionables y el diff de un índice temporal. Sin binarios, diagnósticos de whitespace ni coincidencias en el escaneo de secretos, correos y rutas privadas. El índice real sigue vacío. Se revisará el contenido exacto del staging antes del commit autorizado. |
+| Inventario y staging de ensayo | PASS | Se revisaron los 43 archivos versionables y el diff de un índice temporal. Sin binarios, diagnósticos de whitespace ni coincidencias en el escaneo de secretos, correos y rutas privadas. Durante el ensayo se mantuvo vacío el índice real. Antes del commit inicial también se comprobó el índice real con `git diff --cached --check` y un escaneo focalizado del contenido staged. |
 
 Se documentó en la [estrategia de QA](../../testing/TEST_STRATEGY.md) y el [roadmap](../../architecture/ROADMAP.md) que los desarrolladores son responsables de los tests de unidad, arquitectura e integración de componentes. El propietario diseña e implementa el futuro framework E2E open source en C#. Sus pruebas tendrán un proyecto independiente y priorizarán la caja negra sobre el ejecutable. FlaUI y xUnit quedan como candidatos para un POC. La ejecución gráfica será local y bajo demanda. La CI automática de desarrollo, la infraestructura dedicada, los runners self-hosted y la distribución del producto quedan fuera del alcance E2E. La implementación por Codex requiere autorización específica. El cambio de H00.1 fue documental.
 
 | Entrega Git y CI | Estado | Evidencia |
 | --- | --- | --- |
-| Commit inicial | Autorizado | El inventario se revisa antes de crear el commit. El SHA se registra después, junto con el estado de publicación. |
+| Commit inicial | PASS | `d6a305166b1409061be887379946721d8d4b4d57` en `main`, con el mensaje autorizado y los 43 archivos del árbol revisado. |
 | Estado de `main` en preflight | PASS | `HEAD` apuntaba a `refs/heads/main`. El índice estaba vacío y Git confirmó 0 commits antes de preparar el baseline. |
 | `origin` y primer push | BLOCKED_REMOTE | `origin` configurado. GitHub devolvió HTTP 404. El push requiere verificar visibilidad pública y ausencia de referencias remotas. |
 | GitHub Actions y URL del workflow run | NOT_EXECUTED | Sin run, URL ni TRX remoto. Los resultados de pruebas citados son locales. |
 
 La licencia y la autoría ya están verificadas localmente. La publicación y CI quedan pendientes de la comprobación del remoto.
+
+Tras el aviso de creación del repositorio, se repitió la comprobación sin caché. La página y la API devolvieron HTTP 404. El endpoint Git de MouJig devolvió HTTP 401, mientras que un repositorio público de control respondió HTTP 200. `git ls-remote --symref origin` no pudo listar referencias sin credenciales. La visibilidad pública y la ausencia de referencias siguen sin confirmarse. [Repositorio indicado](https://github.com/ijchavez/moujig).
+
+El SHA del bootstrap se preserva como padre del commit documental. Se comprobaron los hashes del build aislado y del TRX original.
