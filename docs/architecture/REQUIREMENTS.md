@@ -1,6 +1,6 @@
 # Product requirements
 
-The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle and leaves native behavior and UI wiring for later milestones. See the [managed session lifecycle](SESSION_LIFECYCLE.md).
+The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle. MJ-H01.2 adds the Windows Keep Awake component. Desktop wiring remains planned. See the [session lifecycle](SESSION_LIFECYCLE.md).
 
 ## Functional requirements
 
@@ -12,7 +12,7 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 impl
 | RF-04 | Minimize to the system tray with an explicit Exit action. | MJ-H02 |
 | RF-05 | Avoid interfering with active use of the computer. | MJ-H01, MJ-H03 |
 | RF-06 | Configure a maximum session duration. | MJ-H01, MJ-H02 |
-| RF-07 | Use Keep Awake independently, with optional display retention. | MJ-H01, MJ-H02 |
+| RF-07 | Use Keep Awake independently, with optional display retention. | MJ-H01.2, MJ-H02 |
 | RF-08 | Persist preferences locally. | MJ-H02 |
 | RF-09 | Configure a keyboard shortcut. | MJ-H02 |
 | RF-10 | Offer optional Windows startup, disabled by default. Sessions still require explicit activation. | MJ-H02 |
@@ -31,6 +31,15 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 impl
 | RF-14, RF-16 | Cancellation drains strategy work before cleanup completes. Engine tests verify release through test doubles. Native restoration and process Exit require later evidence. |
 | RNF-05, RNF-06 | The engine awaits work and cleanup without blocking waits or overlapping sessions. UI responsiveness and native resource counts remain pending. |
 | RNF-08, RNF-09 | Immutable options validate mode and duration. Startup, work, and cleanup failures are observable, with restart allowed only after successful release. |
+
+## Keep Awake component evidence in MJ-H01.2
+
+| Requirements | Evidence |
+| --- | --- |
+| RF-05, RF-07 | The strategy always requests idle sleep prevention and optionally requests display retention. Tests verify which operations it calls. The Windows adapter imports only power request and handle APIs. |
+| RF-06, RF-14, RF-16 | Stop and expiration drain work before clearing acquired counts and closing the owned handle. Doubles verify partial acquisition and repeated sessions. Windows power behavior and desktop Exit still require validation. |
+| RNF-05, RNF-06, RNF-08, RNF-09 | Start and Stop queue synchronous interop. Configuration is immutable and the boolean display option keeps system prevention mandatory. Tests cover configuration rejection, cancellation, and release diagnostics. |
+| RNF-14, RNF-15 | The binding calls desktop Windows APIs with no elevation mechanism and uses the .NET runtime without new packages. A controlled standard-user run remains pending. |
 
 ## Non-functional requirements
 
