@@ -13,7 +13,7 @@ Developers own unit testing, architecture testing, and component integration tes
 
 The future framework will be open source, use C#, and live in a separate E2E test project. FlaUI and xUnit are candidates for a later proof of concept. Prioritize black-box tests against the built product executable. Developers should design for testability and give controls stable accessible names and keyboard-operable behavior.
 
-Run graphical E2E tests locally on demand. Development CI excludes automatic graphical E2E execution. E2E uses existing developer or QA workstations without dedicated infrastructure or self-hosted runners. Automation dependencies stay in the test project and out of the distributed product. H00.1 records this decision as documentation only.
+Framework implementation is deferred until functional development is complete. Run graphical E2E tests locally on demand. Development CI excludes automatic graphical E2E execution. E2E uses existing developer or QA workstations without dedicated infrastructure or self-hosted runners. Automation dependencies stay in the test project and out of the distributed product. H00.1 records this decision as documentation only.
 
 ## MJ-H01.1 verification
 
@@ -28,15 +28,46 @@ Run graphical E2E tests locally on demand. Development CI excludes automatic gra
 - Component tests compose Keep Awake with `SessionEngine`. They cover Stop during acquisition, virtual-time expiration, repeated sessions, throwing cancellation callbacks, and the engine's response to a close error. Reflection checks the adapter's actual P/Invoke entry points and verifies that the inner assemblies contain none. A layout test validates the managed size and offsets of `REASON_CONTEXT`.
 - The automated suite makes no real power requests. Native marshalling at the Windows boundary, power policy effects, standard-user behavior, and Windows shutdown still need controlled validation.
 
-### Owner-approved Windows check
+## MJ-H01.3 verification
 
-1. Use a Windows 11 x64 test machine with a standard-user session, record the OS build and power source, and inspect existing settings with `powercfg /a` and `powercfg /requests`. Use a separate diagnostic console if inspecting requests requires elevation. Keep the test program under the standard account.
-2. From the checkout root, create a temporary `net10.0-windows` console project under the ignored `artifacts/` directory. Reference `src/MouJig.Infrastructure.Windows/MouJig.Infrastructure.Windows.csproj` and use the following `Program.cs`. This program issues real requests when run.
+- Preserve the 49 H01.2 cases. Mouse Jiggler component tests use operation doubles and a clock backed by `FakeTimeProvider`. They cover delayed work, cancellation before and during an operation, expiration, restart, independence from Keep Awake, activity checks, desktop changes, monitor and clipping bounds, and short or invalid insertion counts.
+- The production packet builder is tested without invoking Windows. Tests check the `INPUT` union size and offsets and verify that relative motion is the sole flag, with no wheel, mouse button, or keyboard event. Reflection verifies the original four Keep Awake imports, the dedicated mouse allowlist, and the absence of additional imports in the Windows adapter or the inner assemblies.
+- Automatic CI issues no power requests and inserts no input. The suite verifies managed behavior and interop structure. Pointer transformations, standard-user desktop queries, security boundaries, and power policy behavior require controlled checks.
+
+## Owner-approved Windows check
+
+Run each scenario only with explicit owner authorization, before functional Desktop integration. Use a dedicated interactive Windows 11 x64 test environment and sign in at the physical console as a standard user. Save work before testing lock, session switches, Sleep, or shutdown. Record the tested commit, Windows build, device, power source, monitor layout, DPI scales, pointer settings, and observed results.
+
+1. From the checkout root, prepare a temporary console host in the ignored `artifacts/` directory.
+
+   ```powershell
+   dotnet new console --output artifacts/native-engine-check --framework net10.0 --no-restore
+   $checkProject = 'artifacts/native-engine-check/native-engine-check.csproj'
+   (Get-Content -LiteralPath $checkProject -Raw).Replace(
+       '<TargetFramework>net10.0</TargetFramework>', '<TargetFramework>net10.0-windows</TargetFramework>') |
+       Set-Content -LiteralPath $checkProject
+   dotnet add $checkProject reference src/MouJig.Infrastructure.Windows/MouJig.Infrastructure.Windows.csproj
+   ```
+
+2. Replace the host's `Program.cs` with the following code. Building the host has no native side effects. Running it starts one explicitly selected native session.
 
    ```csharp
    using MouJig.Application;
    using MouJig.Core;
    using MouJig.Infrastructure.Windows;
+
+   SessionMode mode = args switch
+   {
+       ["mouse"] => SessionMode.MouseJiggler,
+       ["power"] or ["power", "--display"] => SessionMode.KeepAwake,
+       _ => throw new ArgumentException("Choose mouse, power, or power --display.")
+   };
+   var duration = TimeSpan.FromMinutes(2);
+   var engine = new SessionEngine(new Dictionary<SessionMode, ISessionStrategy>
+   {
+       [SessionMode.KeepAwake] = new KeepAwakeStrategy(new KeepAwakeOptions(args.Contains("--display"))),
+       [SessionMode.MouseJiggler] = new MouseJigglerStrategy(new MouseJigglerOptions())
+   });
 
    var interrupt = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
    Console.CancelKeyPress += (_, signal) =>
@@ -45,22 +76,19 @@ Run graphical E2E tests locally on demand. Development CI excludes automatic gra
        interrupt.TrySetResult();
    };
 
-   var duration = TimeSpan.FromMinutes(2);
-   var strategy = new KeepAwakeStrategy(new KeepAwakeOptions(args.Contains("--display")));
-   var engine = new SessionEngine(new Dictionary<SessionMode, ISessionStrategy>
-   {
-       [SessionMode.KeepAwake] = strategy
-   });
-
    try
    {
-       if (!await engine.StartAsync(new SessionOptions(SessionMode.KeepAwake, duration)))
+       if (!await engine.StartAsync(new SessionOptions(mode, duration)))
        {
-           throw new InvalidOperationException("Keep Awake did not start.");
+           throw new InvalidOperationException("The session did not start.");
        }
 
-       Console.WriteLine("Keep Awake active. Press Ctrl+C to stop early.");
-       await Task.WhenAny(Task.Delay(duration), interrupt.Task);
+       Console.WriteLine($"{mode} active for at most {duration.TotalSeconds} seconds. Press Ctrl+C to stop early.");
+       if (await Task.WhenAny(Task.Delay(duration + TimeSpan.FromSeconds(2)), interrupt.Task) != interrupt.Task
+           && engine.Snapshot.State != SessionState.Stopped)
+       {
+           throw new InvalidOperationException("The session did not stop successfully at its deadline.");
+       }
    }
    finally
    {
@@ -69,18 +97,30 @@ Run graphical E2E tests locally on demand. Development CI excludes automatic gra
    }
    ```
 
-3. Run the temporary project once without arguments and once with `-- --display`. While each session is active, use `powercfg /requests` to check the test process and the `MouJig Keep Awake session` reason under `SYSTEM`, and under `DISPLAY` only for the second run. Stop one run with Ctrl+C and let the other reach its deadline. Compare requests before, during, and after each run. Confirm that the test process exits and its entries disappear. Record any native errors or policy overrides.
-4. Also observe idle timeout with settings and a session duration that allow the comparison. Exercise explicit Sleep, console lock, and shutdown separately after saving work. Use Modern Standby on battery and AC where available. Record observed behavior and release separately for each configuration. Maintain a finite session duration and leave Windows power policies and other applications' requests untouched.
+3. Run `dotnet build $checkProject -c Release` from the checkout. Use `dotnet run --project $checkProject -c Release --no-build -- mouse` for Mouse Jiggler. Use `-- power` and `-- power --display` for the two Keep Awake runs. Test one mode at a time. Compare observations before, during, and after each run. Stop one run of each mode with Ctrl+C and let another reach its deadline. Confirm the host exits and record its final snapshot and any faults.
 
-Run these checks only with explicit owner authorization, outside automated CI. [Powercfg diagnostics](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options#requests) · [Windows power limitations](../adr/ADR-004-native-windows-integration.md#windows-limits)
+### Keep Awake scenarios
+
+1. Record `powercfg /a` and `powercfg /requests` at baseline. Use a separate diagnostic console if inspecting requests requires elevation. Keep the test host under the standard account.
+2. During each run, verify the test process and the `MouJig Keep Awake session` reason under `SYSTEM`. Verify `DISPLAY` exists for the run with `--display`. After each run, check that the test process's entries disappear. Confirm that a Keep Awake session produces no cursor motion.
+3. Observe idle timeout with settings and a finite test duration that allow the comparison. Exercise explicit Sleep, console lock, and shutdown in separate runs. Compare AC and Modern Standby on battery where available. Record whether explicit Sleep removes the requests and separate Windows power policy from what the strategy requests. Leave Windows power policies and other applications' requests untouched. [Powercfg diagnostics](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options#requests) · [Windows power limitations](../adr/ADR-004-native-windows-integration.md#windows-limits)
+
+### Mouse Jiggler scenarios
+
+1. Focus a harmless test window, release mouse buttons, and place the pointer well inside a monitor. Observe the first attempt after the default 30-second delay. Observe subsequent eligible attempts and record direction and actual screen displacement using a passive observation method such as a camera or a capture that includes the cursor. Compare observations with the 2-pixel nominal request and check for cursor motion only. Compare `powercfg /requests` with baseline.
+2. Repeat with ordinary movement or typing near an interval, then with mouse capture or a drag in the test window. Confirm that these interactions suppress the attempt when detected. Observe the next eligible idle interval and note any interaction the heuristic misses.
+3. Test the left and right edges and monitor gaps, including a secondary monitor left of or above the primary, mixed scaling, and a display topology change between attempts. Compare pointer acceleration enabled and disabled where feasible and record the settings. Note skips, drift, clipping, and boundary anomalies. Restore the test environment's original settings.
+4. In separate runs, span an interval during console lock, a user switch, or a disconnected or remote session. On the test machine, observe Windows handling of an elevated foreground or a secure consent desktop while the host remains standard user. Record visible motion and any insertion fault. An interval without visible motion can also be an accepted event with no measurable displacement. Leave protected desktops and permissions under Windows control.
+5. Keep the test window visible and observe for at least one further interval after Stop and expiration. Record any motion and the final position. Stop submits no restoration. If motion coincides with Stop, record its timing because Windows may deliver a previously accepted event after the stop signal.
+
+Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-windows-integration.md#mouse-jiggler-decision) describes the desktop and activity probes.
 
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |
 | --- | --- | --- |
-| Unit | Extend session and cancellation tests to native cursor operations using doubles. Verify timing, interleavings, and error handling. | After MJ-H01.2 |
 | Architecture | Expand dependency checks for evaluated imports if introduced. Keep WinForms and native entry points outside the inner modules. Review direct and transitive production dependencies. | MJ-H01 onward |
-| Integration | Validate shared cursor position, monitor coordinates and edges, session changes, native failure reporting, request acquisition and release, and user sleep, lock and shutdown behavior. Start on Windows 11 x64 under a standard account. | MJ-H03 |
+| Integration | Repeat controlled native scenarios with the functional desktop application and broaden Windows configuration coverage. Verify native failure reporting, request acquisition and release, and user sleep, lock and shutdown behavior. | MJ-H03 |
 | UI | Check the default stopped state, start and stop, elapsed time, tray, explicit Exit, keyboard navigation, screen readers, scaling and mixed DPI. Select an automation tool only after controls and acceptance flows stabilize. | MJ-H02, MJ-H03 |
 | Reliability | Run repeated and concurrent transitions, stop during waiting or an operation in flight, inject failures before and after resource acquisition, and verify cleanup on Exit. Run 8- and 24-hour soak sessions. | MJ-H03 |
 | Performance | Measure CPU and memory for stopped state and each mode on a recorded machine. Report CPU normalization, interval, desktop setup, working set and private bytes, and resource counts. Evaluate the 1% CPU and aspirational 50 MB RAM targets using the observed data. | MJ-H03 |

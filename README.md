@@ -2,11 +2,10 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-MouJig is at **MJ-H01.2, version 0.1.0**. The managed session engine handles start, stop, expiration, and cleanup. The Windows Keep Awake strategy requests prevention of idle sleep and can optionally keep the display on without moving the cursor. The WinForms shell still shows its bootstrap status. See the [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md) and [Windows API decision](docs/adr/ADR-004-native-windows-integration.md).
+MouJig is at **MJ-H01.3, version 0.1.0**. The managed session engine coordinates two Windows strategies. Mouse Jiggler requests small horizontal cursor movements after checking for inactivity. Keep Awake requests prevention of idle sleep and can optionally keep the display on. The WinForms shell still shows its bootstrap status and has no controls for either engine. See the [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md) and [Windows API decision](docs/adr/ADR-004-native-windows-integration.md).
 
 ## Planned features
 
-- **Mouse Jiggler** generates small, explicitly authorized cursor movements through supported Windows APIs.
 - Sessions start stopped. Desktop controls for mode and duration, local preferences, keyboard shortcuts, and optional startup are planned. Windows startup will default to off.
 
 Windows 11 x64 is the initial validation platform. Windows 10 compatibility will be reviewed against Microsoft's supported configurations. MouJig makes no claim about presence or availability in other applications. Use it in accordance with applicable workplace, device, and security policies. See the [product vision](docs/architecture/PRODUCT_VISION.md) and [roadmap through 1.0.0](docs/architecture/ROADMAP.md).
@@ -29,7 +28,7 @@ dotnet run --project src/MouJig.Desktop/MouJig.Desktop.csproj --configuration Re
 
 If the shell cannot find `dotnet`, invoke the installed x64 CLI with `& 'C:\Program Files\dotnet\dotnet.exe'` in place of `dotnet`. The first restore may access NuGet for test packages. See the [.NET 10 SDK downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 
-Development tests use doubles for Windows power operations. A real power request needs a separate, owner-approved run. See the [test strategy](docs/testing/TEST_STRATEGY.md).
+Development tests use doubles for Windows input and power operations and check the native signatures structurally. Both engines still await a [controlled Windows run authorized by the owner](docs/testing/TEST_STRATEGY.md#owner-approved-windows-check).
 
 ## Privacy and licensing
 

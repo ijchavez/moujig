@@ -1,6 +1,6 @@
 # Product requirements
 
-The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle. MJ-H01.2 adds the Windows Keep Awake component. Desktop wiring remains planned. See the [session lifecycle](SESSION_LIFECYCLE.md).
+The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle. MJ-H01.2 and MJ-H01.3 add the Windows Keep Awake and Mouse Jiggler components. Desktop wiring remains planned. See the [session lifecycle](SESSION_LIFECYCLE.md).
 
 ## Functional requirements
 
@@ -40,6 +40,16 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 impl
 | RF-06, RF-14, RF-16 | Stop and expiration drain work before clearing acquired counts and closing the owned handle. Doubles verify partial acquisition and repeated sessions. Windows power behavior and desktop Exit still require validation. |
 | RNF-05, RNF-06, RNF-08, RNF-09 | Start and Stop queue synchronous interop. Configuration is immutable and the boolean display option keeps system prevention mandatory. Tests cover configuration rejection, cancellation, and release diagnostics. |
 | RNF-14, RNF-15 | The binding calls desktop Windows APIs with no elevation mechanism and uses the .NET runtime without new packages. A controlled standard-user run remains pending. |
+
+## Mouse Jiggler component evidence in MJ-H01.3
+
+| Requirements | Evidence |
+| --- | --- |
+| RF-01, RF-06, RF-14, RF-16 | Tests start explicitly, cancel pending waits, drain an in-flight call and reach the engine deadline. A successful Stop leaves no further adapter calls. Mouse Jiggler holds no power request or cursor position to restore. Desktop Exit and native event delivery await controlled checks. |
+| RF-02, RF-03, RNF-08 | Immutable options validate the interval and nominal displacement. Defaults are 30 seconds and 2 pixels. Tests verify the inclusive bounds and the interval using virtual time. |
+| RF-05, RNF-10, RNF-11 | Probes for activity, desktop, and movement bounds can suppress a tick. Doubles cover activity changes, negative coordinates, monitor boundaries, and cursor confinement. Hardware validation still covers real displacement, races and mixed-DPI behavior. |
+| RNF-05, RNF-06, RNF-09 | The strategy waits asynchronously and runs a single synchronous attempt on a worker at a time. Unknown safety data suppresses an attempt. Insertion count errors fault the session and are visible in its snapshot. |
+| RNF-07, RNF-14, RNF-15 | Approved imports are checked structurally. The component runs offline with no new packages or elevation mechanism. Standard-user behavior still requires a controlled run. |
 
 ## Non-functional requirements
 

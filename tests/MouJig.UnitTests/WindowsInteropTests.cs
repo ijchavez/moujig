@@ -15,11 +15,53 @@ public sealed class WindowsInteropTests
         Assert.Empty(GetNativeImports(typeof(SessionOptions).Assembly));
         Assert.Empty(GetNativeImports(typeof(SessionEngine).Assembly));
 
-        DllImportAttribute[] imports = GetNativeImports(typeof(KeepAwakeStrategy).Assembly);
+        DllImportAttribute[] imports = GetNativeImports(typeof(NativePowerRequests));
         Assert.All(imports, import => Assert.Equal("kernel32.dll", import.Value));
         Assert.Equal(
             ["CloseHandle", "PowerClearRequest", "PowerCreateRequest", "PowerSetRequest"],
             imports.Select(import => import.EntryPoint).Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void MouseJigglerImportsOnlyApprovedDesktopActivityAndMotionFunctions()
+    {
+        Assert.Equal(
+            [
+                "kernel32.dll!GetCurrentThreadId", "kernel32.dll!GetTickCount",
+                "kernel32.dll!ProcessIdToSessionId", "kernel32.dll!WTSGetActiveConsoleSessionId",
+                "user32.dll!GetClipCursor", "user32.dll!GetCursorPos", "user32.dll!GetGUIThreadInfo",
+                "user32.dll!GetLastInputInfo", "user32.dll!GetThreadDesktop", "user32.dll!GetUserObjectInformationW",
+                "user32.dll!MonitorFromPoint", "user32.dll!SendInput"
+            ],
+            GetNativeImports(typeof(NativeMouseInput))
+                .Select(import => $"{import.Value}!{import.EntryPoint}").Order(StringComparer.Ordinal));
+
+        Assembly windows = typeof(MouseJigglerStrategy).Assembly;
+        Assert.Empty(windows.GetTypes()
+            .Where(type => type != typeof(NativeMouseInput) && type != typeof(NativePowerRequests))
+            .SelectMany(GetNativeImports));
+    }
+
+    [Fact]
+    public void HorizontalMoveUsesTheNativeInputUnionAndOnlyTheMoveFlag()
+    {
+        Assert.Equal(8, Marshal.SizeOf<CursorPoint>());
+        Assert.Equal(16, Marshal.SizeOf<ScreenRectangle>());
+        Assert.Equal(IntPtr.Size == 8 ? 40 : 28, Marshal.SizeOf<NativeMouseInput.Input>());
+        Assert.Equal(IntPtr.Size, Marshal.OffsetOf<NativeMouseInput.Input>(nameof(NativeMouseInput.Input.Data)).ToInt32());
+        Assert.Equal(0, Marshal.OffsetOf<NativeMouseInput.InputData>(nameof(NativeMouseInput.InputData.Mouse)).ToInt32());
+        Assert.Equal(IntPtr.Size == 8 ? 32 : 24, Marshal.SizeOf<NativeMouseInput.MouseInput>());
+        Assert.Equal(IntPtr.Size == 8 ? 24 : 20,
+            Marshal.OffsetOf<NativeMouseInput.MouseInput>(nameof(NativeMouseInput.MouseInput.ExtraInfo)).ToInt32());
+
+        NativeMouseInput.Input input = NativeMouseInput.CreateHorizontalMove(-2);
+        Assert.Equal(0u, input.Type);
+        Assert.Equal(-2, input.Data.Mouse.X);
+        Assert.Equal(0, input.Data.Mouse.Y);
+        Assert.Equal(0u, input.Data.Mouse.MouseData);
+        Assert.Equal(1u, input.Data.Mouse.Flags);
+        Assert.Equal(0u, input.Data.Mouse.Time);
+        Assert.Equal((nuint)0, input.Data.Mouse.ExtraInfo);
     }
 
     [Fact]
@@ -32,8 +74,11 @@ public sealed class WindowsInteropTests
             Marshal.OffsetOf<NativePowerRequests.DetailedReason>(nameof(NativePowerRequests.DetailedReason.ReasonStrings)).ToInt32());
     }
 
-    private static DllImportAttribute[] GetNativeImports(Assembly assembly) => assembly.GetTypes()
-        .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly))
+    private static IEnumerable<DllImportAttribute> GetNativeImports(Assembly assembly) => assembly.GetTypes()
+        .SelectMany(GetNativeImports);
+
+    private static DllImportAttribute[] GetNativeImports(Type type) => type
+        .GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly)
         .Select(method => method.GetCustomAttribute<DllImportAttribute>())
         .OfType<DllImportAttribute>()
         .ToArray();
