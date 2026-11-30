@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MouJig.Application/MouJig.Application.csproj" />
+    <Project Path="src/MouJig.Core/MouJig.Core.csproj" />
+    <Project Path="src/MouJig.Desktop/MouJig.Desktop.csproj" />
+    <Project Path="src/MouJig.Infrastructure.Windows/MouJig.Infrastructure.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MouJig.UnitTests/MouJig.UnitTests.csproj" />
+  </Folder>
+</Solution>
