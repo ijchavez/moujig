@@ -1,6 +1,6 @@
 # Managed session lifecycle
 
-MJ-H01.1 implements a managed component for one session and one mode at a time. Mouse Jiggler and Keep Awake have separate strategy slots. Application owns their lifecycle, while adapters own the resources they acquire. The WinForms shell has no engine wiring.
+The managed engine handles one session and one mode at a time. Mouse Jiggler and Keep Awake have separate strategy slots. Application owns their lifecycle, while adapters own the resources they acquire. MJ-H01.2 implements the Keep Awake strategy. The WinForms shell has no engine wiring.
 
 | State | Entry | Exit |
 | --- | --- | --- |
@@ -17,8 +17,14 @@ MJ-H01.1 implements a managed component for one session and one mode at a time. 
 - **Strategy** implements startup, cancellable work, and one cleanup attempt per accepted session. Cleanup must handle partial startup and complete only after releasing acquired resources. Startup and work return tasks that represent all their owned work. They must return promptly and may use asynchronous continuations on different threads. Cooperative cancellation should use the supplied token. A strategy that ignores cancellation keeps the engine in Stopping until its work settles.
 - **Time** starts when Running is entered and freezes when Stopping is entered. Elapsed time uses monotonic timestamps. A one-shot delay requests a cooperative stop at the deadline and is canceled when the session ends. Startup and cleanup time are excluded. An expired session can remain Stopping while work drains. Calendar time never controls the deadline.
 
-The engine uses a short lock for state changes and runs strategy calls and cancellation callbacks outside that lock. This protects the single session and allows concurrent Start and Stop to reach a predictable result. There is no polling timer or synthetic input. Native cleanup and any required thread affinity belong to a later adapter.
+The engine uses a short lock for state changes and runs strategy calls and cancellation callbacks outside that lock. A Stop can arrive between the final stop check and the invocation of `RunAsync`. Cancellation is cooperative. Stop waits for the phase task and the callbacks it starts before cleanup. No strategy work can continue after successful Stop when the strategy represents all of its work in its tasks. The synchronous prefix of a strategy call can execute on the caller's thread. Desktop event handlers will need to await engine operations and keep their synchronous work short.
+
+## Keep Awake strategy
+
+Use one `KeepAwakeStrategy` instance per engine and let the engine call Start, Run, and Stop in lifecycle order. `KeepAwakeOptions` always includes idle sleep prevention and defaults display retention to off. The strategy validates the session mode and queues synchronous Win32 acquisition on the thread pool. Checks before and between native calls skip further acquisition once cancellation is visible. An in-flight Win32 call can return after Stop is requested. The engine waits for it before cleanup.
+
+`RunAsync` waits on the cancellation token without polling, generating input, or calling Windows. When Stop or the deadline wins, the engine drains the wait. `StopAsync` queues cleanup on the thread pool. It clears each acquired count in reverse order and attempts to close the handle even if a clear fails. Cleanup failures reach the caller and keep the engine faulted with the session slot retained. A subsequent Stop surfaces the same cleanup failure. See the [Windows API decision](../adr/ADR-004-native-windows-integration.md).
 
 A one-shot `Task.Delay` fits a single session deadline. `PeriodicTimer` would add a tick loop with no current caller. The engine uses `StopAsync` for coordinated cleanup and fault reporting. An adapter can use `IAsyncDisposable` internally when it owns asynchronous resources.
 
-Traces to RF-01, RF-06, RF-14, RF-16, RNF-05, RNF-06, RNF-08, and RNF-09. H01.1 verifies their managed behavior. Native system restoration and UI responsiveness require later integration evidence.
+Traces to RF-01, RF-05, RF-06, RF-07, RF-14, RF-16, RNF-05, RNF-06, RNF-08, and RNF-09. Component tests verify the lifecycle with doubles. Windows power behavior and UI responsiveness require separate validation.
