@@ -1,4 +1,6 @@
+using System.Reflection;
 using System.Xml.Linq;
+using MouJig.Desktop;
 using Xunit;
 
 namespace MouJig.UnitTests;
@@ -66,6 +68,18 @@ public sealed class ArchitectureTests
             .ToArray();
 
         Assert.Equal(expectedPaths, solutionPaths, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void DesktopDeclaresNoNativeImports()
+    {
+        MethodInfo[] imports = typeof(MainForm).Assembly.GetTypes()
+            .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic |
+                BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+            .Where(method => (method.Attributes & MethodAttributes.PinvokeImpl) != 0)
+            .ToArray();
+
+        Assert.Empty(imports);
     }
 
     private static string GetProjectPath(string projectName) =>

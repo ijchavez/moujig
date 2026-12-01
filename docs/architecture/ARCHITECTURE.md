@@ -7,10 +7,10 @@ The solution declares four production projects. Application references Core for 
 | `MouJig.Core` | `net10.0` | Immutable session options, mode and state enums, and session snapshots. |
 | `MouJig.Application` | `net10.0` | Managed start and stop commands, elapsed time, deadlines, cancellation, strategy coordination, and cleanup. |
 | `MouJig.Infrastructure.Windows` | `net10.0-windows` | Strategy configuration, Windows mouse input and power request bindings, and native handle ownership. |
-| `MouJig.Desktop` | `net10.0-windows` | WinForms shell and future presentation, tray integration and composition root. |
-| `MouJig.UnitTests` | `net10.0-windows` | xUnit checks for project boundaries, managed session behavior, native layouts and imports, and both Windows strategies with operation doubles. |
+| `MouJig.Desktop` | `net10.0-windows` | WinForms presentation, Desktop command coordination and composition root. |
+| `MouJig.UnitTests` | `net10.0-windows` | xUnit checks for project boundaries, managed sessions, Desktop coordination, native layouts and imports, and both Windows strategies with operation doubles. |
 
-The arrows below are allowed production references. Introduce an arrow as a `ProjectReference` when an actual caller requires it.
+The arrows below are production project references.
 
 ```mermaid
 flowchart TD
@@ -22,6 +22,10 @@ flowchart TD
     Windows --> Application
 ```
 
-All projects use `Microsoft.NET.Sdk`. Only Desktop enables `UseWindowsForms`. The shell starts in `Program.Main` with `[STAThread]`, calls the SDK-generated `ApplicationConfiguration.Initialize()`, and runs `MainForm` on the WinForms message loop. `MainForm.Designer.cs` contains the control layout and `MainForm.cs` displays the version from assembly metadata. Closing the main form ends the message loop. The project targets x64 and sets its assembly name to `MouJig`.
+Only Desktop enables `UseWindowsForms`. The x64 executable starts in `Program.Main` with `[STAThread]`, calls the SDK-generated `ApplicationConfiguration.Initialize()`, and runs `MainForm` on the WinForms message loop. `MainForm.Designer.cs` contains the control layout. `MainForm.cs` maps selections to immutable `SessionSettings` and renders state. A WinForms timer reads the current engine state for presentation. The message loop ends when the form closes.
 
-Application defines the `ISessionStrategy` lifecycle contract and accepts a registry of strategies keyed by mode. A caller can register `MouseJigglerStrategy` for `SessionMode.MouseJiggler` and `KeepAwakeStrategy` for `SessionMode.KeepAwake`. Each strategy instance belongs to one engine. Application coordinates duration, cancellation, and cleanup. The Windows strategies own their separate bindings and options. The production shell still runs its bootstrap form. A future Desktop composition root can construct the registry and translate UI actions into engine calls. See the [session lifecycle](SESSION_LIFECYCLE.md), [ADR-003](../adr/ADR-003-pragmatic-modular-architecture.md), and [ADR-004](../adr/ADR-004-native-windows-integration.md).
+## Session composition and ownership
+
+`Program.Main` creates one `SessionEngine` for the lifetime of the window. `DesktopSession` coordinates command intent and closing on the UI thread and uses the injected constructors to prepare the requested strategy. Windows adapters own their native bindings and validated immutable options. The engine reserves the session slot before invoking strategies. `GetStatus()` reads the snapshot and slot availability under the same lock. Desktop uses that pair for rendering and the engine independently enforces admission.
+
+For REV-08, Desktop uses the overload accepting `SessionOptions` and a prepared `ISessionStrategy`. The existing registry constructor and start command remain available for established callers. Passing a prepared strategy keeps mode-specific options in Infrastructure.Windows and lets the engine retain ownership after failed cleanup. See the [composition decision](../adr/ADR-009-desktop-session-composition.md) and [session lifecycle](SESSION_LIFECYCLE.md).

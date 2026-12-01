@@ -36,7 +36,7 @@ Framework implementation is deferred until functional development is complete. R
 
 ## Owner-approved Windows check
 
-Run each scenario only with explicit owner authorization, before functional Desktop integration. Use a dedicated interactive Windows 11 x64 test environment and sign in at the physical console as a standard user. Keep an innocuous test window in the foreground during mouse checks. Save work and obtain separate authorization for each disruptive scenario, including lock, session switches, Sleep, and shutdown. Record the tested commit, Windows build, device, power source, monitor layout, DPI scales, pointer settings, and observed results in the [native validation matrix](NATIVE_VALIDATION_MATRIX.md).
+MJ-H01.4 recorded six authorized runs and passed all 16 essential cases before Desktop integration. Four additional cases remain in H03. Use this procedure only with explicit owner authorization for the applicable scenarios. Use a dedicated interactive Windows 11 x64 test environment and sign in at the physical console as a standard user. Keep an innocuous test window in the foreground during mouse checks. Save work and obtain separate authorization for each disruptive scenario, including lock, session switches, Sleep, and shutdown. Record the tested commit, Windows build, device, power source, monitor layout, DPI scales, pointer settings, and observed results in the [native validation matrix](NATIVE_VALIDATION_MATRIX.md).
 
 1. From the checkout root, prepare a temporary console host in the ignored `artifacts/` directory.
 
@@ -263,6 +263,14 @@ Record human input and console focus changes on the mouse timeline. Capture powe
 5. Keep the test window visible and observe for at least one further interval after Stop and expiration. Record any motion and the final position. Stop submits no restoration. If motion coincides with Stop, record its timing because Windows may deliver a previously accepted event after the stop signal.
 
 Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-windows-integration.md#mouse-jiggler-decision) describes the desktop and activity probes.
+
+## MJ-H02.1 Desktop verification
+
+- Keep the 91 baseline cases. Desktop coordination tests use prepared strategy doubles and a virtual clock. They exercise settings for consecutive sessions, concurrent admission, startup cancellation, expiration, stale commands, elapsed hours, fault recovery, and close with delayed or failed cleanup. A reflection check verifies that Desktop declares no native imports.
+- Run the [README gates](../../README.md#build-and-test) and validate the TRX. Windows Actions builds and tests branch and pull request commits. It does not launch the shell or request native input or power.
+- For the owner-approved stopped-state smoke, launch Release, verify Mouse Jiggler and its defaults, and use the keyboard to change interval, nominal movement and duration. Select Keep Awake and toggle display retention while Stopped. Close the window and check that its process exited. Record the available system appearance and capture the two modes. [R1 UX contract](../design/DESKTOP_UX_CONTRACT.md)
+- Reserve actual activation through Desktop for a separately authorized run. With one mode at a time, observe Starting or Running, confirm choices lock, and stop or close the active window. For Keep Awake, compare owned power requests before activation and after cleanup. For Mouse Jiggler, observe one eligible interval and one further interval after stopping. Keep the four H03 cases and full hardware matrix outside this smoke.
+- `Name` and `AccessibleName` prepare the window for keyboard and assistive use. The owner's future E2E work can verify how identifiers are exposed for its target framework and configurations. The delivery report records observations from the local Windows build.
 
 ## Future coverage
 
