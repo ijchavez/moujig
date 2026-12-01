@@ -93,8 +93,16 @@ public sealed class SessionEngineTests
     public async Task ConcurrentStartsReserveOnlyOneSession()
     {
         TaskCompletionSource begin = Gate();
+        TaskCompletionSource startupEntered = Gate();
         TaskCompletionSource releaseStartup = Gate();
-        StrategyDouble strategy = new() { OnStart = (_, _) => releaseStartup.Task };
+        StrategyDouble strategy = new()
+        {
+            OnStart = (_, _) =>
+            {
+                startupEntered.SetResult();
+                return releaseStartup.Task;
+            }
+        };
         SessionEngine engine = CreateEngine(strategy);
 
         async Task<bool> StartTogetherAsync()
@@ -109,6 +117,7 @@ public sealed class SessionEngineTests
 
         Task<bool> rejected = await Within(Task.WhenAny(first, second));
         Assert.False(await Within(rejected));
+        await Within(startupEntered.Task);
         Assert.Equal(1, strategy.Starts);
         releaseStartup.SetResult();
 

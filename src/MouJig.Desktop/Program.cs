@@ -1,3 +1,6 @@
+using MouJig.Application;
+using MouJig.Infrastructure.Windows;
+
 namespace MouJig.Desktop;
 
 internal static class Program
@@ -6,6 +9,11 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        System.Windows.Forms.Application.Run(new MainForm());
+        System.Windows.Forms.Application.SetColorMode(SystemColorMode.System);
+        DesktopSession session = new(
+            new SessionEngine(),
+            options => new MouseJigglerStrategy(options),
+            options => new KeepAwakeStrategy(options));
+        System.Windows.Forms.Application.Run(new MainForm(session));
     }
 }

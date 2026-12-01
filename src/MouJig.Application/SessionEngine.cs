@@ -11,6 +11,10 @@ public sealed class SessionEngine
     private SessionSnapshot _snapshot = new(SessionState.Stopped, null, TimeSpan.Zero, null);
     private Session? _active;
 
+    public SessionEngine() : this(new Dictionary<SessionMode, ISessionStrategy>())
+    {
+    }
+
     public SessionEngine(IReadOnlyDictionary<SessionMode, ISessionStrategy> strategies, TimeProvider? timeProvider = null)
     {
         ArgumentNullException.ThrowIfNull(strategies);
@@ -18,19 +22,17 @@ public sealed class SessionEngine
         _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
-    public SessionSnapshot Snapshot
-    {
-        get
-        {
-            lock (_gate)
-            {
-                if (_snapshot.State == SessionState.Running && _active?.StartedAt is { } startedAt)
-                {
-                    return _snapshot with { Elapsed = _timeProvider.GetElapsedTime(startedAt) };
-                }
+    public SessionSnapshot Snapshot => GetStatus().Snapshot;
 
-                return _snapshot;
-            }
+    /// <summary>Reads the snapshot and session-slot availability under the same lock.</summary>
+    public (SessionSnapshot Snapshot, bool CanStart) GetStatus()
+    {
+        lock (_gate)
+        {
+            SessionSnapshot snapshot = _snapshot.State == SessionState.Running && _active?.StartedAt is { } startedAt
+                ? _snapshot with { Elapsed = _timeProvider.GetElapsedTime(startedAt) }
+                : _snapshot;
+            return (snapshot, _active is null);
         }
     }
 
@@ -41,6 +43,18 @@ public sealed class SessionEngine
         {
             throw new ArgumentException("No strategy is registered for this mode.", nameof(options));
         }
+
+        return StartAsync(options, strategy);
+    }
+
+    /// <summary>
+    /// Starts with a prepared strategy for the supplied mode. The caller must leave resource
+    /// acquisition to the strategy's lifecycle methods and keep a strategy exclusive to its engine.
+    /// </summary>
+    public Task<bool> StartAsync(SessionOptions options, ISessionStrategy strategy)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(strategy);
 
         Session session;
         lock (_gate)

@@ -1,6 +1,6 @@
 # Product requirements
 
-The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 implements the managed session lifecycle. MJ-H01.2 and MJ-H01.3 add the Windows Keep Awake and Mouse Jiggler components. Desktop wiring remains planned. See the [session lifecycle](SESSION_LIFECYCLE.md).
+The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01 implements and validates the two Windows engines. MJ-H02.1 connects the functional desktop shell to the managed lifecycle. See the [session lifecycle](SESSION_LIFECYCLE.md) and [R1 UX contract](../design/DESKTOP_UX_CONTRACT.md).
 
 ## Functional requirements
 
@@ -9,18 +9,18 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 impl
 | RF-01 | Start and stop a session explicitly. Start the application in the stopped state. | MJ-H01, MJ-H02 |
 | RF-02 | Configure the motion interval. | MJ-H01, MJ-H02 |
 | RF-03 | Configure the cursor displacement. | MJ-H01, MJ-H02 |
-| RF-04 | Minimize to the system tray with an explicit Exit action. | MJ-H02 |
+| RF-04 | Minimize to the system tray with an explicit Exit action. | MJ-H02.2 |
 | RF-05 | Avoid interfering with active use of the computer. | MJ-H01, MJ-H03 |
 | RF-06 | Configure a maximum session duration. | MJ-H01, MJ-H02 |
 | RF-07 | Use Keep Awake independently, with optional display retention. | MJ-H01.2, MJ-H02 |
-| RF-08 | Persist preferences locally. | MJ-H02 |
-| RF-09 | Configure a keyboard shortcut. | MJ-H02 |
-| RF-10 | Offer optional Windows startup, disabled by default. Sessions still require explicit activation. | MJ-H02 |
+| RF-08 | Persist preferences locally. | MJ-H02.3 |
+| RF-09 | Configure a keyboard shortcut. | MJ-H02.3 |
+| RF-10 | Offer optional Windows startup, disabled by default. Sessions still require explicit activation. | MJ-H02.3 |
 | RF-11 | Show the current operating state. | MJ-H02 |
 | RF-12 | Show elapsed session time. | MJ-H02 |
-| RF-13 | Select light or dark appearance. | MJ-H02 |
-| RF-14 | Release resources on stop or close, with no MouJig process remaining after Exit. | MJ-H01, MJ-H03 |
-| RF-15 | Enforce a single instance with the intended Windows session scope. | MJ-H02, MJ-H03 |
+| RF-13 | Select light or dark appearance. | MJ-H02.3, MJ-H02.4 |
+| RF-14 | Release resources on stop or close, with no MouJig process remaining after Exit. | MJ-H01, MJ-H02.1, MJ-H02.2, MJ-H03 |
+| RF-15 | Enforce a single instance with the intended Windows session scope. | MJ-H02.2, MJ-H03 |
 | RF-16 | Restore normal system behavior on session end by releasing requests owned by MouJig. | MJ-H01, MJ-H03 |
 
 ## Managed evidence in MJ-H01.1
@@ -50,6 +50,19 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01.1 impl
 | RF-05, RNF-10, RNF-11 | Probes for activity, desktop, and movement bounds can suppress a tick. Doubles cover activity changes, negative coordinates, monitor boundaries, and cursor confinement. Hardware validation still covers real displacement, races and mixed-DPI behavior. |
 | RNF-05, RNF-06, RNF-09 | The strategy waits asynchronously and runs a single synchronous attempt on a worker at a time. Unknown safety data suppresses an attempt. Insertion count errors fault the session and are visible in its snapshot. |
 | RNF-07, RNF-14, RNF-15 | Approved imports are checked structurally. The component runs offline with no new packages or elevation mechanism. Standard-user behavior still requires a controlled run. |
+
+## Native evidence in MJ-H01.4
+
+All 16 essential cases passed on the documented native validation host. H03 retains KA-09 and KA-10 for power policy and disruptive actions, and MJ-06 and MJ-07 for display geometry and pointer settings. [Native validation matrix](../testing/NATIVE_VALIDATION_MATRIX.md)
+
+## Desktop evidence in MJ-H02.1
+
+| Requirements | Evidence |
+| --- | --- |
+| RF-01, RF-02, RF-03, RF-06, RF-07 | Stopped at launch, explicit activation, editable options before admission, and separate mode configuration. The indefinite duration maps to `null`. |
+| RF-11, RF-12, RNF-09 | Engine state, elapsed time, and friendly errors with diagnostic details. The engine determines whether a fault permits restart. |
+| RF-14, RF-16, RNF-04, RNF-05, RNF-06 | The UI awaits cancellation and cleanup. Tests coordinate close and resource failure using doubles. The stopped-state smoke verifies process exit. Active native sessions through the UI need separate authorization and evidence. |
+| RNF-08, RNF-12, RNF-15 | Immutable, validated options, keyboard-operable controls with accessible names, and zero production NuGet dependencies. Broader DPI, screen reader and contrast-theme validation are tracked in later milestones. |
 
 ## Non-functional requirements
 
