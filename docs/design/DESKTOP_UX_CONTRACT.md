@@ -23,7 +23,9 @@ Mouse Jiggler description: “Small cursor movements during eligible idle interv
 
 Open in Stopped. Poll the engine for presentation only. Display elapsed hours beyond 24 without wrapping. Show friendly fault text and make diagnostic details available. Only the engine can confirm admission, startup, completion or release. Capture the selected options for each accepted session. [Session lifecycle](../architecture/SESSION_LIFECYCLE.md)
 
-Closing from an active session or transition asks whether to cancel closing or stop and exit. Await cleanup before closing. If cleanup fails, retain the failed state and offer a separate explicit decision to exit with a warning. Defer tray, preferences and settings controls to their milestones.
+Minimize hides the window to the Windows notification area. Its existing settings and session remain in place. Double-click the icon or select **Open MouJig** to restore the same window. A second launch in the same Windows user session requests the same restoration. The menu shows the current state and mode, **Open MouJig**, the current session action, and **Exit**. Windows controls the icon's placement in the visible notification area or its overflow.
+
+Closing with X and selecting Exit both ask whether to cancel closing or stop and exit when a session is active or in transition. Restore a hidden window before showing either confirmation or a cleanup warning. Await cleanup before closing. If cleanup fails, retain the failed state and offer a separate explicit decision to exit with a warning. Preferences and settings controls belong to later milestones.
 
 | Purpose | WinForms `Name` |
 | --- | --- |

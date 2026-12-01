@@ -1,3 +1,4 @@
+using System.Windows.Forms;
 using Microsoft.Extensions.Time.Testing;
 using MouJig.Application;
 using MouJig.Core;
@@ -36,6 +37,69 @@ public sealed class DesktopSessionTests
         Assert.Null(display.Error);
         Assert.Empty(desk.MouseOptions);
         Assert.Empty(desk.AwakeOptions);
+    }
+
+    [Fact]
+    public async Task MinimizingAndRestoringKeepsTheCurrentSessionAndItsClock()
+    {
+        Desk desk = new();
+        await Within(desk.Desktop.ExecuteActionAsync(SessionCommand.Start, Defaults));
+        WindowPlacement placement = new();
+        Assert.False(placement.HideOnResize(FormWindowState.Maximized));
+        Assert.True(placement.HideOnResize(FormWindowState.Minimized));
+        desk.Clock.Advance(TimeSpan.FromSeconds(17));
+        Assert.Equal(FormWindowState.Maximized, placement.RestoreState);
+        Assert.False(placement.HideOnResize(placement.RestoreState));
+
+        SessionDisplay display = desk.Desktop.GetDisplay();
+        Assert.Equal(SessionState.Running, display.State);
+        Assert.Equal("00:00:17", display.Elapsed);
+        Assert.Single(desk.MouseOptions);
+        await Within(desk.Desktop.ExecuteActionAsync(SessionCommand.Stop, Defaults));
+    }
+
+    [Fact]
+    public async Task TrayAndWindowUseTheLatestSettingsAndOneSessionSlot()
+    {
+        Desk desk = new();
+        SessionSettings selection = Awake with { MaximumDuration = TimeSpan.FromHours(2) };
+        TrayDisplay tray = TrayDisplay.From(desk.Desktop.GetDisplay(), selection.Mode);
+        Assert.Equal("Stopped · Keep Awake", tray.Status);
+        await Within(desk.Desktop.ExecuteActionAsync(tray.Command!.Value, selection));
+        Assert.True(Assert.Single(desk.AwakeOptions).KeepDisplayOn);
+        Assert.Equal(selection.MaximumDuration, desk.Engine.Snapshot.Options?.MaximumDuration);
+
+        // A Start displayed by another surface before admission cannot supersede the session.
+        await Within(desk.Desktop.ExecuteActionAsync(SessionCommand.Start, Defaults));
+        Assert.Empty(desk.MouseOptions);
+        SessionDisplay window = desk.Desktop.GetDisplay();
+        tray = TrayDisplay.From(window, Defaults.Mode);
+        Assert.Equal("Running · Keep Awake", tray.Status);
+        Assert.Equal(TrayIconKind.Awake, tray.Icon);
+        Assert.Equal(window.Command, tray.Command);
+        Assert.Equal(window.Action, tray.Action);
+        await Within(desk.Desktop.ExecuteActionAsync(tray.Command!.Value, selection));
+        Assert.Equal("Stopped · Keep Awake", TrayDisplay.From(desk.Desktop.GetDisplay(), selection.Mode).Status);
+    }
+
+    [Theory]
+    [InlineData(SessionState.Stopped, null, "Start", "Start session", "Stopped", "Stopped · Mouse Jiggler")]
+    [InlineData(SessionState.Starting, SessionMode.KeepAwake, "Stop", "Cancel startup", "Transition", "Starting · Keep Awake")]
+    [InlineData(SessionState.Running, SessionMode.MouseJiggler, "Stop", "Stop session", "Mouse", "Running · Mouse Jiggler")]
+    [InlineData(SessionState.Stopping, SessionMode.KeepAwake, null, "Stopping…", "Transition", "Stopping · Keep Awake")]
+    [InlineData(SessionState.Faulted, SessionMode.KeepAwake, null, "Session unavailable", "Faulted", "Faulted · Keep Awake")]
+    [InlineData(SessionState.Faulted, SessionMode.KeepAwake, "Start", "Start session", "Faulted", "Faulted · Keep Awake")]
+    public void TrayStatusUsesTheEngineStateAndSharedCommand(SessionState state, SessionMode? mode, string? command,
+        string action, string icon, string status)
+    {
+        SessionCommand? intent = command is null ? null : Enum.Parse<SessionCommand>(command);
+        SessionDisplay display = new(state, null, action, false, intent, null, null, mode);
+        TrayDisplay tray = TrayDisplay.From(display, SessionMode.MouseJiggler);
+        Assert.Equal(status, tray.Status);
+        Assert.Equal(action, tray.Action);
+        Assert.Equal(intent, tray.Command);
+        Assert.Equal(icon, tray.Icon.ToString());
+        Assert.True($"MouJig · {tray.Status}".Length <= 63);
     }
 
     [Fact]

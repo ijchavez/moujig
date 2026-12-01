@@ -272,6 +272,12 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 - Reserve actual activation through Desktop for a separately authorized run. With one mode at a time, observe Starting or Running, confirm choices lock, and stop or close the active window. For Keep Awake, compare owned power requests before activation and after cleanup. For Mouse Jiggler, observe one eligible interval and one further interval after stopping. Keep the four H03 cases and full hardware matrix outside this smoke.
 - `Name` and `AccessibleName` prepare the window for keyboard and assistive use. The owner's future E2E work can verify how identifiers are exposed for its target framework and configurations. The delivery report records observations from the local Windows build.
 
+## MJ-H02.2 tray and lifetime verification
+
+- Keep the 101 H02.1 cases. Use strategy doubles and a virtual clock to check that minimize and restore preserve the session, that window and tray use one command and settings path, and that close handles cancellation, reentrancy and unresolved cleanup.
+- Use unique names for local mutex and pipe tests. Exercise simultaneous admission, abandoned ownership, acknowledgement after UI dispatch, invalid or missing IPC, shutdown cancellation and reopening the channel. These tests run in development CI without activating an engine.
+- In a stopped-state interactive Release smoke, verify the app icon, notification icon and menu, minimize and restore, and relaunch with the first instance hidden. Check the tray Exit and process termination. Leave Windows preferences unchanged. Select the current session action only in a separately authorized native tray run. [Desktop UX contract](../design/DESKTOP_UX_CONTRACT.md) · [Delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md)
+
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |
