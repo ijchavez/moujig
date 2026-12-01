@@ -275,7 +275,7 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 ## MJ-H02.2 tray and lifetime verification
 
 - Keep the 101 H02.1 cases. Use strategy doubles and a virtual clock to check that minimize and restore preserve the session, that window and tray use one command and settings path, and that close handles cancellation, reentrancy and unresolved cleanup.
-- Use unique names for local mutex and pipe tests. Exercise simultaneous admission, abandoned ownership, acknowledgement after UI dispatch, invalid or missing IPC, shutdown cancellation and reopening the channel. These tests run in development CI without activating an engine.
+- Use unique names for local mutex and pipe tests. Exercise simultaneous admission, abandoned ownership, acknowledgement after UI dispatch, invalid or missing IPC, shutdown cancellation and reopening the channel. Test message framing on a real per-user pipe with a double for the Windows session check. Inspect the production ACL separately and cover the native session decision with the interactive second-launch smoke. CI runs without activating an engine.
 - In a stopped-state interactive Release smoke, verify the app icon, notification icon and menu, minimize and restore, and relaunch with the first instance hidden. Check the tray Exit and process termination. Leave Windows preferences unchanged. Select the current session action only in a separately authorized native tray run. [Desktop UX contract](../design/DESKTOP_UX_CONTRACT.md) · [Delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md)
 
 ## Future coverage

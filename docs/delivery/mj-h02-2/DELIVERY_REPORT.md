@@ -2,7 +2,7 @@
 
 **Estado** `READY_FOR_OWNER_TRAY_LIFECYCLE_REVIEW`
 
-**Verificación automatizada** 118 pruebas aprobadas. Las 101 del baseline se preservaron.
+**Verificación automatizada** 120 pruebas aprobadas. Las 101 del baseline se preservaron.
 
 **Smoke de Release** Apertura en `Stopped`, icono del ejecutable, minimización, restauración por segunda instancia y cierre con X verificados. Pendientes la captura directa de la bandeja y sus recorridos interactivos.
 
@@ -59,13 +59,15 @@ La lectura del registro de notificaciones del shell encontró la entrada del eje
 | --- | --- |
 | .NET SDK | 10.0.404. |
 | Restore y build Release | Correctos por ruta aislada. 0 errores y 0 advertencias. |
-| Test Release y TRX | 118 ejecutadas y aprobadas. Se compararon por nombre las 101 pruebas del baseline. Se agregaron 17 resultados. |
+| Test Release y TRX | 120 ejecutadas y aprobadas. Se compararon por nombre las 101 pruebas del baseline. Se agregaron 19 resultados. |
 | Formato y whitespace | `dotnet format MouJig.slnx --verify-no-changes --no-restore` y `git diff --check` correctos. |
 | Dependencias | Los cuatro proyectos productivos resolvieron cero paquetes NuGet. El proyecto de pruebas conserva los 16 paquetes previos. |
 | Assets | 125 entradas verificadas. Los 11 ICO incorporados coinciden con los originales. |
 | Enlaces | 178 enlaces relativos y sus anclas comprobados en 42 archivos Markdown. |
 
-Las pruebas nuevas cubren conservación de sesión y tiempo al minimizar, selección vigente y comandos compartidos, iconos por estado, admisión simultánea y abandono del mutex. También cubren la confirmación, rechazo de IPC, ausencia de canal, cancelación durante liberación y reapertura. Las pruebas H02.1 con dobles conservan cierre durante Starting y Running, cancelación, limpieza fallida y prevención de reentrancia. El CI de Windows ejecuta la suite automatizada. El smoke gráfico se realiza localmente. [Estrategia de pruebas](../../testing/TEST_STRATEGY.md#mj-h022-tray-and-lifetime-verification)
+Las pruebas nuevas cubren conservación de sesión y tiempo al minimizar, selección vigente y comandos compartidos, iconos por estado, admisión simultánea y abandono del mutex. También cubren la confirmación, el rechazo de IPC y de otra sesión, la ausencia de canal, la cancelación durante la liberación y la reapertura. Las pruebas H02.1 con dobles conservan cierre durante Starting y Running, cancelación, limpieza fallida y prevención de reentrancia. [Estrategia de pruebas](../../testing/TEST_STRATEGY.md#mj-h022-tray-and-lifetime-verification)
+
+El primer CI terminó con cuatro fallos de IPC en el runner. Ninguna confirmación alcanzó el callback que sí se observó en la consola interactiva. Las pruebas de protocolo usan ahora un pipe local de usuario único y ejercitan la decisión sobre la sesión mediante un doble. Otra prueba inspecciona la ACL de producción. El ejecutable conserva la denegación del acceso de red y la comprobación nativa de sesión. La restauración entre dos procesos reales se verifica en el smoke de Windows. [Primer CI de rama](https://github.com/ijchavez/moujig/actions/runs/46735658150) · [Primer CI de PR](https://github.com/ijchavez/moujig/actions/runs/46735721481)
 
 ## Pendientes y ejecución
 

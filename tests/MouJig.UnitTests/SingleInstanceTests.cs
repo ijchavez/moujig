@@ -1,4 +1,6 @@
 using System.IO.Pipes;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using MouJig.Desktop;
 using Xunit;
 
@@ -50,7 +52,7 @@ public sealed class SingleInstanceTests
         string name = UniqueName();
         TaskCompletionSource received = new(TaskCreationOptions.RunContinuationsAsynchronously);
         TaskCompletionSource<bool> displayed = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        using RestoreChannel channel = new(name, _ =>
+        using RestoreChannel channel = OpenTestChannel(name, _ =>
         {
             received.SetResult();
             return displayed.Task;
@@ -71,7 +73,7 @@ public sealed class SingleInstanceTests
     {
         string name = UniqueName();
         int requests = 0;
-        using RestoreChannel channel = new(name, _ =>
+        using RestoreChannel channel = OpenTestChannel(name, _ =>
         {
             Interlocked.Increment(ref requests);
             return Task.FromResult(true);
@@ -112,7 +114,7 @@ public sealed class SingleInstanceTests
     public async Task WindowDecliningRestoreDoesNotReturnSuccess()
     {
         string name = UniqueName();
-        using RestoreChannel channel = new(name, _ => Task.FromResult(false));
+        using RestoreChannel channel = OpenTestChannel(name, _ => Task.FromResult(false));
         Assert.False(await RestoreChannel.RequestRestoreAsync(name, TestContext.Current.CancellationToken));
     }
 
@@ -124,7 +126,7 @@ public sealed class SingleInstanceTests
         TaskCompletionSource<bool> pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
         CancellationToken token = TestContext.Current.CancellationToken;
         Task<bool> request;
-        using (RestoreChannel channel = new(name, _ =>
+        using (RestoreChannel channel = OpenTestChannel(name, _ =>
         {
             received.SetResult();
             return pending.Task;
@@ -135,8 +137,45 @@ public sealed class SingleInstanceTests
         }
 
         Assert.False(await request);
-        using RestoreChannel restarted = new(name, _ => Task.FromResult(true));
+        using RestoreChannel restarted = OpenTestChannel(name, _ => Task.FromResult(true));
         Assert.True(await RestoreChannel.RequestRestoreAsync(name, token));
+    }
+
+    [Fact]
+    public async Task ClientFromAnotherWindowsSessionCannotRestoreTheWindow()
+    {
+        string name = UniqueName();
+        int requests = 0;
+        using RestoreChannel channel = OpenTestChannel(name, _ =>
+        {
+            Interlocked.Increment(ref requests);
+            return Task.FromResult(true);
+        }, isClientInSession: false);
+
+        Assert.False(await RestoreChannel.RequestRestoreAsync(name, TestContext.Current.CancellationToken));
+        Assert.Equal(0, Volatile.Read(ref requests));
+    }
+
+    [Fact]
+    public void ProductionPipeAclAllowsOnlyTheOwnerAndDeniesNetworkLogons()
+    {
+        SecurityIdentifier user = new("S-1-5-21-100-200-300-1001");
+        SecurityIdentifier network = new(WellKnownSidType.NetworkSid, null);
+        PipeSecurity security = RestoreChannel.CreateSecurity(user);
+        Assert.Equal(user, security.GetOwner(typeof(SecurityIdentifier)));
+        PipeAccessRule[] rules = security.GetAccessRules(true, true, typeof(SecurityIdentifier)).OfType<PipeAccessRule>().ToArray();
+        Assert.Equal(2, rules.Length);
+        Assert.Contains(rules, rule => rule.AccessControlType == AccessControlType.Allow && rule.IdentityReference.Equals(user));
+        Assert.Contains(rules, rule => rule.AccessControlType == AccessControlType.Deny && rule.IdentityReference.Equals(network));
+    }
+
+    private static RestoreChannel OpenTestChannel(string name, Func<CancellationToken, Task<bool>> restore,
+        bool isClientInSession = true)
+    {
+        // Exercise the real message transport without relying on the CI host's interactive session.
+        NamedPipeServerStream pipe = new(RestoreChannel.PipeName(name), PipeDirection.InOut, 1,
+            PipeTransmissionMode.Message, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        return new RestoreChannel(_ => isClientInSession, pipe, restore);
     }
 
     private static string UniqueName() => $"MouJig.Test.{Guid.NewGuid():N}";

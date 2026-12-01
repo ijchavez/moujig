@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO.Pipes;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using Microsoft.Win32.SafeHandles;
 using MouJig.Infrastructure.Windows;
 
 namespace MouJig.Desktop;
@@ -16,17 +17,14 @@ internal sealed class RestoreChannel : IDisposable
     private readonly Task _listening;
 
     public RestoreChannel(string name, Func<CancellationToken, Task<bool>> restoreWindow)
+        : this(CurrentSessionValidator(), CreateServer(name), restoreWindow)
     {
-        try
-        {
-            using Process process = Process.GetCurrentProcess();
-            _listening = ListenAsync(CreateServer(name), process.SessionId, restoreWindow, _shutdown.Token);
-        }
-        catch
-        {
-            _shutdown.Dispose();
-            throw;
-        }
+    }
+
+    internal RestoreChannel(Func<SafePipeHandle, bool> isClientInSession, NamedPipeServerStream pipe,
+        Func<CancellationToken, Task<bool>> restoreWindow)
+    {
+        _listening = ListenAsync(pipe, isClientInSession, restoreWindow, _shutdown.Token);
     }
 
     public static async Task<bool> RequestRestoreAsync(string name, CancellationToken cancellationToken = default)
@@ -58,19 +56,31 @@ internal sealed class RestoreChannel : IDisposable
     {
         using WindowsIdentity identity = WindowsIdentity.GetCurrent();
         SecurityIdentifier user = identity.User ?? throw new InvalidOperationException("The Windows account is unavailable.");
+        return NamedPipeServerStreamAcl.Create(PipeName(name), PipeDirection.InOut, 1,
+            PipeTransmissionMode.Message, PipeOptions.Asynchronous | PipeOptions.FirstPipeInstance,
+            0, 0, CreateSecurity(user));
+    }
+
+    internal static PipeSecurity CreateSecurity(SecurityIdentifier user)
+    {
         PipeSecurity security = new();
         security.SetOwner(user);
         security.AddAccessRule(new PipeAccessRule(
             new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
         security.AddAccessRule(new PipeAccessRule(user,
             PipeAccessRights.ReadWrite | PipeAccessRights.Synchronize | PipeAccessRights.CreateNewInstance, AccessControlType.Allow));
-
-        return NamedPipeServerStreamAcl.Create(PipeName(name), PipeDirection.InOut, 1,
-            PipeTransmissionMode.Message, PipeOptions.Asynchronous | PipeOptions.FirstPipeInstance,
-            0, 0, security);
+        return security;
     }
 
-    private static async Task ListenAsync(NamedPipeServerStream pipe, int sessionId, Func<CancellationToken, Task<bool>> restoreWindow,
+    private static Func<SafePipeHandle, bool> CurrentSessionValidator()
+    {
+        using Process process = Process.GetCurrentProcess();
+        int sessionId = process.SessionId;
+        return handle => NamedPipeSession.IsClientInSession(handle, sessionId);
+    }
+
+    private static async Task ListenAsync(NamedPipeServerStream pipe, Func<SafePipeHandle, bool> isClientInSession,
+        Func<CancellationToken, Task<bool>> restoreWindow,
         CancellationToken shutdown)
     {
         using (pipe)
@@ -80,7 +90,7 @@ internal sealed class RestoreChannel : IDisposable
                 while (!shutdown.IsCancellationRequested)
                 {
                     await pipe.WaitForConnectionAsync(shutdown).ConfigureAwait(false);
-                    if (NamedPipeSession.IsClientInSession(pipe.SafePipeHandle, sessionId))
+                    if (isClientInSession(pipe.SafePipeHandle))
                     {
                         await ServeAsync(pipe, restoreWindow, shutdown).ConfigureAwait(false);
                     }
