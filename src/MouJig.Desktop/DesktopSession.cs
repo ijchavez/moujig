@@ -38,7 +38,7 @@ internal sealed class DesktopSession(
         };
 
         return new SessionDisplay(snapshot.State, elapsed, action, !IsClosing && canStart,
-            IsClosing ? null : command, error, snapshot.Failure);
+            IsClosing ? null : command, error, snapshot.Failure, snapshot.Options?.Mode);
     }
 
     public Task ExecuteActionAsync(SessionCommand command, SessionSettings settings)
@@ -118,7 +118,8 @@ internal sealed record SessionDisplay(
     bool CanConfigure,
     SessionCommand? Command,
     string? Error,
-    Exception? Failure);
+    Exception? Failure,
+    SessionMode? Mode);
 
 internal enum SessionCommand
 {

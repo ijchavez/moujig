@@ -5,6 +5,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Assets/app-obsidian.ico</ApplicationIcon>
     <AssemblyName>MouJig</AssemblyName>
     <RootNamespace>MouJig.Desktop</RootNamespace>
   </PropertyGroup>
@@ -13,6 +14,7 @@
     <ProjectReference Include="../MouJig.Core/MouJig.Core.csproj" />
     <ProjectReference Include="../MouJig.Infrastructure.Windows/MouJig.Infrastructure.Windows.csproj" />
     <InternalsVisibleTo Include="MouJig.UnitTests" />
+    <EmbeddedResource Include="Assets/*.ico" />
     <Compile Update="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
