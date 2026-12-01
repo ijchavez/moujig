@@ -1,6 +1,6 @@
 # MJ-H01.4 native validation matrix
 
-**Status** `READY_FOR_OWNER_NATIVE_VALIDATION` on 2026-11-30. Main baseline `e291baf57b4f93575f292142aae872f7073a434d` is the owner-authorized merge of MJ-H01.3 with successful Windows CI. Its tree matches the reviewed head `da0e915c8edb4f2baca8811500dd8562657ca4e0` used to build the host. Scenario authorization and the controlled physical console remain pending. [PR #3](https://github.com/ijchavez/moujig/pull/3) · [Baseline Windows CI](https://github.com/ijchavez/moujig/actions/runs/46538095945) · [Delivery report](../delivery/mj-h01-4/DELIVERY_REPORT.md)
+**Status** `NATIVE_VALIDATION_BLOCKED` on 2026-12-01. The owner authorized the six essential runs. The verified x64 host is available and its product tree matches main baseline `e291baf57b4f93575f292142aae872f7073a434d`. The shell's Windows session matched the physical console session, while its input and output were redirected. `powercfg /a` succeeded and listed S3 and hibernation. `powercfg /requests` returned exit code `1` with an insufficient-permissions message. The controlled test window, interactive host console, and separate diagnostic console with read access remain to be confirmed. [Baseline Windows CI](https://github.com/ijchavez/moujig/actions/runs/46538095945) · [Delivery report](../delivery/mj-h01-4/DELIVERY_REPORT.md)
 
 Use the [essential runs for owner authorization](TEST_STRATEGY.md#essential-runs-for-owner-authorization) for the exact commands, maximum duration, effects, and cancellation steps. The automated suite and the host build provide managed evidence. All matrix statuses below refer to observations from the real Windows adapters.
 
@@ -8,7 +8,7 @@ Use the [essential runs for owner authorization](TEST_STRATEGY.md#essential-runs
 
 | ID | Coverage | Scenario and required evidence | Status |
 | --- | --- | --- | --- |
-| KA-01 | Essential | Capture `powercfg /a` and `powercfg /requests` before startup on the test machine. Record existing entries so they can be distinguished from the host. | BLOCKED |
+| KA-01 | Essential | Capture `powercfg /a` and `powercfg /requests` before startup on the test machine. `powercfg /a` succeeded during preflight. The request listing was denied, so the baseline of existing entries is missing. | BLOCKED |
 | KA-02 | Essential | Start `power`. Record `SYSTEM` for the host executable and reason, and check for absence of a host-owned `DISPLAY` request. | BLOCKED |
 | KA-03 | Essential | Press Ctrl+C during `power`. Record clean `Stopped` and check release while the host PID is still alive. | BLOCKED |
 | KA-04 | Essential | Start `power --display`. Record host-owned `SYSTEM` and `DISPLAY` requests. | BLOCKED |
