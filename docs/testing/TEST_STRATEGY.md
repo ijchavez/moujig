@@ -36,73 +36,222 @@ Framework implementation is deferred until functional development is complete. R
 
 ## Owner-approved Windows check
 
-Run each scenario only with explicit owner authorization, before functional Desktop integration. Use a dedicated interactive Windows 11 x64 test environment and sign in at the physical console as a standard user. Save work before testing lock, session switches, Sleep, or shutdown. Record the tested commit, Windows build, device, power source, monitor layout, DPI scales, pointer settings, and observed results.
+Run each scenario only with explicit owner authorization, before functional Desktop integration. Use a dedicated interactive Windows 11 x64 test environment and sign in at the physical console as a standard user. Keep an innocuous test window in the foreground during mouse checks. Save work and obtain separate authorization for each disruptive scenario, including lock, session switches, Sleep, and shutdown. Record the tested commit, Windows build, device, power source, monitor layout, DPI scales, pointer settings, and observed results in the [native validation matrix](NATIVE_VALIDATION_MATRIX.md).
 
 1. From the checkout root, prepare a temporary console host in the ignored `artifacts/` directory.
 
    ```powershell
-   dotnet new console --output artifacts/native-engine-check --framework net10.0 --no-restore
-   $checkProject = 'artifacts/native-engine-check/native-engine-check.csproj'
+   dotnet new console --name MouJig.NativeEngineCheck --output artifacts/mj-h01-4/native-engine-check --framework net10.0 --no-restore
+   $checkProject = 'artifacts/mj-h01-4/native-engine-check/MouJig.NativeEngineCheck.csproj'
    (Get-Content -LiteralPath $checkProject -Raw).Replace(
        '<TargetFramework>net10.0</TargetFramework>', '<TargetFramework>net10.0-windows</TargetFramework>') |
        Set-Content -LiteralPath $checkProject
    dotnet add $checkProject reference src/MouJig.Infrastructure.Windows/MouJig.Infrastructure.Windows.csproj
    ```
 
-2. Replace the host's `Program.cs` with the following code. Building the host has no native side effects. Running it starts one explicitly selected native session.
+2. Replace the host's `Program.cs` with the following code. Build and `--help` are safe preparation steps. A mode argument starts a native session.
 
    ```csharp
    using MouJig.Application;
    using MouJig.Core;
    using MouJig.Infrastructure.Windows;
 
-   SessionMode mode = args switch
+   (SessionMode? Mode, bool KeepDisplayOn, int Runs) selection = args switch
    {
-       ["mouse"] => SessionMode.MouseJiggler,
-       ["power"] or ["power", "--display"] => SessionMode.KeepAwake,
-       _ => throw new ArgumentException("Choose mouse, power, or power --display.")
+       ["power"] => (SessionMode.KeepAwake, false, 1),
+       ["power", "--display"] => (SessionMode.KeepAwake, true, 1),
+       ["power", "--twice"] => (SessionMode.KeepAwake, false, 2),
+       ["mouse"] => (SessionMode.MouseJiggler, false, 1),
+       _ => (null, false, 0)
    };
+
+   if (selection.Mode is not { } mode)
+   {
+       Console.WriteLine("Usage: MouJig.NativeEngineCheck.exe power | power --display | power --twice | mouse");
+       return args is ["--help"] ? 0 : 2;
+   }
+
    var duration = TimeSpan.FromMinutes(2);
+   var mouseOptions = new MouseJigglerOptions();
+   ISessionStrategy strategy = mode == SessionMode.KeepAwake
+       ? new KeepAwakeStrategy(new KeepAwakeOptions(selection.KeepDisplayOn))
+       : new MouseJigglerStrategy(mouseOptions);
    var engine = new SessionEngine(new Dictionary<SessionMode, ISessionStrategy>
    {
-       [SessionMode.KeepAwake] = new KeepAwakeStrategy(new KeepAwakeOptions(args.Contains("--display"))),
-       [SessionMode.MouseJiggler] = new MouseJigglerStrategy(new MouseJigglerOptions())
+       [mode] = strategy
    });
 
    var interrupt = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-   Console.CancelKeyPress += (_, signal) =>
+   ConsoleCancelEventHandler cancel = (_, signal) =>
    {
        signal.Cancel = true;
        interrupt.TrySetResult();
    };
+   Console.CancelKeyPress += cancel;
 
    try
    {
-       if (!await engine.StartAsync(new SessionOptions(mode, duration)))
+       Console.WriteLine($"{mode} (PID {Environment.ProcessId}), planned sessions: {selection.Runs}.");
+       Console.WriteLine(mode == SessionMode.KeepAwake
+           ? $"Display retention: {selection.KeepDisplayOn}."
+           : $"Interval: {mouseOptions.Interval}. Nominal displacement: {mouseOptions.DisplacementPixels} px.");
+       Console.WriteLine($"Maximum running time per session: {duration}. Press Ctrl+C in this console to stop.");
+
+       for (int run = 1; run <= selection.Runs; run++)
        {
-           throw new InvalidOperationException("The session did not start.");
+           if (interrupt.Task.IsCompleted)
+           {
+               Console.Error.WriteLine("Cancelled before all planned sessions started.");
+               return 1;
+           }
+
+           Console.WriteLine($"{DateTimeOffset.Now:O} Starting session {run} of {selection.Runs}.");
+           int result = await RunSessionAsync(engine, new SessionOptions(mode, duration), interrupt.Task);
+
+           if (mode == SessionMode.KeepAwake)
+           {
+               Console.WriteLine("The host remains open for 15 seconds for post-stop power diagnostics.");
+               await Task.Delay(TimeSpan.FromSeconds(15));
+           }
+
+           if (result != 0)
+           {
+               return result;
+           }
        }
 
-       Console.WriteLine($"{mode} active for at most {duration.TotalSeconds} seconds. Press Ctrl+C to stop early.");
-       if (await Task.WhenAny(Task.Delay(duration + TimeSpan.FromSeconds(2)), interrupt.Task) != interrupt.Task
-           && engine.Snapshot.State != SessionState.Stopped)
-       {
-           throw new InvalidOperationException("The session did not stop successfully at its deadline.");
-       }
+       return 0;
    }
    finally
    {
-       await engine.StopAsync();
-       Console.WriteLine(engine.Snapshot);
+       Console.CancelKeyPress -= cancel;
+   }
+
+   static async Task<int> RunSessionAsync(SessionEngine engine, SessionOptions options, Task interrupt)
+   {
+       bool started = false;
+       bool requestedStop = false;
+       Exception? runError = null;
+       Exception? stopError = null;
+
+       try
+       {
+           Task<bool> startup = engine.StartAsync(options);
+           if (await Task.WhenAny(startup, interrupt) == startup)
+           {
+               started = await startup;
+           }
+
+           if (started)
+           {
+               Console.WriteLine($"{DateTimeOffset.Now:O} Session started.");
+               while (engine.Snapshot.State == SessionState.Running)
+               {
+                   if (await Task.WhenAny(Task.Delay(100), interrupt) == interrupt)
+                   {
+                       requestedStop = engine.Snapshot.State == SessionState.Running;
+                       break;
+                   }
+               }
+           }
+       }
+       catch (Exception error)
+       {
+           runError = error;
+       }
+       finally
+       {
+           try
+           {
+               await engine.StopAsync();
+           }
+           catch (Exception error)
+           {
+               stopError = error;
+           }
+       }
+
+       SessionSnapshot final = engine.Snapshot;
+       Console.WriteLine($"{DateTimeOffset.Now:O} Final snapshot: {final}");
+       if (runError is not null && runError != final.Failure)
+       {
+           Console.Error.WriteLine($"Start or observation failed: {runError}");
+       }
+       if (stopError is not null)
+       {
+           Console.Error.WriteLine($"Cleanup failed: {stopError}");
+       }
+       if (final.Failure is not null)
+       {
+           Console.Error.WriteLine($"Session failed: {final.Failure}");
+       }
+       if (!started)
+       {
+           Console.Error.WriteLine(interrupt.IsCompleted
+               ? "Stopped before startup was confirmed."
+               : "Startup did not complete.");
+       }
+
+       bool expired = final.Elapsed >= options.MaximumDuration;
+       if (runError is not null || stopError is not null || !started
+           || final.State != SessionState.Stopped || final.Failure is not null)
+       {
+           return 1;
+       }
+       if (!expired && !requestedStop)
+       {
+           Console.Error.WriteLine("Session ended before the deadline without an explicit stop.");
+           return 1;
+       }
+
+       Console.WriteLine(expired ? "Session expired and cleanup completed." : "Session stopped by Ctrl+C and cleanup completed.");
+       return 0;
    }
    ```
 
-3. Run `dotnet build $checkProject -c Release` from the checkout. Use `dotnet run --project $checkProject -c Release --no-build -- mouse` for Mouse Jiggler. Use `-- power` and `-- power --display` for the two Keep Awake runs. Test one mode at a time. Compare observations before, during, and after each run. Stop one run of each mode with Ctrl+C and let another reach its deadline. Confirm the host exits and record its final snapshot and any faults.
+3. Build from the checkout root. If `dotnet` is absent from `PATH`, use the installed x64 CLI as described in the [README](../../README.md#build-and-test).
+
+   ```powershell
+   dotnet build $checkProject --configuration Release --artifacts-path artifacts/mj-h01-4/host-build '-p:PlatformTarget=x64'
+   & '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe' --help
+   ```
+
+4. After authorization, run one mode at a time from the checkout root. Start in a console that can receive Ctrl+C. For mouse runs, return focus to the innocuous test window early enough for the pointer to be idle at the first interval. Return focus to the console and press Ctrl+C for the explicit stop check. Wait for the final snapshot and process exit. Let a separate run reach the engine deadline. The 120-second maximum applies while Running. Startup and cleanup are outside that interval, and the host waits for cleanup to finish.
+
+   | Mode | Exact command | Expected effect during the run |
+   | --- | --- | --- |
+   | Keep Awake | `& '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe' power` | One idle system sleep request. |
+   | Keep Awake with display retention | `& '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe' power --display` | One idle system sleep request and one idle display request. |
+   | Mouse Jiggler | `& '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe' mouse` | One small horizontal cursor movement per eligible attempt, with the first attempt after 30 seconds. |
+   | Keep Awake consecutive sessions (KA-06) | `& '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe' power --twice` | Two sessions in the same process and engine, each with one system request. Allow up to 240 seconds of Running across both sessions. Ctrl+C also cancels any remaining session. |
+
+   Every Keep Awake run keeps the process open for 15 seconds after cleanup so a second console can verify release while the host PID is still alive. In KA-06, collect that evidence before the second start and again before exit. Record `$LASTEXITCODE` immediately after the command exits. `0` requires a clean `Stopped` snapshot after Ctrl+C or expiration for every planned session. `1` covers an incomplete or skipped session, a fault, failed cleanup, or unexpected early completion. `2` means invalid arguments. Use the scenario-specific observations to determine PASS, including when the host exits with `0`.
+
+### Essential runs for owner authorization
+
+Confirm the Windows 11 x64 test machine, active physical console, unelevated standard-user host and innocuous foreground window. Use a separate PowerShell console for read-only power diagnostics. Record the baseline with `powercfg.exe /a` and `powercfg.exe /requests` before the first run. Use the existing host from the repository root when it was built from the same product tree. Set its path without starting a session.
+
+```powershell
+$checkExe = '.\artifacts\mj-h01-4\host-build\bin\MouJig.NativeEngineCheck\release\MouJig.NativeEngineCheck.exe'
+```
+
+Once the owner explicitly authorizes the rows, execute each command individually. The first three rows each create real power requests. The last three each permit cursor movement on eligible intervals. The previous table lists the expected Windows requests and motion settings. Keep every run within the engine deadline. Ctrl+C in the host console requests Stop, waits for cleanup and cancels any remaining session in `--twice`. Capture the final snapshot and `$LASTEXITCODE` for each command.
+
+| Run | Exact command | Observation and stop |
+| --- | --- | --- |
+| KA-01, KA-02, KA-03, KA-07, KA-08 | `& $checkExe power` | At most 120 seconds Running. Capture `SYSTEM`, check absence of host `DISPLAY` and observe the idle pointer. Stop with Ctrl+C, then capture release while the process is still alive. |
+| KA-04, KA-05 | `& $checkExe power --display` | At most 120 seconds Running. Capture `SYSTEM` and `DISPLAY`, let the session expire and capture both releases during the 15-second post-stop window. |
+| KA-06 | `& $checkExe power --twice` | At most 240 seconds Running across two sessions. Let both expire. Capture `SYSTEM` while each is active and check that the host's request is absent between sessions and before exit. |
+| MJ-01, MJ-02, MJ-03, MJ-08, MJ-10 | `& $checkExe mouse` | At most 120 seconds Running. Capture power baseline and a sample with the host active. Return focus to the test window in time for the 10-second idle threshold before the first interval. Observe real displacement after the full 30-second first interval. Stop with Ctrl+C after observing movement, and watch for another 30 seconds after cleanup. Check power again. |
+| MJ-04, MJ-09 | `& $checkExe mouse` | At most 120 seconds Running. Use benign keyboard or pointer activity near the first interval, then a drag or capture near a later interval. Observe an idle interval afterward. Let the session expire and observe for another 30 seconds after cleanup. |
+| MJ-05 | `& $checkExe mouse` | At most 120 seconds Running. Place the pointer near each horizontal edge of the same monitor on separate eligible intervals. Allow at least 10 seconds idle before each observed attempt. Stop with Ctrl+C after both observations. |
+
+Record human input and console focus changes on the mouse timeline. Capture power diagnostics early enough to restore the test window and the idle window before observing movement. If a result is inconclusive, record the missing evidence and confirm authorization for a repeat before starting one. The essential runs leave the current Windows power plan, display configuration and security settings in place. Separate authorization covers each disruptive action in the additional cases.
 
 ### Keep Awake scenarios
 
 1. Record `powercfg /a` and `powercfg /requests` at baseline. Use a separate diagnostic console if inspecting requests requires elevation. Keep the test host under the standard account.
-2. During each run, verify the test process and the `MouJig Keep Awake session` reason under `SYSTEM`. Verify `DISPLAY` exists for the run with `--display`. After each run, check that the test process's entries disappear. Confirm that a Keep Awake session produces no cursor motion.
+2. During each run, verify the `MouJig.NativeEngineCheck.exe` process and the `MouJig Keep Awake session` reason under `SYSTEM`. Verify `DISPLAY` exists for the run with `--display`. During the 15-second observation window, check that the test process's entries disappear while it is still alive. Confirm that a Keep Awake session produces no cursor motion. A registered request is evidence of registration. To claim that Windows prevented idle sleep, observe the idle timeout separately.
 3. Observe idle timeout with settings and a finite test duration that allow the comparison. Exercise explicit Sleep, console lock, and shutdown in separate runs. Compare AC and Modern Standby on battery where available. Record whether explicit Sleep removes the requests and separate Windows power policy from what the strategy requests. Leave Windows power policies and other applications' requests untouched. [Powercfg diagnostics](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options#requests) · [Windows power limitations](../adr/ADR-004-native-windows-integration.md#windows-limits)
 
 ### Mouse Jiggler scenarios
