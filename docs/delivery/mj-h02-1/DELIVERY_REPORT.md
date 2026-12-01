@@ -6,7 +6,7 @@
 
 **Validación visual** Smoke de ambos modos en apariencia oscura. Apariencia clara, alto contraste y matriz de DPI pendientes de revisión.
 
-**Activación real desde la UI** Pendiente de autorización específica. El smoke se ejecutó en `Stopped`.
+**Activación real desde la UI** Dos corridas controladas autorizadas y aprobadas el 1 de diciembre de 2026. [Evidencia funcional](#validación-funcional-controlada-desde-la-ui)
 
 ## Baseline y commits
 
@@ -16,7 +16,8 @@ Se verificó `origin/main` en `54fd7e49703bf475125f478f09ef502b0630d265`, con la
 | --- | --- |
 | `08e82f2` | `docs: consolidate approved MouJig R1 desktop design` |
 | `c390bb8` | `feat: implement the R1 functional desktop shell` |
-| Commit que contiene este informe | `test: verify desktop session flow and document delivery` |
+| `d40b267` | `test: verify desktop session flow and document delivery`. SHA del código validado en las dos corridas. |
+| Actualización de este informe | `docs: record controlled desktop validation` |
 
 La [historia de la rama](https://github.com/ijchavez/moujig/commits/codex/mj-h02-1-functional-desktop-shell/) y su [CI de Windows](https://github.com/ijchavez/moujig/actions/workflows/ci.yml?query=branch%3Acodex%2Fmj-h02-1-functional-desktop-shell) identifican los resultados remotos por commit.
 
@@ -57,6 +58,41 @@ Se revisaron legibilidad, alineación, espaciado y foco visible. El selector, la
 
 Los nombres de controles R1 aparecieron como identificadores en la inspección puntual del escritorio. La exposición de controles futuros, los lectores de pantalla y la compatibilidad con distintas configuraciones de UI Automation quedan para su validación correspondiente.
 
+## Validación funcional controlada desde la UI
+
+El 1 de diciembre de 2026 se compiló Release desde `d40b2675c2f71ce2a3e02a84a2c13c04374fa336`, con SDK 10.0.404 y una ruta de artefactos aislada. Se usó la consola física de Windows 11 x64, build 26300.10075. MouJig corrió como usuario estándar. Ambas sesiones terminaron por una acción explícita en menos de 44 segundos cada una, dentro del límite autorizado de 120 segundos. Las horas de las tablas corresponden a Buenos Aires.
+
+### Corrida 1 · Mouse Jiggler
+
+| Observación | Evidencia |
+| --- | --- |
+| Start, 15:38:06.583 | Intervalo de 30 s y movimiento nominal de 2 px. La ventana mostró `Running` y `00:00:00`. Modo, intervalo, desplazamiento y duración quedaron bloqueados. |
+| Primer intervalo, 15:38:36.710 | Tras casi 30 s sin entrada, el muestreo pasivo registró un desplazamiento horizontal de **+2 px físicos**, de `(-582, 254)` a `(-580, 254)`. La captura posterior mostró `00:00:33` con la configuración aún bloqueada. |
+| Stop, 15:38:46.804 | La ventana volvió a `Stopped` a las 15:38:47.134, congeló el tiempo en `00:00:40` y habilitó la configuración. |
+| Después de Stop | **679 muestras válidas durante 32,447 s**, sin cambio de posición. |
+
+[Captura en Running](controlled-mouse-running.jpg) · [Captura después de Stop](controlled-mouse-stopped.jpg) · [API de lectura de posición física](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getphysicalcursorpos)
+
+### Corrida 2 · Keep Awake
+
+Se mantuvo desactivada la opción **Keep display on**. El propietario abrió un recolector separado para ejecutar `powercfg /requests`, ya que Windows denegó el diagnóstico al token estándar. El recolector guardó únicamente los conteos de las solicitudes con el motivo `MouJig Keep Awake session`. Las lecturas que figuran abajo devolvieron código 0. [Diagnóstico de solicitudes de energía de Windows](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options#requests)
+
+| Fase | Hora | SYSTEM | DISPLAY |
+| --- | --- | ---: | ---: |
+| Antes de Start | 15:39:44.369 | 0 | 0 |
+| Running tras Start a las 15:40:07.233 | 15:40:07.798 | 1 | 0 |
+| Diálogo de confirmación tras pulsar X a las 15:40:14.990 | 15:40:21.858 | 1 | 0 |
+| Primera lectura tras confirmar Sí a las 15:40:49.459 | 15:40:50.078 | 0 | 0 |
+| Segunda lectura tras confirmar Sí | 15:40:50.864 | 0 | 0 |
+
+El diálogo pidió detener la sesión antes de salir. Se confirmó **Sí** con el teclado. La ventana quedó cerrada y la segunda lectura confirmó la ausencia de solicitudes propias a los 44 s de Start. El proceso devolvió código 0 y el inventario posterior contó cero procesos de MouJig. Esta prueba acredita registro y liberación en el flujo de cierre. El comportamiento ante el vencimiento de un temporizador de suspensión queda fuera de esta verificación. [Captura en Running](controlled-keep-running.jpg) · [Captura del diálogo de salida](controlled-keep-close-confirmation.jpg)
+
+La verificación local de este build también obtuvo 101 pruebas aprobadas y un TRX válido. Los registros crudos de UI, puntero y energía quedaron en `artifacts/mj-h02-1/controlled-validation`. Las capturas publicadas se limitan a MouJig y su diálogo.
+
+### Hallazgo visual
+
+En la apariencia oscura, varias etiquetas y valores de controles deshabilitados pierden contraste durante `Running`. Se observa en los selectores de Mouse Jiggler y en la casilla **Keep display on**. El panel de estado, el tiempo y el botón Stop se mantienen legibles. Registrado para revisión visual de H02.4. [Captura Mouse Jiggler](controlled-mouse-running.jpg) · [Captura Keep Awake](controlled-keep-running.jpg)
+
 ## Quality gates locales
 
 | Verificación | Resultado observado |
@@ -80,12 +116,12 @@ Reapareció el bloqueo del apphost durante un rebuild intermedio (MSB3027/MSB302
 
 | Requisitos | Evidencia y alcance de revisión |
 | --- | --- |
-| RF-01, RF-02, RF-03, RF-06, RF-07 | Inicio detenido y configuración visible en el smoke. Las pruebas con dobles cubren ambos modos, opciones sucesivas, Stop, cancelación inicial y expiración. |
-| RF-11, RF-12, RNF-09 | Mapeo de estados, tiempo mayor de 24 horas y presentación de fallos comprobados con dobles. |
-| RF-14, RF-16, RNF-04, RNF-05, RNF-06 | Cierre desde Stopped comprobado en Release. Durante una sesión, las esperas de cancelación y limpieza se comprobaron con dobles. La validación nativa previa corresponde a H01.4. |
+| RF-01, RF-02, RF-03, RF-06, RF-07 | Inicio detenido y configuración visible en el smoke. Las corridas controladas comprobaron activación por modo, bloqueo de opciones y Stop explícito. Los dobles cubren opciones sucesivas, cancelación inicial y expiración. |
+| RF-11, RF-12, RNF-09 | Running, Stopped y avance del tiempo observados en Release. El tiempo mayor de 24 horas y la presentación de fallos se comprobaron con dobles. |
+| RF-14, RF-16, RNF-04, RNF-05, RNF-06 | La corrida de Keep Awake verificó confirmación de cierre, liberación de SYSTEM y salida del proceso. La de Mouse Jiggler verificó Stop y un intervalo posterior sin desplazamiento. |
 | RNF-08, RNF-12, RNF-15 | Opciones validadas, teclado y nombres accesibles, auditoría de dependencias e imports. |
 
-Quedan pendientes la activación real desde la UI, una captura Light cuando exista un entorno adecuado y la validación amplia de alto contraste, DPI, lector de pantalla y Designer de Visual Studio. La prueba de cierre corresponde al flujo normal de la ventana. Las intervenciones del sistema operativo y escenarios disruptivos se mantienen en H03.
+Quedan pendientes una captura Light cuando exista un entorno adecuado y la validación amplia de alto contraste, DPI, lector de pantalla y Designer de Visual Studio. La prueba de cierre corresponde al flujo normal de la ventana. Los cuatro escenarios adicionales de H01.4 y las intervenciones disruptivas del sistema operativo se mantienen en H03.
 
 ## Ejecutar y revisar
 
@@ -99,6 +135,6 @@ dotnet run --project src/MouJig.Desktop/MouJig.Desktop.csproj -c Release --no-bu
 
 El ejecutable estándar queda en `src/MouJig.Desktop/bin/Release/net10.0-windows/MouJig.exe`. Si vuelve el bloqueo, repetí restore y build con el mismo `--artifacts-path artifacts/mj-h02-1/release` y ejecutá `artifacts/mj-h02-1/release/bin/MouJig.Desktop/release/MouJig.exe`.
 
-Para la revisión visual, comprobá defaults, foco por teclado, selección de ambos modos y cierre en Stopped. En una validación posterior con autorización específica, iniciá un modo por vez, verificá que se bloqueen las opciones y pasen a estar editables al detener, y usá el cierre de la ventana en una de las dos corridas. Contrastá las solicitudes de energía antes y después de Keep Awake. Para Mouse Jiggler, observá un intervalo elegible y el intervalo posterior al Stop. [Estrategia de prueba Desktop](../../testing/TEST_STRATEGY.md#mj-h021-desktop-verification)
+Para la revisión visual, comprobá defaults, foco por teclado, selección de ambos modos y cierre en Stopped. La sección de validación funcional documenta las dos corridas autorizadas y las mediciones obtenidas. Cualquier nueva activación para pruebas requiere autorización específica. [Estrategia de prueba Desktop](../../testing/TEST_STRATEGY.md#mj-h021-desktop-verification)
 
 Para H02.2, reutilizar el motor de vida estable y el cierre coordinado para el menú de bandeja y Exit. Preservar la advertencia de limpieza fallida y verificar restauración, instancia única y cierre explícito durante una sesión cuando el propietario autorice ese hito. [Roadmap](../../architecture/ROADMAP.md)
