@@ -38,8 +38,16 @@ public sealed class WindowsInteropTests
 
         Assembly windows = typeof(MouseJigglerStrategy).Assembly;
         Assert.Empty(windows.GetTypes()
-            .Where(type => type != typeof(NativeMouseInput) && type != typeof(NativePowerRequests))
+            .Where(type => type != typeof(NativeMouseInput) && type != typeof(NativePowerRequests) && type != typeof(NamedPipeSession))
             .SelectMany(GetNativeImports));
+    }
+
+    [Fact]
+    public void RestoreChannelImportsOnlyTheNamedPipeClientSessionQuery()
+    {
+        DllImportAttribute import = Assert.Single(GetNativeImports(typeof(NamedPipeSession)));
+        Assert.Equal("kernel32.dll", import.Value);
+        Assert.Equal("GetNamedPipeClientSessionId", import.EntryPoint);
     }
 
     [Fact]

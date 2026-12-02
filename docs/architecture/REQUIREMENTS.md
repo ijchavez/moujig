@@ -64,6 +64,10 @@ All 16 essential cases passed on the documented native validation host. H03 reta
 | RF-14, RF-16, RNF-04, RNF-05, RNF-06 | The UI awaits cancellation and cleanup. Tests coordinate close and resource failure using doubles. The stopped-state smoke verifies process exit. Active native sessions through the UI need separate authorization and evidence. |
 | RNF-08, RNF-12, RNF-15 | Immutable, validated options, keyboard-operable controls with accessible names, and zero production NuGet dependencies. Broader DPI, screen reader and contrast-theme validation are tracked in later milestones. |
 
+## Tray evidence in MJ-H02.2
+
+MJ-H02.2 addresses RF-04 and RF-15 with notification-area minimize and restore, shared Exit, and admission by Windows account and session. For RF-14 and RF-16, the tray reuses the close contract and waits for release before process exit. Managed tests exercise admission, IPC, and bounded cancellation. Read the [delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md) for the scope of the interactive smoke.
+
 ## Non-functional requirements
 
 | ID | Objective | Future evidence |

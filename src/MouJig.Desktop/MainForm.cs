@@ -10,12 +10,17 @@ public partial class MainForm : Form
     private const string RepositoryUrl = "https://github.com/ijchavez/moujig";
 
     private readonly DesktopSession? _session;
+    private readonly WindowPlacement _placement = new();
     private DesktopTheme? _theme;
     private SessionState _state;
     private SessionCommand? _displayedCommand;
     private Exception? _commandFailure;
     private Exception? _displayedFailure;
     private bool _allowClose;
+    private bool _restoringWindow;
+
+    internal event Action<TrayDisplay>? TrayDisplayChanged;
+    internal bool ExitedWithUnconfirmedCleanup { get; private set; }
 
     public MainForm()
     {
@@ -66,6 +71,43 @@ public partial class MainForm : Form
         }
     }
 
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        if (_session is not null && !_restoringWindow && _placement.HideOnResize(WindowState))
+        {
+            // A hidden top-level window has no taskbar entry. Keep its handle for IPC.
+            Hide();
+        }
+    }
+
+    internal bool RestoreWindow()
+    {
+        if (IsDisposed || Disposing || _allowClose)
+        {
+            return false;
+        }
+
+        if (!Visible || WindowState == FormWindowState.Minimized)
+        {
+            _restoringWindow = true;
+            try
+            {
+                // WinForms applies WindowState to the native window once the form is visible.
+                Show();
+                WindowState = _placement.RestoreState;
+            }
+            finally
+            {
+                _restoringWindow = false;
+            }
+        }
+
+        // Windows may decline focus. A visible, restored form is enough to acknowledge delivery.
+        Activate();
+        return Visible && WindowState != FormWindowState.Minimized;
+    }
+
     protected override void OnSystemColorsChanged(EventArgs e)
     {
         base.OnSystemColorsChanged(e);
@@ -101,12 +143,21 @@ public partial class MainForm : Form
             mouseOptions.Visible = mouseMode;
             KeepDisplayOnCheckBox.Visible = !mouseMode;
             modeOptions.ResumeLayout(true);
+            RenderSession();
         }
     }
 
     private async void SessionActionButton_Click(object? sender, EventArgs e)
     {
-        if (_session is not { } session || _displayedCommand is not { } command)
+        if (_displayedCommand is { } command)
+        {
+            await ExecuteSessionActionAsync(command);
+        }
+    }
+
+    internal async Task ExecuteSessionActionAsync(SessionCommand command)
+    {
+        if (_session is not { } session)
         {
             return;
         }
@@ -155,22 +206,27 @@ public partial class MainForm : Form
         }
     }
 
-    private bool ConfirmStopAndExit() =>
-        MessageBox.Show(this, "Stop the session and exit MouJig?", "Exit MouJig",
+    private bool ConfirmStopAndExit()
+    {
+        RestoreWindow();
+        return MessageBox.Show(this, "Stop the session and exit MouJig?", "Exit MouJig",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+    }
 
     private bool ConfirmExitWithFailedCleanup()
     {
+        RestoreWindow();
         RenderSession();
-        return MessageBox.Show(this,
+        ExitedWithUnconfirmedCleanup = MessageBox.Show(this,
             "MouJig could not confirm that Windows resources were released. Exit anyway? Choose No to review error details.",
             "Session cleanup failed", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
             MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        return ExitedWithUnconfirmedCleanup;
     }
 
     private void RefreshTimer_Tick(object? sender, EventArgs e) => RenderSession();
 
-    private void RenderSession()
+    internal void RenderSession()
     {
         if (_session is not { } session || _theme is not { } theme || IsDisposed)
         {
@@ -213,6 +269,7 @@ public partial class MainForm : Form
         _displayedFailure = display.Failure ?? _commandFailure;
         SessionErrorLabel.Text = display.Error ?? "MouJig could not complete the command.";
         errorPanel.Visible = _displayedFailure is not null;
+        TrayDisplayChanged?.Invoke(TrayDisplay.From(display, SelectedValue<SessionMode>(ModeSelector)));
     }
 
     private void ApplyTheme(DesktopTheme theme)

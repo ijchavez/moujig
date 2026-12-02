@@ -2,7 +2,7 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-**MouJig 0.1.0** implements the **MJ-H02.1** desktop shell. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [approved design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
+**MouJig 0.1.0** implements the desktop shell and **MJ-H02.2** notification-area lifecycle. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [approved design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
 
 ## Use MouJig
 
@@ -10,7 +10,7 @@ A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 2. Select **Start session** to activate the selected mode. The button changes to **Cancel startup** during startup and **Stop session** when the engine reports Running.
 3. Select **Stop session** or close the window and confirm stopping the session. MouJig waits for cleanup. If cleanup fails, it shows the error and requires a separate decision before exiting.
 
-Minimize uses the standard Windows taskbar. Tray, preferences, keyboard shortcuts and optional Windows startup are on the [roadmap](docs/architecture/ROADMAP.md). Windows startup will default to off.
+Minimize hides the window to the Windows notification area and preserves any session. Look in the notification overflow if Windows places the icon there. Double-click the MouJig icon or select **Open MouJig** to restore it. The tray menu also provides the current session action and **Exit**. The **X** and **Exit** share the same close confirmation and cleanup. Relaunching MouJig in the same Windows user session restores the existing window. Preferences, keyboard shortcuts and optional Windows startup remain on the [roadmap](docs/architecture/ROADMAP.md).
 
 Windows 11 x64 is the initial validation platform. Windows 10 compatibility will be reviewed against Microsoft's supported configurations. MouJig makes no claim about presence or availability in other applications. Use it in accordance with applicable workplace, device, and security policies. See the [product vision](docs/architecture/PRODUCT_VISION.md) and [roadmap through 1.0.0](docs/architecture/ROADMAP.md).
 

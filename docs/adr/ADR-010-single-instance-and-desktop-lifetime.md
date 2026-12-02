@@ -1,0 +1,15 @@
+# ADR-010 — Single instance and desktop lifetime
+
+**Status** — Accepted for MJ-H02.2.
+
+Acquire a named mutex before constructing the session engine, main form or notification icon. The name includes the Windows account SID and session ID. The .NET mutex also applies current-user and current-session restrictions. The main STA thread owns and releases the mutex. A zero-timeout wait selects one primary during concurrent launches. Windows grants ownership of an abandoned mutex to the next successful waiter. A launch that loses admission remains a secondary for that invocation. [Named wait handle options](https://learn.microsoft.com/en-us/dotnet/api/system.threading.namedwaithandleoptions?view=net-10.0)
+
+Use one local message-mode named pipe for restoration. The client connects to `.` and checks the server account through `CurrentUserOnly`. The server ACL grants access to the current account and denies the Network identity. A narrow Windows adapter checks the connected client's Terminal Services session before reading any request. The channel has one server instance and supports one byte for Restore and one byte for acknowledgement. Wrong values, truncated messages and overlong messages are discarded. Each connection has a two-second budget, and the complete secondary request has a three-second budget. The second launch exits with a warning if restoration cannot be confirmed. [Named pipe security](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights) · [Client session query](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid)
+
+The primary dispatches the request to the main form's UI thread. It acknowledges a visible, restored window. It requests activation through WinForms and lets Windows arbitrate foreground focus. A successful acknowledgement confirms visibility and restored state. Keyboard focus may remain with another foreground application. [Windows foreground rules](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setforegroundwindow)
+
+Compared with a named event pair, the pipe gives each client a separate reply and avoids an acknowledgement shared across simultaneous launches. The channel supplies bounded delivery and a single fixed command. Session commands and their parameters remain inside the primary process.
+
+The main form owns the selected settings and renders the same `DesktopSession` state for the window and tray. Minimize hides the existing form. Restore makes it visible again with its previous normal or maximized placement. X and tray Exit route through `FormClosing`. A hidden form is restored before a confirmation or cleanup warning. The process returns code 2 if the owner explicitly exits with cleanup still unconfirmed.
+
+After the message loop ends, cancel IPC, hide and dispose the notification icon, dispose the menu and icons, and release the mutex. A canceled or stalled dispatch observes the connection deadline. The engine and its cleanup authority stay in the primary for the entire window lifetime. [Session composition](ADR-009-desktop-session-composition.md)
