@@ -28,3 +28,9 @@ The [vector reference](moujig-logo-r1.svg) uses a 100 × 100 viewBox. The outlin
 | H02.4 | Finish Follow Windows, Light and Dark, final iconography, About, scaling and DPI checks, accessibility, and visual review against R1. |
 
 See the [tokens](DESIGN_TOKENS.md), [desktop UX contract](DESKTOP_UX_CONTRACT.md), and [wireframes](WIREFRAMES.md).
+
+## R1.1 candidate
+
+MJ-H02.4 retains the R1 identity and refines its WinForms presentation. MainForm gives the current state prominence and keeps the session action and footer visible while the configuration scrolls as needed. Locked values remain available as read-only text. Settings uses section headings and keeps the draft actions visible. About presents the version, license, privacy statement and source link.
+
+The R1.1 refinement awaits owner review. The R1 wireframes illustrate layout and hierarchy. Release captures show how Windows renders the native controls, window chrome and themes on the tested host. [Visual and accessibility matrix](../testing/VISUAL_ACCESSIBILITY_MATRIX.md)

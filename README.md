@@ -2,7 +2,7 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-**MouJig 0.1.0** implements the desktop shell, notification-area lifecycle, and **MJ-H02.3** local settings. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [approved design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
+**MouJig 0.1.0** implements the desktop shell, notification-area lifecycle, local settings, and the **MJ-H02.4** R1.1 visual candidate. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [desktop design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
 
 ## Use MouJig
 
@@ -13,6 +13,8 @@ A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 Minimize sends the window to the notification area by default. Turn this preference off to minimize to the taskbar. Both preserve the session and keep the tray commands available. Double-click the MouJig icon or select **Open MouJig** to restore it. The **X** and tray **Exit** share the same close confirmation and cleanup. Relaunching MouJig in the same Windows user session restores the existing window.
 
 Open **Settings** from the window or tray when the engine can accept a new session. Save applies the selected behavior and shortcut. Appearance takes effect the next time MouJig opens. **Restore defaults** previews the default values, including session options, until you select **Save settings**. **Cancel** discards the draft. Launch with Windows and the Start/Stop shortcut are off by default. The default shortcut candidate is **Ctrl + Alt + J**.
+
+Open **About MouJig** from the window or tray to view the installed version, license and source link.
 
 MouJig stores preferences in `%LOCALAPPDATA%\MouJig\settings.json`. A corrupt or invalid file falls back to defaults. To recover, use **Restore defaults** and **Save settings** to keep a copy of the original. An unsupported schema is preserved and requires a compatible version. When another Windows session saves first, reopen MouJig before making further changes. [Persistence and recovery](docs/adr/ADR-011-local-preferences.md)
 

@@ -40,12 +40,7 @@ internal static class Program
 
         PreferencesStore store = new(Path.Combine(localData, "MouJig", "settings.json"));
         LoadedPreferences loaded = store.Load();
-        System.Windows.Forms.Application.SetColorMode(loaded.Value.Appearance switch
-        {
-            Appearance.Light => SystemColorMode.Classic,
-            Appearance.Dark => SystemColorMode.Dark,
-            _ => SystemColorMode.System
-        });
+        System.Windows.Forms.Application.SetColorMode(DesktopTheme.ColorMode(loaded.Value.Appearance));
         PreferencesCoordinator preferences = new(store, loaded,
             new StartupRegistration(System.Windows.Forms.Application.ExecutablePath));
         DesktopSession session = new(
