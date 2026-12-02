@@ -9,7 +9,6 @@ internal static class Program
     private static int Main()
     {
         ApplicationConfiguration.Initialize();
-        System.Windows.Forms.Application.SetColorMode(SystemColorMode.System);
         try
         {
             string name = SingleInstance.NameForCurrentSession();
@@ -33,12 +32,28 @@ internal static class Program
 
     private static int RunPrimary(string name)
     {
+        string? localData = Environment.GetEnvironmentVariable("LOCALAPPDATA");
+        if (string.IsNullOrEmpty(localData) || !Path.IsPathFullyQualified(localData))
+        {
+            localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        }
+
+        PreferencesStore store = new(Path.Combine(localData, "MouJig", "settings.json"));
+        LoadedPreferences loaded = store.Load();
+        System.Windows.Forms.Application.SetColorMode(loaded.Value.Appearance switch
+        {
+            Appearance.Light => SystemColorMode.Classic,
+            Appearance.Dark => SystemColorMode.Dark,
+            _ => SystemColorMode.System
+        });
+        PreferencesCoordinator preferences = new(store, loaded,
+            new StartupRegistration(System.Windows.Forms.Application.ExecutablePath));
         DesktopSession session = new(
             new SessionEngine(),
             options => new MouseJigglerStrategy(options),
             options => new KeepAwakeStrategy(options));
         using Icon icon = DesktopIcons.Load("app-obsidian");
-        using MainForm window = new(session) { Icon = icon };
+        using MainForm window = new(session, preferences) { Icon = icon };
         _ = window.Handle;
         using SessionTray tray = new(window);
         using RestoreChannel restore = new(name, token => window.InvokeAsync(window.RestoreWindow, token));

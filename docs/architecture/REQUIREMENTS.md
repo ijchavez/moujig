@@ -9,16 +9,16 @@ The [roadmap](ROADMAP.md) maps product requirements to milestones. MJ-H01 implem
 | RF-01 | Start and stop a session explicitly. Start the application in the stopped state. | MJ-H01, MJ-H02 |
 | RF-02 | Configure the motion interval. | MJ-H01, MJ-H02 |
 | RF-03 | Configure the cursor displacement. | MJ-H01, MJ-H02 |
-| RF-04 | Minimize to the system tray with an explicit Exit action. | MJ-H02.2 |
+| RF-04 | Minimize to the system tray by default, with standard taskbar minimize available as a preference. Keep an explicit Exit action. | MJ-H02.2, MJ-H02.3 |
 | RF-05 | Avoid interfering with active use of the computer. | MJ-H01, MJ-H03 |
 | RF-06 | Configure a maximum session duration. | MJ-H01, MJ-H02 |
 | RF-07 | Use Keep Awake independently, with optional display retention. | MJ-H01.2, MJ-H02 |
-| RF-08 | Persist preferences locally. | MJ-H02.3 |
-| RF-09 | Configure a keyboard shortcut. | MJ-H02.3 |
+| RF-08 | Persist validated general and operational preferences locally, with explicit recovery and defaults restoration. | MJ-H02.3 |
+| RF-09 | Offer an opt-in configurable global Start/Stop shortcut. | MJ-H02.3 |
 | RF-10 | Offer optional Windows startup, disabled by default. Sessions still require explicit activation. | MJ-H02.3 |
 | RF-11 | Show the current operating state. | MJ-H02 |
 | RF-12 | Show elapsed session time. | MJ-H02 |
-| RF-13 | Select light or dark appearance. | MJ-H02.3, MJ-H02.4 |
+| RF-13 | Select Follow Windows, Light or Dark. Apply the choice at next launch in MJ-H02.3. | MJ-H02.3, MJ-H02.4 |
 | RF-14 | Release resources on stop or close, with no MouJig process remaining after Exit. | MJ-H01, MJ-H02.1, MJ-H02.2, MJ-H03 |
 | RF-15 | Enforce a single instance with the intended Windows session scope. | MJ-H02.2, MJ-H03 |
 | RF-16 | Restore normal system behavior on session end by releasing requests owned by MouJig. | MJ-H01, MJ-H03 |
@@ -67,6 +67,10 @@ All 16 essential cases passed on the documented native validation host. H03 reta
 ## Tray evidence in MJ-H02.2
 
 MJ-H02.2 addresses RF-04 and RF-15 with notification-area minimize and restore, shared Exit, and admission by Windows account and session. For RF-14 and RF-16, the tray reuses the close contract and waits for release before process exit. Managed tests exercise admission, IPC, and bounded cancellation. Read the [delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md) for the scope of the interactive smoke.
+
+## Settings evidence in MJ-H02.3
+
+Managed tests for RF-04 and RF-08 through RF-10 cover minimize behavior, schema validation and recovery, cross-session write conflicts, and startup and hotkey lifecycle through doubles. RF-01 still applies at every launch. RF-13 uses the saved appearance at startup. The [delivery evidence](../delivery/mj-h02-3/DELIVERY_REPORT.md) records the interactive checks and Windows validation still pending.
 
 ## Non-functional requirements
 

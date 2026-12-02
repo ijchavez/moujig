@@ -44,8 +44,10 @@ internal sealed class RestoreChannel : IDisposable
             return await pipe.ReadAsync(frame, token).ConfigureAwait(false) == 1 &&
                 pipe.IsMessageComplete && frame[0] == Restored;
         }
-        catch (Exception exception) when (exception is OperationCanceledException or IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (exception is OperationCanceledException or IOException or
+            UnauthorizedAccessException or InvalidOperationException)
         {
+            // Windows can disconnect a rejected pipe while .NET validates its owner or sets the read mode.
             return false;
         }
     }

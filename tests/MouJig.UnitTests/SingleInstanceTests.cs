@@ -146,13 +146,24 @@ public sealed class SingleInstanceTests
     {
         string name = UniqueName();
         int requests = 0;
+        int rejectedConnections = 0;
         using RestoreChannel channel = OpenTestChannel(name, _ =>
         {
             Interlocked.Increment(ref requests);
             return Task.FromResult(true);
-        }, isClientInSession: false);
+        }, () =>
+        {
+            Interlocked.Increment(ref rejectedConnections);
+            return false;
+        });
 
-        Assert.False(await RestoreChannel.RequestRestoreAsync(name, TestContext.Current.CancellationToken));
+        const int attempts = 16;
+        for (int attempt = 0; attempt < attempts; attempt++)
+        {
+            Assert.False(await RestoreChannel.RequestRestoreAsync(name, TestContext.Current.CancellationToken));
+        }
+
+        Assert.Equal(attempts, Volatile.Read(ref rejectedConnections));
         Assert.Equal(0, Volatile.Read(ref requests));
     }
 
@@ -170,12 +181,12 @@ public sealed class SingleInstanceTests
     }
 
     private static RestoreChannel OpenTestChannel(string name, Func<CancellationToken, Task<bool>> restore,
-        bool isClientInSession = true)
+        Func<bool>? isClientInSession = null)
     {
         // Exercise the real message transport without relying on the CI host's interactive session.
         NamedPipeServerStream pipe = new(RestoreChannel.PipeName(name), PipeDirection.InOut, 1,
             PipeTransmissionMode.Message, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-        return new RestoreChannel(_ => isClientInSession, pipe, restore);
+        return new RestoreChannel(_ => isClientInSession?.Invoke() ?? true, pipe, restore);
     }
 
     private static string UniqueName() => $"MouJig.Test.{Guid.NewGuid():N}";

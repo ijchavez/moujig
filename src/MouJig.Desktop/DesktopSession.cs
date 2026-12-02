@@ -119,7 +119,14 @@ internal sealed record SessionDisplay(
     SessionCommand? Command,
     string? Error,
     Exception? Failure,
-    SessionMode? Mode);
+    SessionMode? Mode)
+{
+    public SessionDisplay WithSettingsGate(bool editing, bool closing) => this with
+    {
+        CanConfigure = CanConfigure && !editing && !closing,
+        Command = Command == SessionCommand.Start && (editing || closing) ? null : Command
+    };
+}
 
 internal enum SessionCommand
 {

@@ -7,6 +7,7 @@ internal sealed class SessionTray : IDisposable
     private readonly ContextMenuStrip _menu = new();
     private readonly ToolStripLabel _status = new() { Name = "TraySessionStatus" };
     private readonly ToolStripMenuItem _action = new() { Name = "TraySessionAction" };
+    private readonly ToolStripMenuItem _settings = new("Settings") { Name = "TraySettings" };
     private readonly Dictionary<TrayIconKind, Icon> _icons = new();
     private readonly string _palette = DesktopIcons.TrayPalette();
     private TrayDisplay? _display;
@@ -19,6 +20,7 @@ internal sealed class SessionTray : IDisposable
             ToolStripMenuItem open = new("Open MouJig") { Name = "TrayOpen" };
             ToolStripMenuItem exit = new("Exit") { Name = "TrayExit" };
             open.Click += (_, _) => _window.RestoreWindow();
+            _settings.Click += (_, _) => _window.OpenSettings();
             exit.Click += (_, _) => _window.Close();
             _action.Click += async (_, _) =>
             {
@@ -28,7 +30,7 @@ internal sealed class SessionTray : IDisposable
                 }
             };
 
-            _menu.Items.AddRange([_status, new ToolStripSeparator(), open, _action, new ToolStripSeparator(), exit]);
+            _menu.Items.AddRange([_status, new ToolStripSeparator(), open, _action, _settings, new ToolStripSeparator(), exit]);
             _notification.ContextMenuStrip = _menu;
             _notification.MouseDoubleClick += (_, e) =>
             {
@@ -68,6 +70,7 @@ internal sealed class SessionTray : IDisposable
         _status.Text = display.Status;
         _action.Text = display.Action;
         _action.Enabled = display.Command is not null;
+        _settings.Enabled = display.CanOpenSettings;
     }
 
     public void Dispose()

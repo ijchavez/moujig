@@ -4,11 +4,11 @@ internal sealed class WindowPlacement
 {
     public FormWindowState RestoreState { get; private set; } = FormWindowState.Normal;
 
-    public bool HideOnResize(FormWindowState state)
+    public bool HideOnResize(FormWindowState state, bool minimizeToTray = true)
     {
         if (state == FormWindowState.Minimized)
         {
-            return true;
+            return minimizeToTray;
         }
 
         RestoreState = state;

@@ -23,9 +23,15 @@ Mouse Jiggler description: “Small cursor movements during eligible idle interv
 
 Open in Stopped. Poll the engine for presentation only. Display elapsed hours beyond 24 without wrapping. Show friendly fault text and make diagnostic details available. Only the engine can confirm admission, startup, completion or release. Capture the selected options for each accepted session. [Session lifecycle](../architecture/SESSION_LIFECYCLE.md)
 
-Minimize hides the window to the Windows notification area. Its existing settings and session remain in place. Double-click the icon or select **Open MouJig** to restore the same window. A second launch in the same Windows user session requests the same restoration. The menu shows the current state and mode, **Open MouJig**, the current session action, and **Exit**. Windows controls the icon's placement in the visible notification area or its overflow.
+Minimize hides the window to the notification area by default. Disabling the preference uses taskbar minimize. In both cases the existing settings and session remain in place. Double-click the icon or select **Open MouJig** to restore the same window. A second launch in the same Windows user session requests the same restoration. The tray menu shows the current state and mode, **Open MouJig**, the current session action, **Settings**, and **Exit**. Windows controls the icon's placement in the visible notification area or its overflow.
 
-Closing with X and selecting Exit both ask whether to cancel closing or stop and exit when a session is active or in transition. Restore a hidden window before showing either confirmation or a cleanup warning. Await cleanup before closing. If cleanup fails, retain the failed state and offer a separate explicit decision to exit with a warning. Preferences and settings controls belong to later milestones.
+Closing with X and selecting Exit both ask whether to cancel closing or stop and exit when a session is active or in transition. Restore a hidden window before showing either confirmation or a cleanup warning. Await cleanup before closing. If cleanup fails, retain the failed state and offer a separate explicit decision to exit with a warning.
+
+## Settings
+
+The window and tray open the same modal Settings dialog when admission is available. It groups appearance, behavior, keyboard shortcut, and privacy. **Save settings** commits the draft. **Cancel** discards it. **Restore defaults** previews the defaults for this dialog and for session options, with a separate save to apply them. Pending edits block Start. When cleanup retains the engine slot, Settings stays disabled.
+
+**Follow Windows**, **Light**, and **Dark** take effect on the next launch. The optional Windows startup entry and shortcut are off by default. The candidate shortcut is **Ctrl + Alt + J**. An unavailable shortcut or startup entry shows a message. Settings shows the local-storage and privacy disclosures. [Implementation decisions](../architecture/ARCHITECTURE.md#preferences-and-windows-integrations)
 
 | Purpose | WinForms `Name` |
 | --- | --- |
@@ -36,6 +42,10 @@ Closing with X and selecting Exit both ask whether to cancel closing or stop and
 | Maximum duration | `DurationSelector` |
 | Display retention | `KeepDisplayOnCheckBox` |
 | Main action and error | `SessionActionButton`, `SessionErrorLabel` |
-| Settings (future) | `SettingsButton` |
+| Settings entry points | `SettingsButton`, `TraySettings` |
+| Dialog and appearance | `SettingsForm`, `ThemeSelector` |
+| Behavior | `MinimizeToTrayCheckBox`, `LaunchWithWindowsCheckBox` |
+| Shortcut | `EnableHotkeyCheckBox`, `HotkeyModifiersSelector`, `HotkeyKeySelector` |
+| Actions and error | `SaveSettingsButton`, `CancelSettingsButton`, `RestoreDefaultsButton`, `SettingsErrorLabel` |
 
 `Name` identifies the controls in code. Determine actual UI Automation properties through inspection when the owner undertakes automation.
