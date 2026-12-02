@@ -27,6 +27,8 @@ Se verificó que la PR #7 quedó integrada mediante el merge commit `2d365ee4d5c
 
 [Estrategia de pruebas](../../testing/TEST_STRATEGY.md#mj-h023-settings-and-persistence-verification) · [Guía para desarrolladores Java](../../learning/H02_3_SETTINGS_AND_PERSISTENCE_FOR_JAVA_DEVELOPERS.md)
 
+El primer CI de rama, sobre `7d13777`, confirmó las 147 pruebas y el build Release con cero errores y advertencias. La Draft PR reúne los resultados de CI del commit publicado más reciente. [CI inicial de rama](https://github.com/ijchavez/moujig/actions/runs/46927302544) · [Draft PR #9](https://github.com/ijchavez/moujig/pull/9)
+
 ## Smoke visual y validaciones pendientes
 
 Se abrió el ejecutable Release en una sesión interactiva de Windows con `LOCALAPPDATA` aislado para el proceso. Se observó la ventana principal en `Stopped`, con Mouse Jiggler, 30 segundos, 2 px, 30 minutos y el botón `Settings`. El controlador de escritorio se detuvo antes de abrir el diálogo y siguió reportando el bloqueo al intentar reanudar. Quedaron pendientes la revisión visual de Settings, Save, Cancel, Restore defaults, relanzamiento con preferencias guardadas, las capturas del recorrido y el cierre de esa instancia. La comprobación posterior encontró el PID de prueba `41056` aún abierto y el directorio de preferencias aislado sin archivos de preferencias.
