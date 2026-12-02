@@ -1,0 +1,142 @@
+{
+  "reviewedHead": "c3c357b7f976ba747ad7e3d0e14a96ece6d17763",
+  "buildVersion": "0.1.0+c3c357b7f976ba747ad7e3d0e14a96ece6d17763",
+  "executableRelative": "artifacts/mj-h02-3/native-settings-validation/release/bin/MouJig.Desktop/release/MouJig.exe",
+  "localDataRelative": "artifacts/mj-h02-3/smoke-localappdata",
+  "registryValue": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\MouJig",
+  "startup": [
+    {
+      "phase": "baseline",
+      "timestamp": "2026-12-02T14:20:19.5484203-03:00",
+      "runEntryPresent": false,
+      "kind": null,
+      "command": null,
+      "exactQuotedAbsoluteCommand": false,
+      "startupArgument": null,
+      "launchWithWindows": false,
+      "enableHotkey": false,
+      "isolatedSha256": "F3B19BCB8F2110E7B81B3CA08CEADAD87561774A2317DEAFF6E5791724BE15DA",
+      "ownerSettingsPresent": false
+    },
+    {
+      "phase": "enabled",
+      "timestamp": "2026-12-02T14:22:00.8560096-03:00",
+      "runEntryPresent": true,
+      "kind": "String",
+      "command": "%REPO%\\artifacts\\mj-h02-3\\native-settings-validation\\release\\bin\\MouJig.Desktop\\release\\MouJig.exe",
+      "exactQuotedAbsoluteCommand": true,
+      "startupArgument": "--moujig-windows-startup",
+      "launchWithWindows": true,
+      "enableHotkey": false,
+      "isolatedSha256": "F9C1EEE35872FF80559237A0A2786CE58CE227B01C05D215A4C31CAE88C27D32",
+      "ownerSettingsPresent": false
+    },
+    {
+      "phase": "disabled",
+      "timestamp": "2026-12-02T14:22:23.0801711-03:00",
+      "runEntryPresent": false,
+      "kind": null,
+      "command": null,
+      "exactQuotedAbsoluteCommand": false,
+      "startupArgument": null,
+      "launchWithWindows": false,
+      "enableHotkey": false,
+      "isolatedSha256": "F3B19BCB8F2110E7B81B3CA08CEADAD87561774A2317DEAFF6E5791724BE15DA",
+      "ownerSettingsPresent": false
+    },
+    {
+      "phase": "final",
+      "timestamp": "2026-12-02T14:25:17.0213046-03:00",
+      "runEntryPresent": false,
+      "kind": null,
+      "command": null,
+      "exactQuotedAbsoluteCommand": false,
+      "startupArgument": null,
+      "launchWithWindows": false,
+      "enableHotkey": false,
+      "isolatedSha256": "18DCD11991D17950393FE4D2391FC6DCE7F7BEE16A98CA8BA88DDDEAD564EA81",
+      "ownerSettingsPresent": false
+    }
+  ],
+  "hotkey": {
+    "chord": "Ctrl + Alt + J",
+    "probes": [
+      {
+        "phase": "before",
+        "timestamp": "2026-12-02T14:22:46.3769392-03:00",
+        "pid": 34484,
+        "session": 2,
+        "registered": true,
+        "released": true,
+        "nativeError": null
+      },
+      {
+        "phase": "after",
+        "timestamp": "2026-12-02T14:24:16.0705583-03:00",
+        "pid": 21364,
+        "session": 2,
+        "registered": true,
+        "released": true,
+        "nativeError": null
+      }
+    ],
+    "roundTrip": {
+      "startedAt": "2026-12-02T17:23:48.462Z",
+      "observedRunning": true,
+      "activeSample": {
+        "timestamp": "2026-12-02T14:23:49.3326293-03:00",
+        "exitCode": 0,
+        "system": 1,
+        "display": 0
+      },
+      "stopAt": "2026-12-02T17:23:49.741Z",
+      "stoppedAt": "2026-12-02T17:23:50.268Z",
+      "stopMethod": "Ctrl + Alt + J",
+      "released": {
+        "timestamp": "2026-12-02T14:23:50.1315954-03:00",
+        "exitCode": 0,
+        "system": 0,
+        "display": 0
+      }
+    },
+    "keyToStoppedSeconds": 1.806
+  },
+  "power": {
+    "samples": 216,
+    "activeSamples": 1,
+    "baseline": {
+      "timestamp": "2026-12-02T14:20:56.413699-03:00",
+      "exitCode": 0,
+      "system": 0,
+      "display": 0
+    },
+    "during": [
+      {
+        "timestamp": "2026-12-02T14:23:49.3326293-03:00",
+        "exitCode": 0,
+        "system": 1,
+        "display": 0
+      }
+    ],
+    "after": [
+      {
+        "timestamp": "2026-12-02T14:23:50.1315954-03:00",
+        "exitCode": 0,
+        "system": 0,
+        "display": 0
+      },
+      {
+        "timestamp": "2026-12-02T14:23:50.9452161-03:00",
+        "exitCode": 0,
+        "system": 0,
+        "display": 0
+      }
+    ]
+  },
+  "exit": {
+    "PID": 15260,
+    "ExitCode": 0,
+    "Remaining": 0,
+    "Timestamp": "2026-12-02T14:25:05.8431304-03:00"
+  }
+}

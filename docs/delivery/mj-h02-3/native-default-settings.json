@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "preferences": {
+    "session": {
+      "mode": "mouseJiggler",
+      "interval": "00:00:30",
+      "displacement": 2,
+      "maximumDuration": "00:30:00",
+      "keepDisplayOn": false
+    },
+    "appearance": "system",
+    "minimizeToTray": true,
+    "launchWithWindows": false,
+    "enableHotkey": false,
+    "hotkey": {
+      "modifiers": "alt, control",
+      "key": "J"
+    }
+  }
+}

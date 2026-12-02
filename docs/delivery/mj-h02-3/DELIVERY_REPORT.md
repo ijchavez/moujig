@@ -1,6 +1,6 @@
 # Entrega MJ-H02.3 — Settings y persistencia
 
-**Estado** REV-25, pruebas locales y smoke interactivo aprobados. La Draft PR #9 registra la verificación de CI del head definitivo y el estado respecto del objetivo `READY_FOR_OWNER_SETTINGS_PERSISTENCE_REVIEW`.
+**Estado** REV-25, smoke interactivo y comprobaciones nativas autorizadas aprobados. La Draft PR #9 registra la verificación de CI del head definitivo y el estado respecto del objetivo `READY_FOR_OWNER_SETTINGS_PERSISTENCE_REVIEW`. El lanzamiento efectivo al iniciar sesión queda diferido a H03.
 
 ## Baseline y alcance
 
@@ -62,11 +62,20 @@ $launch.EnvironmentVariables['LOCALAPPDATA'] = $smoke
 [System.Diagnostics.Process]::Start($launch) | Select-Object Id,SessionId,Path
 ```
 
-## Procedimiento para autorizar la comprobación nativa
+## Validación nativa del 2 de diciembre de 2026
 
-Las dos comprobaciones requieren autorización específica del propietario y se ejecutan por separado del smoke.
+Se compiló Release desde el head revisado `c3c357b7f976ba747ad7e3d0e14a96ece6d17763`. MouJig corrió como usuario estándar en la sesión interactiva 2, con `LOCALAPPDATA` aislado para el proceso. El diagnóstico de energía corrió en una consola elevada separada. Las horas se indican en ART. [Lecturas de registro, energía y proceso](native-settings-observations.json)
 
-1. **Inicio con Windows.** Autorizar una cuenta de prueba, un cambio temporal de la entrada de inicio de MouJig y un cierre e inicio de sesión de esa cuenta. Registrar el JSON y la entrada de inicio antes de la prueba. Habilitar desde Settings, verificar la ruta absoluta entrecomillada y confirmar la apertura en `Stopped` tras iniciar sesión. Deshabilitar desde Settings, comprobar que la entrada propia desapareció y restituir las preferencias de prueba.
-2. **Atajo global.** Autorizar el registro temporal de Ctrl + Alt + J en la consola física. Verificar guardado, conflicto si la combinación está ocupada y liberación al deshabilitar o salir. Para pulsar el atajo y comprobar su comando Start/Stop, autorizar también el motor, la duración máxima de la sesión y el método de detención. Restaurar la preferencia deshabilitada al terminar.
+### Windows startup — PASS
 
-Las pruebas locales cubren estas rutas mediante dobles. La evidencia nativa anterior y REV-24 se conservan en sus entregas respectivas.
+A las 14:20:19, el valor propio `MouJig` en `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` estaba ausente y `launchWithWindows` era `false`. Al habilitar la opción desde Settings, a las 14:22:00 se verificó un valor `REG_SZ` con la ruta absoluta entrecomillada al ejecutable exacto del Release, seguida de `--moujig-windows-startup`. El JSON aislado registró `launchWithWindows: true`. Al deshabilitar y guardar, a las 14:22:23 el valor volvió a estar ausente y el JSON coincidió byte por byte con el inicial. La lectura se limitó al valor propio de MouJig. [Settings con la opción guardada](native-startup-enabled.jpg)
+
+### Global hotkey — PASS
+
+Una sonda independiente confirmó disponibilidad de Ctrl + Alt + J y liberó su registro de inmediato. Con Keep Awake seleccionado y `Keep display on` deshabilitado, se guardó el atajo desde Settings. La primera pulsación a las 14:23:48.462 llevó a `Running`. El colector observó una solicitud propia `SYSTEM` y cero `DISPLAY` a las 14:23:49.333. La segunda pulsación a las 14:23:49.741 detuvo la sesión. La primera lectura sin la solicitud fue a las 14:23:50.132 y la ventana mostró `Stopped` a las 14:23:50.268. Pasaron 1,806 segundos desde la primera pulsación hasta observar `Stopped`. `Stop session` estuvo disponible en la ventana durante la ejecución. [Running](native-hotkey-running.jpg) · [Stopped](native-hotkey-stopped.jpg)
+
+Las 216 lecturas del diagnóstico devolvieron código 0 y ninguna atribuyó una solicitud `DISPLAY` a MouJig. Tras deshabilitar el atajo desde Settings, una segunda sonda independiente pudo registrar la combinación y liberarla. Se restauraron los valores predeterminados del entorno aislado. El PID `15260` salió con código 0 y quedaron cero procesos MouJig. La lectura final confirmó que el valor propio de inicio y el archivo de preferencias fuera del entorno aislado seguían ausentes. [JSON final de prueba](native-default-settings.json)
+
+### Diferido a H03
+
+Quedó pendiente comprobar el lanzamiento efectivo de MouJig al iniciar sesión y verificar que el proceso inicia en `Stopped` por esa ruta. Requiere autorización específica para cerrar e iniciar sesión en la cuenta de prueba. REV-24 y las validaciones nativas anteriores conservan su alcance y evidencia.
