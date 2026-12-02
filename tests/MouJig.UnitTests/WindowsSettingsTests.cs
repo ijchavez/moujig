@@ -126,11 +126,33 @@ public sealed class WindowsSettingsTests
     [InlineData(0, 'A')]
     [InlineData(8, 'A')]
     [InlineData(2, '?')]
+    [InlineData(1, 'A')]
+    [InlineData(2, 'C')]
+    [InlineData(4, 'A')]
+    [InlineData(11, 'J')]
+    [InlineData(3, '?')]
     public void InvalidShortcutNeverReachesWindows(int modifiers, char key)
     {
         using GlobalHotkey hotkey = new((_, _) => throw new InvalidOperationException("Unexpected native call."), _ => null);
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => hotkey.Change(new HotkeyChord((HotkeyModifiers)modifiers, key)));
-        Assert.Contains("Choose a modifier", ex.Message);
+        Assert.Contains("Choose at least two modifiers", ex.Message);
+    }
+
+    [Theory]
+    [InlineData(HotkeyModifiers.Control | HotkeyModifiers.Alt, 'J')]
+    [InlineData(HotkeyModifiers.Control | HotkeyModifiers.Shift, '7')]
+    [InlineData(HotkeyModifiers.Alt | HotkeyModifiers.Shift, 'A')]
+    [InlineData(HotkeyModifiers.Control | HotkeyModifiers.Alt | HotkeyModifiers.Shift, 'Z')]
+    public void SupportedModifierPairsAndTripleReachRegistration(HotkeyModifiers modifiers, char key)
+    {
+        HotkeyChord chord = new(modifiers, key);
+        using GlobalHotkey hotkey = new((_, candidate) =>
+        {
+            Assert.Equal(chord, candidate);
+            return null;
+        }, _ => null);
+        hotkey.Change(chord);
+        Assert.Equal(chord, hotkey.Current);
     }
 
     private static nint MessageData(HotkeyChord chord) => (nint)((chord.Key << 16) | (int)chord.Modifiers);

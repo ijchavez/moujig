@@ -14,7 +14,10 @@ public readonly record struct HotkeyChord(HotkeyModifiers Modifiers, char Key)
 {
     public static HotkeyChord Default => new(HotkeyModifiers.Control | HotkeyModifiers.Alt, 'J');
 
-    public bool IsValid() => Modifiers != 0 && (Modifiers & ~(HotkeyModifiers.Alt | HotkeyModifiers.Control | HotkeyModifiers.Shift)) == 0 &&
+    public bool IsValid() => Modifiers is (HotkeyModifiers.Control | HotkeyModifiers.Alt)
+        or (HotkeyModifiers.Control | HotkeyModifiers.Shift)
+        or (HotkeyModifiers.Alt | HotkeyModifiers.Shift)
+        or (HotkeyModifiers.Control | HotkeyModifiers.Alt | HotkeyModifiers.Shift) &&
         Key is (>= 'A' and <= 'Z') or (>= '0' and <= '9');
 }
 
@@ -58,7 +61,7 @@ public sealed class GlobalHotkey : IDisposable
         {
             if (!chord.IsValid())
             {
-                throw new InvalidOperationException("Choose a modifier and a letter or number for the global shortcut.");
+                throw new InvalidOperationException("Choose at least two modifiers and a letter or number for the global shortcut.");
             }
 
             int id = AllocateId();

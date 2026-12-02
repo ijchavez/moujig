@@ -120,6 +120,22 @@ public sealed class PreferencesTests : IDisposable
     }
 
     [Fact]
+    public void LegacySingleModifierShortcutIsInvalidAndItsFileIsPreserved()
+    {
+        Write(Preferences.Default with { EnableHotkey = true });
+        JsonNode document = JsonNode.Parse(File.ReadAllText(FilePath))!;
+        document["preferences"]!["hotkey"]!["modifiers"] = "control";
+        string original = document.ToJsonString();
+        File.WriteAllText(FilePath, original);
+
+        LoadedPreferences loaded = Store.Load();
+        Assert.Equal(SettingsFileState.Invalid, loaded.State);
+        Assert.False(loaded.Value.EnableHotkey);
+        Assert.Equal(HotkeyChord.Default, loaded.Value.Hotkey);
+        Assert.Equal(original, File.ReadAllText(FilePath));
+    }
+
+    [Fact]
     public void ConcurrentWriterIsRejectedWhileLockedAndStaleAfterCommit()
     {
         PreferencesStore first = Store;

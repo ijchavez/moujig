@@ -25,7 +25,7 @@ internal sealed class SettingsForm : Form
     };
     private readonly Label _restoring = new()
     {
-        Text = "Saving will also restore the session options shown in the main window.",
+        Text = "Saving also resets session options.",
         AutoSize = true,
         Visible = false
     };
@@ -78,11 +78,9 @@ internal sealed class SettingsForm : Form
         AddRow(BuildGroup("Appearance", _appearance, Help("Applies the next time MouJig opens.")));
 
         AddRow(BuildGroup("Behavior", _minimize, _startup, _applyStartup,
-            Help("MouJig always opens in Stopped, including at Windows sign-in.")));
+            Help("MouJig starts stopped, even at sign-in.")));
 
         _modifiers.Items.AddRange([
-            new ModifierChoice(HotkeyModifiers.Control, "Ctrl"), new ModifierChoice(HotkeyModifiers.Alt, "Alt"),
-            new ModifierChoice(HotkeyModifiers.Shift, "Shift"),
             new ModifierChoice(HotkeyModifiers.Control | HotkeyModifiers.Alt, "Ctrl + Alt"),
             new ModifierChoice(HotkeyModifiers.Control | HotkeyModifiers.Shift, "Ctrl + Shift"),
             new ModifierChoice(HotkeyModifiers.Alt | HotkeyModifiers.Shift, "Alt + Shift"),
@@ -92,7 +90,7 @@ internal sealed class SettingsForm : Form
         ConfigureSelector(_key, 64, theme);
         FlowLayoutPanel chord = BuildFlow(_modifiers, _key);
         AddRow(BuildGroup("Keyboard shortcut", _enableHotkey, chord));
-        AddRow(BuildGroup("Privacy", Help("Preferences are stored locally. No telemetry. No accounts.")));
+        AddRow(BuildGroup("Privacy", Help("Local preferences. No telemetry or accounts.")));
         AddRow(_restoring);
         AddRow(_error);
 
