@@ -1,3 +1,5 @@
+using System.Windows.Forms.Automation;
+
 namespace MouJig.Desktop;
 
 partial class MainForm
@@ -30,6 +32,8 @@ partial class MainForm
     private Label durationLabel;
     private ComboBox DurationSelector;
     private Button SessionActionButton;
+    private Button SettingsButton;
+    private Label PreferencesStatusLabel;
     private TableLayoutPanel errorPanel;
     private Label SessionErrorLabel;
     private LinkLabel errorDetails;
@@ -42,6 +46,7 @@ partial class MainForm
         if (disposing)
         {
             components.Dispose();
+            _hotkeyWindow?.Dispose();
         }
 
         base.Dispose(disposing);
@@ -300,6 +305,24 @@ partial class MainForm
         errorDetails.Text = "Error details";
         errorPanel.Controls.Add(SessionErrorLabel, 0, 0);
         errorPanel.Controls.Add(errorDetails, 0, 1);
+        PreferencesStatusLabel = new Label
+        {
+            Name = "PreferencesStatusLabel",
+            AccessibleName = "Preferences status",
+            LiveSetting = AutomationLiveSetting.Polite,
+            AutoSize = true,
+            MaximumSize = new Size(320, 0),
+            Visible = false
+        };
+        SettingsButton = new Button
+        {
+            Name = "SettingsButton",
+            AccessibleName = "Settings",
+            Text = "Settings",
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            TabIndex = 10
+        };
         footer = new TableLayoutPanel();
         footer.Name = "footer";
         footer.AutoSize = true;
@@ -308,7 +331,7 @@ partial class MainForm
         footer.Margin = new Padding(0, 4 * Unit, 0, 0);
         footer.TabStop = false;
         footer.Dock = DockStyle.Fill;
-        footer.TabIndex = 9;
+        footer.TabIndex = 11;
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         versionLabel = new Label();
@@ -338,7 +361,9 @@ partial class MainForm
         content.Controls.Add(DurationSelector, 0, 7);
         content.Controls.Add(SessionActionButton, 0, 8);
         content.Controls.Add(errorPanel, 0, 9);
-        content.Controls.Add(footer, 0, 10);
+        content.Controls.Add(PreferencesStatusLabel, 0, 10);
+        content.Controls.Add(SettingsButton, 0, 11);
+        content.Controls.Add(footer, 0, 12);
         viewport.Controls.Add(content);
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -355,6 +380,7 @@ partial class MainForm
         statusIcon.Paint += StatusIcon_Paint;
         ModeSelector.SelectedIndexChanged += ModeSelector_SelectedIndexChanged;
         SessionActionButton.Click += SessionActionButton_Click;
+        SettingsButton.Click += (_, _) => OpenSettings();
         errorDetails.LinkClicked += ErrorDetails_LinkClicked;
         repositoryLink.LinkClicked += RepositoryLink_LinkClicked;
         FormClosing += MainForm_FormClosing;

@@ -38,7 +38,8 @@ public sealed class WindowsInteropTests
 
         Assembly windows = typeof(MouseJigglerStrategy).Assembly;
         Assert.Empty(windows.GetTypes()
-            .Where(type => type != typeof(NativeMouseInput) && type != typeof(NativePowerRequests) && type != typeof(NamedPipeSession))
+            .Where(type => type != typeof(NativeMouseInput) && type != typeof(NativePowerRequests) &&
+                type != typeof(NamedPipeSession) && type != typeof(NativeHotkeys))
             .SelectMany(GetNativeImports));
     }
 
@@ -48,6 +49,21 @@ public sealed class WindowsInteropTests
         DllImportAttribute import = Assert.Single(GetNativeImports(typeof(NamedPipeSession)));
         Assert.Equal("kernel32.dll", import.Value);
         Assert.Equal("GetNamedPipeClientSessionId", import.EntryPoint);
+    }
+
+    [Fact]
+    public void ShortcutImportsOnlyUser32RegistrationAndRelease()
+    {
+        DllImportAttribute[] imports = GetNativeImports(typeof(NativeHotkeys)).ToArray();
+        Assert.All(imports, import => Assert.Equal("user32.dll", import.Value));
+        LibraryImportAttribute[] bindings = typeof(NativeHotkeys)
+            .GetMethods(BindingFlags.Static | BindingFlags.NonPublic)
+            .Select(method => method.GetCustomAttribute<LibraryImportAttribute>())
+            .OfType<LibraryImportAttribute>().ToArray();
+        Assert.Equal(2, bindings.Length);
+        Assert.All(bindings, import => Assert.True(import.SetLastError));
+        Assert.Equal(["RegisterHotKey", "UnregisterHotKey"], imports.Select(import => import.EntryPoint).Order(StringComparer.Ordinal));
+        Assert.Equal(0x4000u, NativeHotkeys.NoRepeat);
     }
 
     [Fact]

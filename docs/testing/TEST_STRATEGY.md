@@ -278,6 +278,12 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 - Use unique names for local mutex and pipe tests. Exercise simultaneous admission, abandoned ownership, acknowledgement after UI dispatch, invalid or missing IPC, shutdown cancellation and reopening the channel. Test message framing on a real per-user pipe with a double for the Windows session check. Inspect the production ACL separately and cover the native session decision with the interactive second-launch smoke. CI runs without activating an engine.
 - In a stopped-state interactive Release smoke, verify the app icon, notification icon and menu, minimize and restore, and relaunch with the first instance hidden. Check the tray Exit and process termination. Leave Windows preferences unchanged. Select the current session action only in a separately authorized native tray run. [Desktop UX contract](../design/DESKTOP_UX_CONTRACT.md) · [Delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md)
 
+## MJ-H02.3 settings and persistence verification
+
+- Preserve the 120 MJ-H02.2 test cases. Use temporary directories for schema round trips, indefinite duration, malformed and unsupported files, denied I/O, interrupted commits and stale writers. Verify that the settings file and the effective Windows integrations remain consistent after a failed transaction.
+- Use doubles for startup and hotkey conflicts, replacement, release and rollback. Check approved native signatures structurally. Ordinary tests acquire only temporary files and in-memory resources.
+- Smoke Release with process-local `LOCALAPPDATA` pointing to an isolated directory. Check Stopped, Settings controls, keyboard focus, Save, Cancel, Restore defaults, relaunch with saved choices and final process Exit. Keep both Windows integrations disabled. Real logon, startup registry changes and global shortcut registration require separately authorized Windows runs.
+
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |

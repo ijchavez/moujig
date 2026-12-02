@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using MouJig.Core;
 
 namespace MouJig.Desktop;
@@ -10,6 +11,7 @@ public partial class MainForm : Form
     private const string RepositoryUrl = "https://github.com/ijchavez/moujig";
 
     private readonly DesktopSession? _session;
+    private readonly PreferencesCoordinator? _preferences;
     private readonly WindowPlacement _placement = new();
     private DesktopTheme? _theme;
     private SessionState _state;
@@ -18,6 +20,12 @@ public partial class MainForm : Form
     private Exception? _displayedFailure;
     private bool _allowClose;
     private bool _restoringWindow;
+    private bool _applyingPreferences;
+    private bool _closing;
+    private SettingsForm? _settingsForm;
+    private HotkeyWindow? _hotkeyWindow;
+    private System.Windows.Forms.Timer? _saveTimer;
+    private Task _operationalSave = Task.CompletedTask;
 
     internal event Action<TrayDisplay>? TrayDisplayChanged;
     internal bool ExitedWithUnconfirmedCleanup { get; private set; }
@@ -27,37 +35,35 @@ public partial class MainForm : Form
         InitializeComponent();
     }
 
-    internal MainForm(DesktopSession session) : this()
+    internal MainForm(DesktopSession session, PreferencesCoordinator preferences) : this()
     {
         _session = session;
+        _preferences = preferences;
         string version = System.Windows.Forms.Application.ProductVersion.Split('+', 2)[0];
         versionLabel.Text = $"v{version} · MIT";
 
-        SessionSettings defaults = SessionSettings.Default;
-        SetChoices(IntervalSelector, defaults.Interval,
-            new Choice<TimeSpan>("5 seconds", TimeSpan.FromSeconds(5)),
-            new Choice<TimeSpan>("10 seconds", TimeSpan.FromSeconds(10)),
-            new Choice<TimeSpan>("15 seconds", TimeSpan.FromSeconds(15)),
-            new Choice<TimeSpan>("30 seconds", TimeSpan.FromSeconds(30)),
-            new Choice<TimeSpan>("60 seconds", TimeSpan.FromSeconds(60)),
-            new Choice<TimeSpan>("2 minutes", TimeSpan.FromMinutes(2)),
-            new Choice<TimeSpan>("5 minutes", TimeSpan.FromMinutes(5)));
-        SetChoices(DisplacementSelector, defaults.Displacement,
-            new Choice<int>("1 px", 1), new Choice<int>("2 px", 2),
-            new Choice<int>("3 px", 3), new Choice<int>("4 px", 4));
-        SetChoices(DurationSelector, defaults.MaximumDuration,
-            new Choice<TimeSpan?>("15 minutes", TimeSpan.FromMinutes(15)),
-            new Choice<TimeSpan?>("30 minutes", TimeSpan.FromMinutes(30)),
-            new Choice<TimeSpan?>("1 hour", TimeSpan.FromHours(1)),
-            new Choice<TimeSpan?>("2 hours", TimeSpan.FromHours(2)),
-            new Choice<TimeSpan?>("4 hours", TimeSpan.FromHours(4)),
-            new Choice<TimeSpan?>("8 hours", TimeSpan.FromHours(8)),
-            new Choice<TimeSpan?>("Until manually stopped", null));
-        KeepDisplayOnCheckBox.Checked = defaults.KeepDisplayOn;
-        SetChoices(ModeSelector, defaults.Mode,
+        SessionSettings saved = preferences.Current.Session;
+        SetChoices(IntervalSelector, saved.Interval, SessionSettings.Intervals.Select(interval =>
+            new Choice<TimeSpan>(interval.TotalSeconds <= 60
+                ? FormattableString.Invariant($"{interval.TotalSeconds} seconds")
+                : FormattableString.Invariant($"{interval.TotalMinutes} minutes"), interval)).ToArray());
+        SetChoices(DisplacementSelector, saved.Displacement, SessionSettings.Displacements.Select(displacement =>
+            new Choice<int>(FormattableString.Invariant($"{displacement} px"), displacement)).ToArray());
+        SetChoices(DurationSelector, saved.MaximumDuration, SessionSettings.Durations.Select(duration =>
+            new Choice<TimeSpan?>(DurationLabel(duration), duration)).ToArray());
+        KeepDisplayOnCheckBox.Checked = saved.KeepDisplayOn;
+        SetChoices(ModeSelector, saved.Mode,
             new Choice<SessionMode>("Mouse Jiggler", SessionMode.MouseJiggler),
             new Choice<SessionMode>("Keep Awake", SessionMode.KeepAwake));
 
+        _saveTimer = new System.Windows.Forms.Timer(components) { Interval = 450 };
+        _saveTimer.Tick += SaveTimer_Tick;
+        foreach (ComboBox selector in new[] { ModeSelector, IntervalSelector, DisplacementSelector, DurationSelector })
+        {
+            selector.SelectedIndexChanged += OperationalSettingsChanged;
+        }
+
+        KeepDisplayOnCheckBox.CheckedChanged += OperationalSettingsChanged;
         ApplyTheme(DesktopTheme.FromWindows());
         RenderSession();
     }
@@ -65,8 +71,11 @@ public partial class MainForm : Form
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        if (_session is not null)
+        if (_preferences is { } preferences && _hotkeyWindow is null)
         {
+            _hotkeyWindow = new HotkeyWindow(ExecuteHotkey);
+            preferences.InitializeIntegrations(_hotkeyWindow.Registration);
+            RenderPreferencesStatus();
             refreshTimer.Start();
         }
     }
@@ -74,7 +83,8 @@ public partial class MainForm : Form
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
-        if (_session is not null && !_restoringWindow && _placement.HideOnResize(WindowState))
+        if (_preferences is { } preferences && !_restoringWindow &&
+            _placement.HideOnResize(WindowState, preferences.Current.MinimizeToTray))
         {
             // A hidden top-level window has no taskbar entry. Keep its handle for IPC.
             Hide();
@@ -104,7 +114,15 @@ public partial class MainForm : Form
         }
 
         // Windows may decline focus. A visible, restored form is enough to acknowledge delivery.
-        Activate();
+        if (_settingsForm is { Visible: true } settings)
+        {
+            settings.Activate();
+        }
+        else
+        {
+            Activate();
+        }
+
         return Visible && WindowState != FormWindowState.Minimized;
     }
 
@@ -128,10 +146,137 @@ public partial class MainForm : Form
     private static void SetChoices<T>(ComboBox selector, T initial, params Choice<T>[] choices)
     {
         selector.Items.AddRange(choices);
-        selector.SelectedItem = choices.Single(choice => EqualityComparer<T>.Default.Equals(choice.Value, initial));
+        SelectValue(selector, initial);
     }
 
+    private static string DurationLabel(TimeSpan? duration) => duration switch
+    {
+        null => "Until manually stopped",
+        { TotalMinutes: < 60 } value => value.TotalMinutes.ToString(CultureInfo.InvariantCulture) + " minutes",
+        { TotalHours: 1 } => "1 hour",
+        { } value => value.TotalHours.ToString(CultureInfo.InvariantCulture) + " hours"
+    };
+
+    private static void SelectValue<T>(ComboBox selector, T value) =>
+        selector.SelectedItem = selector.Items.OfType<Choice<T>>()
+            .Single(choice => EqualityComparer<T>.Default.Equals(choice.Value, value));
+
     private static T SelectedValue<T>(ComboBox selector) => ((Choice<T>)selector.SelectedItem!).Value;
+
+    private void OperationalSettingsChanged(object? sender, EventArgs e)
+    {
+        if (_applyingPreferences || _preferences is not { } preferences || !CanOpenSettings())
+        {
+            return;
+        }
+
+        preferences.SetSession(ReadSettings());
+        _saveTimer!.Stop();
+        _saveTimer.Start();
+    }
+
+    private async void SaveTimer_Tick(object? sender, EventArgs e)
+    {
+        _saveTimer!.Stop();
+        await FlushOperationalAsync();
+    }
+
+    private async Task FlushOperationalAsync()
+    {
+        if (_preferences is not { } preferences)
+        {
+            return;
+        }
+
+        Task previous = _operationalSave;
+        _operationalSave = SaveAfterAsync(previous, preferences);
+        await _operationalSave;
+        if (!IsDisposed)
+        {
+            RenderPreferencesStatus();
+        }
+    }
+
+    private static async Task SaveAfterAsync(Task previous, PreferencesCoordinator preferences)
+    {
+        await previous;
+        await preferences.FlushOperationalAsync();
+    }
+
+    private bool CanOpenSettings() =>
+        _session?.GetDisplay().WithSettingsGate(_settingsForm is not null, _closing).CanConfigure == true;
+
+    internal void OpenSettings()
+    {
+        if (_settingsForm is { } existing)
+        {
+            existing.Activate();
+            return;
+        }
+
+        if (_preferences is not { } preferences || _hotkeyWindow is not { } hotkey || !CanOpenSettings())
+        {
+            return;
+        }
+
+        RestoreWindow();
+        _saveTimer!.Stop();
+        using SettingsForm settings = new(preferences.Current, preferences.Message, async (draft, recover, startup) =>
+        {
+            await _operationalSave;
+            return await preferences.SaveDraftAsync(draft, recover, startup, hotkey.Registration);
+        });
+        _settingsForm = settings;
+        RenderSession();
+        try
+        {
+            if (settings.ShowDialog(this) == DialogResult.OK)
+            {
+                ApplySessionSettings(preferences.Current.Session);
+            }
+        }
+        finally
+        {
+            _settingsForm = null;
+            RenderSession();
+            RenderPreferencesStatus();
+            if (settings.DialogResult != DialogResult.OK)
+            {
+                _saveTimer.Start();
+            }
+        }
+    }
+
+    private void ApplySessionSettings(SessionSettings settings)
+    {
+        _applyingPreferences = true;
+        try
+        {
+            SelectValue(IntervalSelector, settings.Interval);
+            SelectValue(DisplacementSelector, settings.Displacement);
+            SelectValue(DurationSelector, settings.MaximumDuration);
+            KeepDisplayOnCheckBox.Checked = settings.KeepDisplayOn;
+            SelectValue(ModeSelector, settings.Mode);
+        }
+        finally
+        {
+            _applyingPreferences = false;
+        }
+    }
+
+    private void RenderPreferencesStatus()
+    {
+        string message = _preferences?.Message ?? "";
+        if (PreferencesStatusLabel.Text != message)
+        {
+            PreferencesStatusLabel.Text = message;
+            PreferencesStatusLabel.Visible = message.Length != 0;
+            if (PreferencesStatusLabel.Visible)
+            {
+                PreferencesStatusLabel.AccessibilityObject.RaiseLiveRegionChanged();
+            }
+        }
+    }
 
     private void ModeSelector_SelectedIndexChanged(object? sender, EventArgs e)
     {
@@ -157,7 +302,8 @@ public partial class MainForm : Form
 
     internal async Task ExecuteSessionActionAsync(SessionCommand command)
     {
-        if (_session is not { } session)
+        if (_session is not { } session ||
+            session.GetDisplay().WithSettingsGate(_settingsForm is not null, _closing).Command != command)
         {
             return;
         }
@@ -178,6 +324,14 @@ public partial class MainForm : Form
         RenderSession();
     }
 
+    private async void ExecuteHotkey()
+    {
+        if (_session?.GetDisplay().WithSettingsGate(_settingsForm is not null, _closing).Command is { } command)
+        {
+            await ExecuteSessionActionAsync(command);
+        }
+    }
+
     private async void MainForm_FormClosing(object? sender, FormClosingEventArgs e)
     {
         if (e.Cancel || _allowClose || _session is not { } session)
@@ -186,22 +340,38 @@ public partial class MainForm : Form
         }
 
         e.Cancel = true;
-        if (session.IsClosing)
+        if (_settingsForm is { } settings)
+        {
+            settings.Activate();
+            return;
+        }
+
+        if (_closing || session.IsClosing)
         {
             return;
         }
 
+        _closing = true;
         Task<bool> pending = session.CloseAsync(ConfirmStopAndExit, ConfirmExitWithFailedCleanup);
         RenderSession();
         // Allow the original FormClosing event to finish before issuing a second Close.
         await Task.Yield();
         if (await pending)
         {
+            _saveTimer?.Stop();
+            await FlushOperationalAsync();
+            if (_preferences?.WriteError is { } error)
+            {
+                RestoreWindow();
+                MessageBox.Show(this, error, "Preferences were not saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
             _allowClose = true;
             Close();
         }
         else
         {
+            _closing = false;
             RenderSession();
         }
     }
@@ -233,7 +403,7 @@ public partial class MainForm : Form
             return;
         }
 
-        SessionDisplay display = session.GetDisplay();
+        SessionDisplay display = session.GetDisplay().WithSettingsGate(_settingsForm is not null, _closing);
         _displayedCommand = display.Command;
         if (_state != display.State)
         {
@@ -254,6 +424,7 @@ public partial class MainForm : Form
         ModeSelector.Enabled = mouseOptions.Enabled = KeepDisplayOnCheckBox.Enabled =
             DurationSelector.Enabled = display.CanConfigure;
         SessionActionButton.Enabled = display.Command is not null;
+        SettingsButton.Enabled = display.CanConfigure;
         if (SessionActionButton.Text != display.Action)
         {
             SessionActionButton.Text = display.Action;
@@ -280,6 +451,7 @@ public partial class MainForm : Form
         statusPanel.BackColor = theme.Surface;
         SessionStatusLabel.ForeColor = theme.StatusColor(_state);
         SessionErrorLabel.ForeColor = theme.Faulted;
+        PreferencesStatusLabel.ForeColor = theme.Faulted;
         foreach (ComboBox selector in new[] { ModeSelector, IntervalSelector, DisplacementSelector, DurationSelector })
         {
             selector.BackColor = theme.HighContrast ? SystemColors.Window : theme.Surface;

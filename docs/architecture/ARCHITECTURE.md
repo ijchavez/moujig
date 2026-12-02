@@ -6,8 +6,8 @@ The solution declares four production projects. Application references Core for 
 | --- | --- | --- |
 | `MouJig.Core` | `net10.0` | Immutable session options, mode and state enums, and session snapshots. |
 | `MouJig.Application` | `net10.0` | Managed start and stop commands, elapsed time, deadlines, cancellation, strategy coordination, and cleanup. |
-| `MouJig.Infrastructure.Windows` | `net10.0-windows` | Strategy configuration, Windows input and power bindings, native handle ownership, and the IPC client session query. |
-| `MouJig.Desktop` | `net10.0-windows` | WinForms window and tray, session command coordination, instance admission, IPC and composition root. |
+| `MouJig.Infrastructure.Windows` | `net10.0-windows` | Windows strategies, native handle ownership, IPC client session query, per-user startup registration and global shortcut registration. |
+| `MouJig.Desktop` | `net10.0-windows` | WinForms windows and tray, session command coordination, instance admission, IPC, local preferences, and composition root. |
 | `MouJig.UnitTests` | `net10.0-windows` | xUnit checks for project boundaries, managed sessions, Desktop coordination, native layouts and imports, and both Windows strategies with operation doubles. |
 
 The arrows below are production project references.
@@ -35,3 +35,9 @@ For REV-08, Desktop uses the overload accepting `SessionOptions` and a prepared 
 `Program.Main` admits one process for the Windows user and session before constructing the desktop components. A secondary launch sends a bounded restoration request through a local pipe and exits. The primary dispatches restoration to the UI thread and reports when the existing form is visible. Windows controls foreground focus. [Instance and lifetime decision](../adr/ADR-010-single-instance-and-desktop-lifetime.md)
 
 `MainForm` renders the engine snapshot for both surfaces and exposes the existing command path to `SessionTray`. The tray uses the form's current settings for Start. Its status icon follows the actual engine state and mode. A hidden window keeps its handle and timer. A notification-area Exit and the title-bar X both enter `FormClosing` and await coordinated cleanup.
+
+## Preferences and Windows integrations
+
+`Preferences` combines operational and general settings. `PreferencesStore` validates its versioned JSON envelope and stages writes behind a file lock shared by the user's Windows sessions. `PreferencesCoordinator` schedules operational writes and coordinates an explicit Settings save, with compensation if an integration or the final file commit fails. `SettingsForm` owns the draft. `MainForm` checks the engine's admission decision before opening it and flushes operational edits before normal Exit. [Persistence and recovery](../adr/ADR-011-local-preferences.md)
+
+`StartupRegistration` owns the per-user entry. `GlobalHotkey` owns registration and release for a WinForms message window. Start and Stop from the shortcut take the same route as the tray and the main button. The selected appearance is applied before the main window is created. [Windows startup](../adr/ADR-012-windows-startup.md) · [Global shortcut](../adr/ADR-013-global-shortcut.md)

@@ -2,7 +2,8 @@ using MouJig.Core;
 
 namespace MouJig.Desktop;
 
-internal sealed record TrayDisplay(string Status, string Action, SessionCommand? Command, TrayIconKind Icon)
+internal sealed record TrayDisplay(string Status, string Action, SessionCommand? Command, TrayIconKind Icon,
+    bool CanOpenSettings)
 {
     public static TrayDisplay From(SessionDisplay display, SessionMode selectedMode)
     {
@@ -16,7 +17,7 @@ internal sealed record TrayDisplay(string Status, string Action, SessionCommand?
             SessionState.Faulted => TrayIconKind.Faulted,
             _ => TrayIconKind.Stopped
         };
-        return new TrayDisplay($"{display.State} · {modeName}", display.Action, display.Command, icon);
+        return new TrayDisplay($"{display.State} · {modeName}", display.Action, display.Command, icon, display.CanConfigure);
     }
 }
 

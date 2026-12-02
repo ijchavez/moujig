@@ -2,15 +2,19 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-**MouJig 0.1.0** implements the desktop shell and **MJ-H02.2** notification-area lifecycle. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [approved design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
+**MouJig 0.1.0** implements the desktop shell, notification-area lifecycle, and **MJ-H02.3** local settings. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [approved design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
 
 ## Use MouJig
 
-1. Select a mode and configure its options. MouJig opens in **Stopped** with Mouse Jiggler, a 30-second interval, 2 px nominal movement, and a 30-minute maximum duration. Display retention starts off.
+1. Select a mode and configure its options. MouJig always opens in **Stopped** and loads the selected options from the previous launch. The defaults are Mouse Jiggler, a 30-second interval, 2 px nominal movement, a 30-minute maximum duration, and display retention off.
 2. Select **Start session** to activate the selected mode. The button changes to **Cancel startup** during startup and **Stop session** when the engine reports Running.
 3. Select **Stop session** or close the window and confirm stopping the session. MouJig waits for cleanup. If cleanup fails, it shows the error and requires a separate decision before exiting.
 
-Minimize hides the window to the Windows notification area and preserves any session. Look in the notification overflow if Windows places the icon there. Double-click the MouJig icon or select **Open MouJig** to restore it. The tray menu also provides the current session action and **Exit**. The **X** and **Exit** share the same close confirmation and cleanup. Relaunching MouJig in the same Windows user session restores the existing window. Preferences, keyboard shortcuts and optional Windows startup remain on the [roadmap](docs/architecture/ROADMAP.md).
+Minimize sends the window to the notification area by default. Turn this preference off to minimize to the taskbar. Both preserve the session and keep the tray commands available. Double-click the MouJig icon or select **Open MouJig** to restore it. The **X** and tray **Exit** share the same close confirmation and cleanup. Relaunching MouJig in the same Windows user session restores the existing window.
+
+Open **Settings** from the window or tray when the engine can accept a new session. Save applies the selected behavior and shortcut. Appearance takes effect the next time MouJig opens. **Restore defaults** previews the default values, including session options, until you select **Save settings**. **Cancel** discards the draft. Launch with Windows and the Start/Stop shortcut are off by default. The default shortcut candidate is **Ctrl + Alt + J**.
+
+MouJig stores preferences in `%LOCALAPPDATA%\MouJig\settings.json`. A corrupt or invalid file falls back to defaults. To recover, use **Restore defaults** and **Save settings** to keep a copy of the original. An unsupported schema is preserved and requires a compatible version. When another Windows session saves first, reopen MouJig before making further changes. [Persistence and recovery](docs/adr/ADR-011-local-preferences.md)
 
 Windows 11 x64 is the initial validation platform. Windows 10 compatibility will be reviewed against Microsoft's supported configurations. MouJig makes no claim about presence or availability in other applications. Use it in accordance with applicable workplace, device, and security policies. See the [product vision](docs/architecture/PRODUCT_VISION.md) and [roadmap through 1.0.0](docs/architecture/ROADMAP.md).
 
@@ -36,6 +40,6 @@ Development tests use doubles for Windows input and power operations and check t
 
 ## Privacy and licensing
 
-MouJig runs offline as a standard user. Its product requirements prohibit accounts, ads, telemetry, personal data collection and runtime network access. The repository link opens in the default browser on explicit activation. Session settings live in memory and reset at launch. See the [privacy decision](docs/adr/ADR-005-offline-first-and-privacy.md).
+MouJig runs offline as a standard user. Its product requirements prohibit accounts, ads, telemetry, personal data collection and runtime network access. The repository link opens in the default browser on explicit activation. The local file contains preferences only, and every launch begins in **Stopped**. See the [privacy decision](docs/adr/ADR-005-offline-first-and-privacy.md).
 
 The project uses the MIT license. See [LICENSE](LICENSE) and [Contributing](CONTRIBUTING.md).
