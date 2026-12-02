@@ -356,6 +356,10 @@ public partial class MainForm : Form
         }
     }
 
+    private void SettingsButton_Click(object? sender, EventArgs e) => OpenSettings();
+
+    private void AboutButton_Click(object? sender, EventArgs e) => OpenAbout();
+
     internal async Task ExecuteSessionActionAsync(SessionCommand command)
     {
         if (_session is not { } session ||

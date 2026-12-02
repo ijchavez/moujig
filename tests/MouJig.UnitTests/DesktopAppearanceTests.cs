@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using MouJig.Core;
@@ -158,6 +159,22 @@ public sealed class DesktopAppearanceTests
             Assert.Equal("AboutCloseButton", Assert.IsType<Button>(about.CancelButton).Name);
             Assert.Equal("SaveSettingsButton", Assert.IsType<Button>(settings.AcceptButton).Name);
             Assert.Equal("CancelSettingsButton", Assert.IsType<Button>(settings.CancelButton).Name);
+        });
+    }
+
+    [Fact]
+    public void SessionActionsAreBackedByADesignerFieldAndStayDocked()
+    {
+        OnSta(() =>
+        {
+            using MainForm main = new();
+            TableLayoutPanel actions = Assert.IsType<TableLayoutPanel>(main.Controls["sessionActions"]);
+            // The WinForms designer expects a field for controls initialized in InitializeComponent.
+            FieldInfo? field = typeof(MainForm).GetField(actions.Name, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.NotNull(field);
+            Assert.Same(actions, field.GetValue(main));
+            Assert.Equal(DockStyle.Bottom, actions.Dock);
+            Assert.IsType<Button>(actions.Controls["SessionActionButton"]);
         });
     }
 
