@@ -1,6 +1,6 @@
 # Entrega MJ-H02.3 — Settings y persistencia
 
-**Estado** REV-25, pruebas locales y smoke interactivo aprobados. La Draft PR #9 registra los resultados del CI de rama y de la ejecución independiente de la PR sobre el head definitivo. El estado objetivo es `READY_FOR_OWNER_SETTINGS_PERSISTENCE_REVIEW`.
+**Estado** REV-25, pruebas locales y smoke interactivo aprobados. La Draft PR #9 registra la verificación de CI del head definitivo y el estado respecto del objetivo `READY_FOR_OWNER_SETTINGS_PERSISTENCE_REVIEW`.
 
 ## Baseline y alcance
 
@@ -30,6 +30,8 @@ Se verificó que la PR #7 quedó integrada mediante el merge commit `2d365ee4d5c
 
 El primer CI de rama, sobre `7d13777`, confirmó las 147 pruebas y el build Release con cero errores y advertencias. La Draft PR reúne los resultados de CI del commit publicado más reciente. [CI inicial de rama](https://github.com/ijchavez/moujig/actions/runs/46927302544) · [Draft PR #9](https://github.com/ijchavez/moujig/pull/9)
 
+El CI de cierre sobre `6d0631b` compiló con cero errores y advertencias. Una prueba de instancia única detectó que un rechazo de otra sesión podía desconectar el pipe durante la verificación de propietario de .NET. El cliente ahora devuelve una restauración rechazada en ese caso y la prueba verifica 16 rechazos consecutivos. Se conservaron las comprobaciones de usuario, sesión y acceso. [CI que reprodujo la carrera](https://github.com/ijchavez/moujig/actions/runs/46931071886)
+
 ## Smoke interactivo del 2 de diciembre de 2026
 
 La instancia anterior (PID `41056`) se cerró normalmente después de preservar su captura. Se recompiló Release en `artifacts/mj-h02-3/rev25-release` y se reutilizó el directorio aislado `artifacts/mj-h02-3/smoke-localappdata`. La prueba conservó el inicio con Windows y el atajo global deshabilitados. Las lecturas antes y después confirmaron que seguían ausentes la entrada real de inicio y el archivo de preferencias real del propietario. Los motores permanecieron en `Stopped`. [Captura del Release anterior](previous-release-stopped.jpg)
@@ -43,6 +45,8 @@ La instancia anterior (PID `41056`) se cerró normalmente después de preservar 
 | Relanzamiento y Settings desde System Tray | Tras cerrar el proceso anterior, el nuevo PID `36608` abrió en `Stopped` con el intervalo de 10 segundos. El propietario abrió Settings desde el menú de bandeja. El diálogo confirmó que la preferencia de minimización seguía desactivada. [Ventana relanzada](rev25-relaunched-stopped.jpg) · [Diálogo abierto desde la bandeja](rev25-settings-from-tray.jpg) |
 | Restore defaults | La vista previa mantuvo el JSON guardado intacto. Save settings restituyó la minimización a bandeja y los 30 segundos. El JSON coincidió byte por byte con los valores predeterminados del inicio del smoke. [Vista previa](rev25-restore-defaults.jpg) · [JSON restablecido](rev25-default-settings.json) |
 | Minimizar a bandeja y cierre | Con la opción activada, el proceso original quedó vivo sin una ventana principal visible. Una segunda ejecución restauró la misma ventana y salió con código 0. La X de la ventana principal cerró el PID `36608` con código 0. Inventario final de procesos MouJig igual a cero. |
+
+Tras corregir el manejo del pipe rechazado se recompiló el mismo Release y se confirmó la apertura en `Stopped` con los valores restablecidos. El PID `41004` cerró normalmente y quedaron cero procesos de MouJig.
 
 ### Abrir el mismo Release aislado
 
