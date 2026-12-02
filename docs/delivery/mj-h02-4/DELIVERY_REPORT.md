@@ -1,6 +1,6 @@
 # Entrega MJ-H02.4 — Refinamiento visual y accesibilidad
 
-**Estado** Candidata R1.1 en Draft PR. La revisión preliminar del propietario fue favorable. El objetivo `READY_FOR_OWNER_VISUAL_ACCESSIBILITY_MERGE` queda sujeto a la verificación de los [escenarios pendientes](#comprobaciones-manuales-pendientes) y a su revisión final.
+**Estado** `READY_FOR_OWNER_VISUAL_ACCESSIBILITY_MERGE`. El propietario confirmó los ocho escenarios manuales en la bandeja real de Explorer. La PR #10 sigue en borrador, con REV-26 y REV-27 diferidos a H02.5. [Draft PR #10](https://github.com/ijchavez/moujig/pull/10)
 
 ## Baseline
 
@@ -36,7 +36,7 @@ El Release de producción abrió en Stopped con `LOCALAPPDATA` aislado, inicio c
 - Dark y Light mostraron ambos modos, Settings y About. Se observaron los nombres de los controles en el árbol accesible. Alt+M y las flechas cambiaron el modo. Alt+S y Alt+A abrieron sus respectivos diálogos. Cancel y Close devolvieron la interacción a la ventana.
 - Con el doble activo, el contador avanzó, Settings quedó deshabilitado y About abrió y cerró conservando Running. Tab dejó el foco visible en Stop y Espacio regresó a Stopped con el modo seleccionado. Alt+F4 abrió la confirmación nativa con No seleccionado. [Foco de Stop](diagnostic-light-stop-focus.jpg) · [Confirmación](diagnostic-exit-confirmation.jpg)
 - Starting mostró Cancel startup y regresó a Stopped al activarlo. Un fallo controlado mostró Faulted, el error y su enlace. El diálogo técnico abrió con el tema oscuro y se cerró con Close. [Starting](diagnostic-dark-starting.jpg) · [Faulted](diagnostic-dark-fault.jpg)
-- Las capturas de Settings con error se generaron con JSON deliberadamente inválido en una carpeta de diagnóstico. El lector de pantalla, el contraste real de Windows, la bandeja visual y el Designer quedan pendientes.
+- Las capturas de Settings con error se generaron con JSON deliberadamente inválido en una carpeta de diagnóstico. En esa primera pasada quedaron pendientes el lector de pantalla, el contraste real de Windows, la bandeja visual y el Designer.
 - En los tamaños mínimos, MainForm mantuvo Start y el footer a la vista. Settings llegó a Privacy con Save y Cancel visibles. About llegó a la licencia y el enlace con Close visible. [MainForm mínimo](diagnostic-minimum-main.jpg) · [Settings mínimo](diagnostic-minimum-settings.jpg) · [About mínimo](diagnostic-minimum-about.jpg)
 
 ### Monitor y DPI
@@ -61,7 +61,7 @@ Con autorización del propietario, se activó Acuático desde el valor original 
 
 Con autorización, se cambió únicamente el modo del shell de Oscuro a Claro con las apps en Oscuro. El mismo proceso de diagnóstico registró `SystemUsesLightTheme=1` y `AppsUseLightTheme=0` durante la prueba clara. La sonda observó el icono asignado al `NotifyIcon` de MouJig, de 20 × 20 píxeles, para Stopped y Keep Awake Running en ambas variantes. El modo original Oscuro quedó restaurado para Windows y las apps.
 
-El controlador siguió sin exponer la barra de tareas o el área de iconos ocultos de Explorer. La sonda abrió el menú contextual real del `NotifyIcon` desde el formulario. Se ejecutaron Start y Stop con un doble administrado y se abrió About durante Running. Close devolvió la interacción a la sesión activa. Exit cerró el proceso detenido. El dibujo sobre los fondos de Explorer y la apertura directa desde la barra quedan pendientes. [Menú Stopped](closure-tray-stopped-menu.jpg) · [Menú Running](closure-tray-running-menu.jpg) · [About desde el menú](closure-tray-about-running.jpg)
+El controlador siguió sin exponer la barra de tareas o el área de iconos ocultos de Explorer. La sonda abrió el menú contextual real del `NotifyIcon` desde el formulario. Se ejecutaron Start y Stop con un doble administrado y se abrió About durante Running. Close devolvió la interacción a la sesión activa. Exit cerró el proceso detenido. La comprobación posterior en la bandeja de Explorer consta en la confirmación directa del propietario. [Menú Stopped](closure-tray-stopped-menu.jpg) · [Menú Running](closure-tray-running-menu.jpg) · [About desde el menú](closure-tray-about-running.jpg)
 
 ### Visual Studio WinForms Designer
 
@@ -71,7 +71,35 @@ El Designer reprodujo un error al interpretar la declaración local del panel de
 
 Restore, compilación y suite Release completaron localmente. El build tuvo cero advertencias y errores. El TRX registró 171 pruebas ejecutadas y aprobadas. Se preservaron por nombre las 170 del head revisado. La regresión nueva verifica el campo del panel de acciones y su acoplamiento inferior. Las ejecuciones de Windows CI del commit publicado se registran en la [Draft PR #10](https://github.com/ijchavez/moujig/pull/10).
 
-### Comprobaciones manuales pendientes
+### Confirmación directa del propietario
+
+El 2 de diciembre de 2026, el propietario confirmó **OWNER PASS (8/8)** en la bandeja real de Explorer. La evidencia de esta ronda es su confirmación directa. Las capturas anteriores corresponden a la sonda de diagnóstico.
+
+| Escenario | Resultado |
+| --- | --- |
+| Localizar el icono de MouJig en la bandeja | OWNER PASS |
+| Verificar el tooltip y el menú contextual en Stopped | OWNER PASS |
+| Iniciar desde Start en la bandeja | OWNER PASS |
+| Verificar el icono activo y la disponibilidad de Stop | OWNER PASS |
+| Abrir About desde la bandeja durante Running | OWNER PASS |
+| Cerrar About y ejecutar Stop desde la bandeja | OWNER PASS |
+| Comprobar el retorno a Stopped | OWNER PASS |
+| Cerrar MouJig con Exit desde la bandeja | OWNER PASS |
+
+### Diferidos a H02.5
+
+| Revisión | Alcance pendiente | Estado en H02.4 |
+| --- | --- | --- |
+| REV-26 | Validar con Narrador los anuncios de estado y error, los nombres de controles, los valores bloqueados, el foco modal y la ausencia de anuncios espontáneos del contador. | NOT_EXECUTED |
+| REV-27 | Inspeccionar directamente la legibilidad del icono en Stopped y Running sobre el shell claro de Explorer. | NOT_EXECUTED |
+
+Se conserva la evidencia previa de UI Automation, el alto contraste real y los cálculos de contraste. La sonda también conserva la selección observada de variantes clara y oscura y las capturas de los comandos del menú. El Narrador quedó apagado antes de capturar su salida de voz.
+
+### Estado de Windows y procesos al cierre
+
+La lectura en la sesión interactiva 2 confirmó la configuración original. La pantalla principal de 2560 × 1600 estaba en 120 DPI (125 %) y ambas secundarias de 1920 × 1080 en 96 DPI (100 %), con sus posiciones originales. El shell y las apps estaban en Oscuro y el contraste de Windows en Ninguno. Se verificó que quedaban cero procesos de MouJig, de la sonda, de Narrador y del Designer usado en la prueba. El cierre documental se hizo con comprobaciones de solo lectura.
+
+### Reproducción en un entorno aislado
 
 **Release aislado.** Ejecutar desde la raíz del repositorio. El directorio de prueba contiene preferencias de inicio y atajo deshabilitadas. Usar este Release para revisar ventanas en Stopped.
 
@@ -89,6 +117,4 @@ $launch.EnvironmentVariables['LOCALAPPDATA'] = $localData
 [Diagnostics.Process]::Start($launch)
 ```
 
-**Bandeja.** Cerrar MouJig y ejecutar `& .\artifacts\mj-h02-4\Launch-Smoke.ps1 -Appearance dark -Diagnostic tray-owner` en este entorno. Abrir **^** en la barra de tareas y hacer clic derecho en el icono real de MouJig. Comprobar Stopped y Start. Usar Start del menú, volver a abrirlo, verificar Stop y abrir About durante Running. Cerrar About y detener desde Stop. Registrar el icono en los modos de shell que el propietario elija probar y restaurar su modo original.
-
-**Narrador.** Se inició y, al comunicar el propietario que el audio molestaba, se apagó y se verificó que quedaban cero procesos de Narrador. Queda pendiente observar el historial de voz. Para retomarlo, activar Narrador sobre la misma sonda `tray-owner`. Recorrer los controles con Tab, ejecutar Start y Stop y esperar al menos diez segundos durante Running sin mover el foco. Verificar nombres, valores bloqueados, anuncios de estado y ausencia de anuncios espontáneos del contador. Abrir y cerrar About para observar el foco modal. Abrir una sonda separada con `& .\artifacts\mj-h02-4\Launch-Smoke.ps1 -Appearance dark -Diagnostic fault` para comprobar el aviso de fallo. Abrir el historial con `Narrador+Alt+X` y apagar el lector con `Narrador+Esc` al terminar. [Comandos e historial de voz de Microsoft](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-2-narrator-basics)
+La sonda local de estados administrados se inicia con `& .\artifacts\mj-h02-4\Launch-Smoke.ps1 -Appearance dark -Diagnostic tray-owner`. La variante `-Diagnostic fault` genera un fallo controlado. Para REV-26, `Narrador+Alt+X` abre el historial de voz y `Narrador+Esc` apaga el lector. [Comandos e historial de voz de Microsoft](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-2-narrator-basics)
