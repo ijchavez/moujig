@@ -5,6 +5,16 @@ namespace MouJig.Desktop;
 
 internal static class DesktopGlyphs
 {
+    public static Bitmap CreateAction(SessionCommand command, Color color, int dpi)
+    {
+        int side = 16 * dpi / 96;
+        Bitmap bitmap = new(side, side);
+        using Graphics graphics = Graphics.FromImage(bitmap);
+        DrawStatus(graphics, bitmap.Size,
+            command == SessionCommand.Start ? SessionState.Running : SessionState.Stopped, color);
+        return bitmap;
+    }
+
     public static void DrawLogo(Graphics graphics, Size size, DesktopTheme theme)
     {
         SetCanvas(graphics, size, 100);

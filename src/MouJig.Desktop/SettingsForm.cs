@@ -20,7 +20,8 @@ internal sealed class SettingsForm : Form
         Name = "SettingsErrorLabel",
         AccessibleName = "Settings status",
         AutoSize = true,
-        MaximumSize = new Size(410, 0),
+        Anchor = AnchorStyles.Left | AnchorStyles.Right,
+        Margin = new Padding(0, 0, 0, 8),
         LiveSetting = AutomationLiveSetting.Polite
     };
     private readonly Label _restoring = new()
@@ -32,32 +33,30 @@ internal sealed class SettingsForm : Form
     private readonly Preferences _initial;
     private readonly Func<Preferences, bool, bool, Task<string?>> _trySave;
     private readonly TableLayoutPanel _layout;
+    private readonly TableLayoutPanel _actions;
+    private readonly Panel _viewport;
+    private readonly ReadOnlyOption _modifierValue;
+    private readonly ReadOnlyOption _keyValue;
+    private readonly Font _sectionFont = new(DesktopTheme.Typeface, 10F, FontStyle.Bold);
+    private readonly List<Panel> _dividers = [];
     private bool _restoreSession;
     private bool _saving;
 
     public SettingsForm(Preferences initial, string message, Func<Preferences, bool, bool, Task<string?>> trySave)
     {
+        SuspendLayout();
         _initial = initial;
         _trySave = trySave;
         Name = "SettingsForm";
         AccessibleName = "MouJig settings";
         Text = "MouJig Settings";
         StartPosition = FormStartPosition.CenterParent;
-        AutoScaleDimensions = new SizeF(96, 96);
-        AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(478, 520);
-        MinimumSize = new Size(425, 370);
         ShowInTaskbar = false;
         MinimizeBox = false;
         MaximizeBox = false;
-        Font = new Font(DesktopTheme.Typeface, 9F);
         AcceptButton = _save;
         CancelButton = _cancel;
 
-        DesktopTheme theme = DesktopTheme.FromWindows();
-        BackColor = theme.Background;
-        ForeColor = theme.Text;
-        _error.ForeColor = theme.Faulted;
         _layout = new TableLayoutPanel
         {
             AutoSize = true,
@@ -65,19 +64,17 @@ internal sealed class SettingsForm : Form
             Dock = DockStyle.Top,
             ColumnCount = 1,
             GrowStyle = TableLayoutPanelGrowStyle.AddRows,
-            Padding = new Padding(20, 12, 20, 12)
+            Padding = new Padding(16, 10, 16, 6)
         };
         _layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        AddRow(_error);
 
-        Label title = new() { Text = "Settings", AutoSize = true, Margin = new Padding(0, 4, 0, 8) };
-        title.Font = new Font(Font.FontFamily, 16F, FontStyle.Bold);
-        AddRow(title);
         _appearance.Items.AddRange([new AppearanceChoice(Appearance.System, "Follow Windows"),
             new AppearanceChoice(Appearance.Light, "Light"), new AppearanceChoice(Appearance.Dark, "Dark")]);
-        ConfigureSelector(_appearance, 160, theme);
-        AddRow(BuildGroup("Appearance", _appearance, Help("Applies the next time MouJig opens.")));
+        ConfigureSelector(_appearance, 160);
+        AddRow(BuildSection("Appearance", _appearance, Help("Applies the next time MouJig opens.")));
 
-        AddRow(BuildGroup("Behavior", _minimize, _startup, _applyStartup,
+        AddRow(BuildSection("Behavior", _minimize, _startup, _applyStartup,
             Help("MouJig starts stopped, even at sign-in.")));
 
         _modifiers.Items.AddRange([
@@ -86,45 +83,85 @@ internal sealed class SettingsForm : Form
             new ModifierChoice(HotkeyModifiers.Alt | HotkeyModifiers.Shift, "Alt + Shift"),
             new ModifierChoice(HotkeyModifiers.Control | HotkeyModifiers.Alt | HotkeyModifiers.Shift, "Ctrl + Alt + Shift")]);
         _key.Items.AddRange("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".Select(key => (object)key).ToArray());
-        ConfigureSelector(_modifiers, 160, theme);
-        ConfigureSelector(_key, 64, theme);
-        FlowLayoutPanel chord = BuildFlow(_modifiers, _key);
-        AddRow(BuildGroup("Keyboard shortcut", _enableHotkey, chord));
-        AddRow(BuildGroup("Privacy", Help("Local preferences. No telemetry or accounts.")));
+        ConfigureSelector(_modifiers, 160);
+        ConfigureSelector(_key, 64);
+        TableLayoutPanel chord = new() { AutoSize = true, ColumnCount = 2, TabStop = false, Margin = Padding.Empty };
+        chord.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        chord.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        chord.Controls.Add(_modifiers, 0, 0);
+        chord.Controls.Add(_key, 1, 0);
+        _modifiers.MinimumSize = new Size(_modifiers.Width, 0);
+        _key.MinimumSize = new Size(_key.Width, 0);
+        _key.TabIndex = 1;
+        _modifierValue = new(_modifiers, chord);
+        _keyValue = new(_key, chord);
+        _modifierValue.Slot.MinimumSize = _modifiers.MinimumSize;
+        _keyValue.Slot.MinimumSize = _key.MinimumSize;
+        AddRow(BuildSection("Keyboard shortcut", _enableHotkey, chord));
+        AddRow(BuildSection("Privacy", Help("Local preferences. No telemetry or accounts.")));
         AddRow(_restoring);
-        AddRow(_error);
 
         foreach (Button button in new[] { _restore, _save, _cancel })
         {
             button.AutoSize = true;
             button.Padding = new Padding(7, 2, 7, 2);
+            button.MinimumSize = new Size(0, 32);
+            DesktopTheme.AddButtonFocusIndicator(button);
         }
 
-        if (!theme.HighContrast)
+        _actions = new TableLayoutPanel
         {
-            _save.FlatStyle = FlatStyle.Flat;
-            _save.FlatAppearance.BorderSize = 0;
-            _save.BackColor = theme.Accent;
-            _save.ForeColor = theme.ActionText;
-        }
+            AutoSize = true,
+            ColumnCount = 3,
+            Dock = DockStyle.Bottom,
+            Padding = new Padding(16, 6, 16, 12),
+            TabIndex = 1,
+            TabStop = false
+        };
+        _actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        _actions.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        _actions.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        _restore.Anchor = AnchorStyles.Left;
+        _restore.TabIndex = 0;
+        _cancel.TabIndex = 1;
+        _save.TabIndex = 2;
+        _actions.Controls.Add(_restore, 0, 0);
+        _actions.Controls.Add(_cancel, 1, 0);
+        _actions.Controls.Add(_save, 2, 0);
 
-        AddRow(BuildFlow(_restore, _save, _cancel));
-        Panel viewport = new() { Dock = DockStyle.Fill, AutoScroll = true, TabStop = false };
-        viewport.Controls.Add(_layout);
-        Controls.Add(viewport);
+        _viewport = new Panel { Dock = DockStyle.Fill, AutoScroll = true, TabStop = false, TabIndex = 0 };
+        _viewport.Controls.Add(_layout);
+        Controls.Add(_viewport);
+        Controls.Add(_actions);
+        AutoScaleDimensions = new SizeF(96, 96);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        ClientSize = new Size(454, 460);
+        MinimumSize = new Size(425, 370);
+        DesktopTheme.ApplyToDialog(this, ApplyTheme);
 
         _enableHotkey.CheckedChanged += (_, _) => RefreshHotkeyFields();
         _restore.Click += (_, _) => PreviewDefaults();
         _save.Click += Save_Click;
         ReadIntoControls(initial);
         SetError(message);
+        Shown += (_, _) => AnnounceError();
         ActiveControl = _appearance;
+        ResumeLayout(false);
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         base.OnFormClosing(e);
         e.Cancel |= _saving;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        if (disposing)
+        {
+            _sectionFont.Dispose();
+        }
     }
 
     private void PreviewDefaults()
@@ -153,7 +190,7 @@ internal sealed class SettingsForm : Form
             ((AppearanceChoice)_appearance.SelectedItem!).Value, _minimize.Checked, _startup.Checked,
             _enableHotkey.Checked, new HotkeyChord(((ModifierChoice)_modifiers.SelectedItem!).Value, (char)_key.SelectedItem!));
         _saving = true;
-        _layout.Enabled = false;
+        _layout.Enabled = _actions.Enabled = false;
         string? error;
         try
         {
@@ -162,7 +199,7 @@ internal sealed class SettingsForm : Form
         finally
         {
             _saving = false;
-            _layout.Enabled = true;
+            _layout.Enabled = _actions.Enabled = true;
         }
 
         if (error is null)
@@ -173,6 +210,7 @@ internal sealed class SettingsForm : Form
         {
             SetError(error);
             _save.Focus();
+            _viewport.ScrollControlIntoView(_error);
         }
     }
 
@@ -187,13 +225,23 @@ internal sealed class SettingsForm : Form
         RefreshHotkeyFields();
     }
 
-    private void RefreshHotkeyFields() => _modifiers.Enabled = _key.Enabled = _enableHotkey.Checked;
+    private void RefreshHotkeyFields()
+    {
+        _modifierValue.Render(_enableHotkey.Checked, _modifiers.Text);
+        _keyValue.Render(_enableHotkey.Checked, _key.Text);
+    }
 
     private void SetError(string message)
     {
         _error.Text = message;
+        _error.AccessibleName = message;
         _error.Visible = !string.IsNullOrEmpty(message);
-        if (_error.Visible)
+        AnnounceError();
+    }
+
+    private void AnnounceError()
+    {
+        if (_error.Visible && _error.IsHandleCreated)
         {
             _error.AccessibilityObject.RaiseLiveRegionChanged();
         }
@@ -206,57 +254,75 @@ internal sealed class SettingsForm : Form
         _layout.Controls.Add(row, 0, _layout.RowCount++);
     }
 
-    private static GroupBox BuildGroup(string name, params Control[] controls)
+    private TableLayoutPanel BuildSection(string name, params Control[] controls)
     {
-        GroupBox box = new()
-        {
-            Text = name,
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            Dock = DockStyle.Top,
-            Padding = new Padding(10, 6, 10, 6),
-            Margin = new Padding(0, 4, 0, 4)
-        };
-        FlowLayoutPanel rows = BuildFlow(controls);
-        rows.FlowDirection = FlowDirection.TopDown;
-        rows.Dock = DockStyle.Top;
-        box.Controls.Add(rows);
-        return box;
-    }
-
-    private static FlowLayoutPanel BuildFlow(params Control[] controls)
-    {
-        FlowLayoutPanel row = new()
+        TableLayoutPanel section = new()
         {
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = false,
-            Margin = Padding.Empty
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            Margin = new Padding(0, 0, 0, 8),
+            AccessibleRole = AccessibleRole.Grouping,
+            AccessibleName = name,
+            TabStop = false
         };
+        section.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        Panel divider = new()
+        {
+            Height = 1,
+            Dock = DockStyle.Fill,
+            Margin = new Padding(0, 0, 0, 4),
+            TabStop = false
+        };
+        _dividers.Add(divider);
+        section.Controls.Add(divider, 0, 0);
+        Label heading = new() { Text = name, AutoSize = true, Font = _sectionFont, Margin = new Padding(0, 0, 0, 3) };
+        section.Controls.Add(heading, 0, 1);
         for (int index = 0; index < controls.Length; index++)
         {
             Control control = controls[index];
-            control.TabIndex = index;
+            control.TabIndex = index + 2;
             if (control is CheckBox)
             {
                 control.AutoSize = true;
             }
 
-            row.Controls.Add(control);
+            section.Controls.Add(control, 0, index + 2);
         }
 
-        return row;
+        return section;
     }
 
-    private static void ConfigureSelector(ComboBox selector, int width, DesktopTheme theme)
+    private void ApplyTheme(DesktopTheme theme)
+    {
+        theme.StyleSelector(_appearance);
+        theme.StyleSelector(_modifiers);
+        theme.StyleSelector(_key);
+        _modifierValue.ApplyTheme(theme);
+        _keyValue.ApplyTheme(theme);
+        theme.StyleButton(_save, SessionCommand.Start);
+        theme.StyleButton(_cancel);
+        theme.StyleButton(_restore);
+        _error.ForeColor = theme.Faulted;
+        foreach (Panel divider in _dividers)
+        {
+            divider.BackColor = theme.Border;
+        }
+    }
+
+    private static void ConfigureSelector(ComboBox selector, int width)
     {
         selector.DropDownStyle = ComboBoxStyle.DropDownList;
         selector.Width = width;
-        selector.BackColor = theme.HighContrast ? SystemColors.Window : theme.Surface;
-        selector.ForeColor = theme.Text;
     }
 
-    private static Label Help(string text) => new() { Text = text, AutoSize = true };
+    private static Label Help(string text) => new()
+    {
+        Text = text,
+        AutoSize = true,
+        Anchor = AnchorStyles.Left | AnchorStyles.Right
+    };
 
     private sealed record AppearanceChoice(Appearance Value, string Label)
     {

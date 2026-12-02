@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Globalization;
 using MouJig.Core;
 
@@ -8,14 +7,17 @@ public partial class MainForm : Form
 {
     private const string MouseDescription = "Small cursor movements during eligible idle intervals.";
     private const string KeepAwakeDescription = "Requests prevention of automatic system sleep.";
-    private const string RepositoryUrl = "https://github.com/ijchavez/moujig";
-
     private readonly DesktopSession? _session;
     private readonly PreferencesCoordinator? _preferences;
     private readonly WindowPlacement _placement = new();
     private DesktopTheme? _theme;
+    private ReadOnlyOption[] _options = [];
+    private ReadOnlyOption? _displayOption;
+    private bool? _configurationEditable;
     private SessionState _state;
     private SessionCommand? _displayedCommand;
+    private Bitmap? _actionImage;
+    private (SessionCommand Command, Color Color, int Dpi)? _actionImageKey;
     private Exception? _commandFailure;
     private Exception? _displayedFailure;
     private bool _allowClose;
@@ -23,6 +25,7 @@ public partial class MainForm : Form
     private bool _applyingPreferences;
     private bool _closing;
     private SettingsForm? _settingsForm;
+    private AboutForm? _aboutForm;
     private HotkeyWindow? _hotkeyWindow;
     private System.Windows.Forms.Timer? _saveTimer;
     private Task _operationalSave = Task.CompletedTask;
@@ -39,8 +42,20 @@ public partial class MainForm : Form
     {
         _session = session;
         _preferences = preferences;
-        string version = System.Windows.Forms.Application.ProductVersion.Split('+', 2)[0];
-        versionLabel.Text = $"v{version} · MIT";
+        versionLabel.Text = $"v{ProductInformation.Version} · MIT";
+        _displayOption = new(KeepDisplayOnCheckBox, modeOptions);
+        _options =
+        [
+            new(ModeSelector, content),
+            new(IntervalSelector, mouseOptions),
+            new(DisplacementSelector, mouseOptions),
+            new(DurationSelector, content),
+            _displayOption
+        ];
+        foreach (Button button in new[] { SessionActionButton, SettingsButton, AboutButton })
+        {
+            DesktopTheme.AddButtonFocusIndicator(button);
+        }
 
         SessionSettings saved = preferences.Current.Session;
         SetChoices(IntervalSelector, saved.Interval, SessionSettings.Intervals.Select(interval =>
@@ -114,9 +129,9 @@ public partial class MainForm : Form
         }
 
         // Windows may decline focus. A visible, restored form is enough to acknowledge delivery.
-        if (_settingsForm is { Visible: true } settings)
+        if ((_settingsForm as Form ?? _aboutForm) is { Visible: true } dialog)
         {
-            settings.Activate();
+            dialog.Activate();
         }
         else
         {
@@ -134,6 +149,12 @@ public partial class MainForm : Form
             ApplyTheme(DesktopTheme.FromWindows());
             RenderSession();
         }
+    }
+
+    protected override void OnDpiChanged(DpiChangedEventArgs e)
+    {
+        base.OnDpiChanged(e);
+        UpdateActionIcon();
     }
 
     private SessionSettings ReadSettings() => new(
@@ -214,6 +235,12 @@ public partial class MainForm : Form
             return;
         }
 
+        if (_aboutForm is { } about)
+        {
+            about.Activate();
+            return;
+        }
+
         if (_preferences is not { } preferences || _hotkeyWindow is not { } hotkey || !CanOpenSettings())
         {
             return;
@@ -247,6 +274,31 @@ public partial class MainForm : Form
         }
     }
 
+    internal void OpenAbout()
+    {
+        if ((_settingsForm as Form ?? _aboutForm) is { } existing)
+        {
+            existing.Activate();
+            return;
+        }
+
+        if (_closing || !RestoreWindow())
+        {
+            return;
+        }
+
+        using AboutForm about = new();
+        _aboutForm = about;
+        try
+        {
+            about.ShowDialog(this);
+        }
+        finally
+        {
+            _aboutForm = null;
+        }
+    }
+
     private void ApplySessionSettings(SessionSettings settings)
     {
         _applyingPreferences = true;
@@ -270,8 +322,9 @@ public partial class MainForm : Form
         if (PreferencesStatusLabel.Text != message)
         {
             PreferencesStatusLabel.Text = message;
+            PreferencesStatusLabel.AccessibleName = message;
             PreferencesStatusLabel.Visible = message.Length != 0;
-            if (PreferencesStatusLabel.Visible)
+            if (message.Length != 0 && PreferencesStatusLabel.IsHandleCreated)
             {
                 PreferencesStatusLabel.AccessibilityObject.RaiseLiveRegionChanged();
             }
@@ -286,7 +339,10 @@ public partial class MainForm : Form
             modeOptions.SuspendLayout();
             modeDescription.Text = mouseMode ? MouseDescription : KeepAwakeDescription;
             mouseOptions.Visible = mouseMode;
-            KeepDisplayOnCheckBox.Visible = !mouseMode;
+            if (_displayOption is { } option)
+            {
+                option.Slot.Visible = !mouseMode;
+            }
             modeOptions.ResumeLayout(true);
             RenderSession();
         }
@@ -340,9 +396,9 @@ public partial class MainForm : Form
         }
 
         e.Cancel = true;
-        if (_settingsForm is { } settings)
+        if ((_settingsForm as Form ?? _aboutForm) is { } dialog)
         {
-            settings.Activate();
+            dialog.Activate();
             return;
         }
 
@@ -404,16 +460,25 @@ public partial class MainForm : Form
         }
 
         SessionDisplay display = session.GetDisplay().WithSettingsGate(_settingsForm is not null, _closing);
-        _displayedCommand = display.Command;
+        if (_displayedCommand != display.Command)
+        {
+            _displayedCommand = display.Command;
+            theme.StyleButton(SessionActionButton, display.Command);
+            UpdateActionIcon();
+        }
         if (_state != display.State)
         {
             _state = display.State;
             SessionStatusLabel.Text = _state.ToString();
             SessionStatusLabel.AccessibleName = $"Session status: {_state}";
+            SessionStatusLabel.ForeColor = theme.StatusColor(_state);
             statusIcon.Invalidate();
+            if (SessionStatusLabel.IsHandleCreated)
+            {
+                SessionStatusLabel.AccessibilityObject.RaiseLiveRegionChanged();
+            }
         }
 
-        SessionStatusLabel.ForeColor = theme.StatusColor(_state);
         ElapsedTimeLabel.Visible = display.Elapsed is not null;
         if (display.Elapsed is { } elapsed && ElapsedTimeLabel.Text != elapsed)
         {
@@ -421,8 +486,11 @@ public partial class MainForm : Form
             ElapsedTimeLabel.AccessibleName = $"Elapsed time: {elapsed}";
         }
 
-        ModeSelector.Enabled = mouseOptions.Enabled = KeepDisplayOnCheckBox.Enabled =
-            DurationSelector.Enabled = display.CanConfigure;
+        if (_configurationEditable != display.CanConfigure)
+        {
+            _configurationEditable = display.CanConfigure;
+            RenderConfiguration(display.CanConfigure);
+        }
         SessionActionButton.Enabled = display.Command is not null;
         SettingsButton.Enabled = display.CanConfigure;
         if (SessionActionButton.Text != display.Action)
@@ -431,16 +499,37 @@ public partial class MainForm : Form
             SessionActionButton.AccessibleName = display.Action;
         }
 
-        if (!theme.HighContrast)
+        Exception? failure = display.Failure ?? _commandFailure;
+        string error = display.Error ?? "MouJig could not complete the command.";
+        if (_displayedFailure != failure || (failure is not null && SessionErrorLabel.Text != error))
         {
-            SessionActionButton.BackColor = SessionActionButton.Enabled ? theme.Accent : theme.Surface;
-            SessionActionButton.ForeColor = SessionActionButton.Enabled ? theme.ActionText : theme.Text;
+            _displayedFailure = failure;
+            SessionErrorLabel.Text = failure is null ? "" : error;
+            errorPanel.Visible = failure is not null;
+            if (failure is not null && SessionErrorLabel.IsHandleCreated)
+            {
+                SessionErrorLabel.AccessibilityObject.RaiseLiveRegionChanged();
+            }
         }
 
-        _displayedFailure = display.Failure ?? _commandFailure;
-        SessionErrorLabel.Text = display.Error ?? "MouJig could not complete the command.";
-        errorPanel.Visible = _displayedFailure is not null;
         TrayDisplayChanged?.Invoke(TrayDisplay.From(display, SelectedValue<SessionMode>(ModeSelector)));
+    }
+
+    private void RenderConfiguration(bool editable)
+    {
+        content.SuspendLayout();
+        try
+        {
+            _options[0].Render(editable, ModeSelector.Text);
+            _options[1].Render(editable, IntervalSelector.Text);
+            _options[2].Render(editable, DisplacementSelector.Text);
+            _options[3].Render(editable, DurationSelector.Text);
+            _options[4].Render(editable, KeepDisplayOnCheckBox.Checked ? "Keep display on: Yes" : "Keep display on: No");
+        }
+        finally
+        {
+            content.ResumeLayout(true);
+        }
     }
 
     private void ApplyTheme(DesktopTheme theme)
@@ -449,26 +538,45 @@ public partial class MainForm : Form
         BackColor = theme.Background;
         ForeColor = theme.Text;
         statusPanel.BackColor = theme.Surface;
+        ElapsedTimeLabel.ForeColor = theme.Text;
         SessionStatusLabel.ForeColor = theme.StatusColor(_state);
         SessionErrorLabel.ForeColor = theme.Faulted;
         PreferencesStatusLabel.ForeColor = theme.Faulted;
         foreach (ComboBox selector in new[] { ModeSelector, IntervalSelector, DisplacementSelector, DurationSelector })
         {
-            selector.BackColor = theme.HighContrast ? SystemColors.Window : theme.Surface;
-            selector.ForeColor = theme.Text;
+            theme.StyleSelector(selector);
         }
 
-        foreach (LinkLabel link in new[] { repositoryLink, errorDetails })
+        foreach (ReadOnlyOption option in _options)
         {
-            link.LinkColor = theme.HighContrast ? SystemColors.HotTrack : theme.Accent;
-            link.ActiveLinkColor = theme.Text;
+            option.ApplyTheme(theme);
         }
 
-        SessionActionButton.FlatStyle = theme.HighContrast ? FlatStyle.System : FlatStyle.Flat;
-        SessionActionButton.FlatAppearance.BorderSize = 0;
-        SessionActionButton.UseVisualStyleBackColor = theme.HighContrast;
+        theme.StyleLink(repositoryLink);
+        theme.StyleLink(errorDetails);
+        theme.StyleButton(SessionActionButton, _displayedCommand);
+        theme.StyleButton(SettingsButton);
+        theme.StyleButton(AboutButton);
+        UpdateActionIcon();
         logo.Invalidate();
         statusIcon.Invalidate();
+    }
+
+    private void UpdateActionIcon()
+    {
+        (SessionCommand Command, Color Color, int Dpi)? key = _displayedCommand is { } command
+            ? (command, SessionActionButton.ForeColor, DeviceDpi)
+            : null;
+        if (key == _actionImageKey)
+        {
+            return;
+        }
+
+        Bitmap? previous = _actionImage;
+        _actionImage = key is { } glyph ? DesktopGlyphs.CreateAction(glyph.Command, glyph.Color, glyph.Dpi) : null;
+        _actionImageKey = key;
+        SessionActionButton.Image = _actionImage;
+        previous?.Dispose();
     }
 
     private void Logo_Paint(object? sender, PaintEventArgs e)
@@ -499,6 +607,8 @@ public partial class MainForm : Form
             Text = "Session error details",
             StartPosition = FormStartPosition.CenterParent,
             ClientSize = new Size(128 * Unit, 68 * Unit),
+            AutoScaleDimensions = new SizeF(96, 96),
+            AutoScaleMode = AutoScaleMode.Dpi,
             MinimizeBox = false,
             ShowInTaskbar = false
         };
@@ -511,22 +621,29 @@ public partial class MainForm : Form
             ScrollBars = ScrollBars.Vertical,
             Text = failure.ToString()
         };
+        Button close = new()
+        {
+            Text = "Close",
+            DialogResult = DialogResult.Cancel,
+            Dock = DockStyle.Bottom,
+            Height = 8 * Unit,
+            TabIndex = 1
+        };
+        DesktopTheme.AddButtonFocusIndicator(close);
+        DesktopTheme.ApplyToDialog(dialog, theme =>
+        {
+            details.BackColor = theme.ReadOnlySurface;
+            details.ForeColor = theme.Text;
+            theme.StyleButton(close);
+        });
+        dialog.CancelButton = close;
         dialog.Controls.Add(details);
+        dialog.Controls.Add(close);
         dialog.ShowDialog(this);
     }
 
-    private void RepositoryLink_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
-    {
-        try
-        {
-            using Process? browser = Process.Start(new ProcessStartInfo(RepositoryUrl) { UseShellExecute = true });
-        }
-        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
-        {
-            MessageBox.Show(this, "Windows could not open the repository in a browser.", "Open repository",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
+    private void RepositoryLink_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e) =>
+        ProductInformation.OpenRepository(this);
 
     private sealed record Choice<T>(string Label, T Value)
     {

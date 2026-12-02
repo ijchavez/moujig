@@ -1,3 +1,5 @@
+using Microsoft.Win32;
+
 namespace MouJig.Desktop;
 
 internal sealed class SessionTray : IDisposable
@@ -8,9 +10,10 @@ internal sealed class SessionTray : IDisposable
     private readonly ToolStripLabel _status = new() { Name = "TraySessionStatus" };
     private readonly ToolStripMenuItem _action = new() { Name = "TraySessionAction" };
     private readonly ToolStripMenuItem _settings = new("Settings") { Name = "TraySettings" };
-    private readonly Dictionary<TrayIconKind, Icon> _icons = new();
-    private readonly string _palette = DesktopIcons.TrayPalette();
+    private readonly Dictionary<(string Palette, TrayIconKind Kind, Size Size), Icon> _icons = new();
+    private string _palette = DesktopIcons.TrayPalette();
     private TrayDisplay? _display;
+    private bool _disposed;
 
     public SessionTray(MainForm window)
     {
@@ -18,9 +21,11 @@ internal sealed class SessionTray : IDisposable
         try
         {
             ToolStripMenuItem open = new("Open MouJig") { Name = "TrayOpen" };
+            ToolStripMenuItem about = new("About MouJig") { Name = "TrayAbout" };
             ToolStripMenuItem exit = new("Exit") { Name = "TrayExit" };
             open.Click += (_, _) => _window.RestoreWindow();
             _settings.Click += (_, _) => _window.OpenSettings();
+            about.Click += (_, _) => _window.OpenAbout();
             exit.Click += (_, _) => _window.Close();
             _action.Click += async (_, _) =>
             {
@@ -30,7 +35,8 @@ internal sealed class SessionTray : IDisposable
                 }
             };
 
-            _menu.Items.AddRange([_status, new ToolStripSeparator(), open, _action, _settings, new ToolStripSeparator(), exit]);
+            _menu.Items.AddRange([_status, new ToolStripSeparator(), open, _action, _settings, about, new ToolStripSeparator(), exit]);
+            _menu.Opening += (_, _) => RefreshPalette();
             _notification.ContextMenuStrip = _menu;
             _notification.MouseDoubleClick += (_, e) =>
             {
@@ -40,6 +46,7 @@ internal sealed class SessionTray : IDisposable
                 }
             };
             _window.TrayDisplayChanged += Render;
+            SystemEvents.UserPreferenceChanged += UserPreferenceChanged;
             _window.RenderSession();
             _notification.Visible = true;
         }
@@ -57,15 +64,13 @@ internal sealed class SessionTray : IDisposable
             return;
         }
 
-        if (!_icons.TryGetValue(display.Icon, out Icon? icon))
+        bool iconChanged = _display?.Icon != display.Icon;
+        _display = display;
+        if (iconChanged)
         {
-            string name = $"tray-{_palette}-{display.Icon.ToString().ToLowerInvariant()}";
-            icon = DesktopIcons.Load(name, SystemInformation.SmallIconSize);
-            _icons.Add(display.Icon, icon);
+            UpdateIcon(display.Icon);
         }
 
-        _display = display;
-        _notification.Icon = icon;
         _notification.Text = $"MouJig · {display.Status}";
         _status.Text = display.Status;
         _action.Text = display.Action;
@@ -73,8 +78,49 @@ internal sealed class SessionTray : IDisposable
         _settings.Enabled = display.CanOpenSettings;
     }
 
+    private void UpdateIcon(TrayIconKind kind)
+    {
+        Size size = SystemInformation.SmallIconSize;
+        var key = (_palette, kind, size);
+        if (!_icons.TryGetValue(key, out Icon? icon))
+        {
+            icon = DesktopIcons.Load($"tray-{_palette}-{kind.ToString().ToLowerInvariant()}", size);
+            _icons.Add(key, icon);
+        }
+
+        _notification.Icon = icon;
+    }
+
+    private void UserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+    {
+        try
+        {
+            _window.BeginInvoke(RefreshPalette);
+        }
+        catch (InvalidOperationException)
+        {
+            // A notification can be in flight while the window handle is being destroyed.
+        }
+    }
+
+    private void RefreshPalette()
+    {
+        if (!_disposed && _display is { } display)
+        {
+            _palette = DesktopIcons.TrayPalette();
+            UpdateIcon(display.Icon);
+        }
+    }
+
     public void Dispose()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        SystemEvents.UserPreferenceChanged -= UserPreferenceChanged;
         _window.TrayDisplayChanged -= Render;
         _notification.Visible = false;
         _notification.Dispose();
@@ -83,5 +129,6 @@ internal sealed class SessionTray : IDisposable
         {
             icon.Dispose();
         }
+        _icons.Clear();
     }
 }

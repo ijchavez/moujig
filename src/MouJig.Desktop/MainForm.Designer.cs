@@ -33,6 +33,7 @@ partial class MainForm
     private ComboBox DurationSelector;
     private Button SessionActionButton;
     private Button SettingsButton;
+    private Button AboutButton;
     private Label PreferencesStatusLabel;
     private TableLayoutPanel errorPanel;
     private Label SessionErrorLabel;
@@ -47,6 +48,10 @@ partial class MainForm
         {
             components.Dispose();
             _hotkeyWindow?.Dispose();
+            _actionImage?.Dispose();
+            productName.Font.Dispose();
+            SessionStatusLabel.Font.Dispose();
+            SessionActionButton.Font.Dispose();
         }
 
         base.Dispose(disposing);
@@ -140,8 +145,9 @@ partial class MainForm
         SessionStatusLabel.Text = "Stopped";
         SessionStatusLabel.Margin = Padding.Empty;
         SessionStatusLabel.AccessibleName = "Session status: Stopped";
+        SessionStatusLabel.LiveSetting = AutomationLiveSetting.Polite;
         SessionStatusLabel.Anchor = AnchorStyles.Left;
-        SessionStatusLabel.Font = new Font(DesktopTheme.Typeface, 12F, FontStyle.Bold);
+        SessionStatusLabel.Font = new Font(DesktopTheme.Typeface, 14F, FontStyle.Bold);
         ElapsedTimeLabel = new Label();
         ElapsedTimeLabel.Name = "ElapsedTimeLabel";
         ElapsedTimeLabel.AutoSize = true;
@@ -183,7 +189,6 @@ partial class MainForm
         modeOptions.Margin = new Padding(0, 0, 0, 2 * Unit);
         modeOptions.TabStop = false;
         modeOptions.Dock = DockStyle.Fill;
-        modeOptions.MinimumSize = new Size(0, 21 * Unit);
         modeOptions.TabIndex = 4;
         modeOptions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         mouseOptions = new TableLayoutPanel();
@@ -277,6 +282,7 @@ partial class MainForm
         SessionActionButton.Padding = new Padding(2 * Unit, Unit, 2 * Unit, Unit);
         SessionActionButton.TabIndex = 7;
         SessionActionButton.Text = "Start session";
+        SessionActionButton.TextImageRelation = TextImageRelation.ImageBeforeText;
         SessionActionButton.UseVisualStyleBackColor = true;
         errorPanel = new TableLayoutPanel();
         errorPanel.Name = "errorPanel";
@@ -295,6 +301,7 @@ partial class MainForm
         SessionErrorLabel.Text = "";
         SessionErrorLabel.Margin = Padding.Empty;
         SessionErrorLabel.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+        SessionErrorLabel.LiveSetting = AutomationLiveSetting.Assertive;
         errorDetails = new LinkLabel();
         errorDetails.Name = "errorDetails";
         errorDetails.AccessibleName = "Session error details";
@@ -318,39 +325,56 @@ partial class MainForm
         {
             Name = "SettingsButton",
             AccessibleName = "Settings",
-            Text = "Settings",
+            Text = "&Settings",
             AutoSize = true,
             Anchor = AnchorStyles.Left,
-            TabIndex = 10
+            MinimumSize = new Size(0, 7 * Unit),
+            TabIndex = 0
+        };
+        AboutButton = new Button
+        {
+            Name = "AboutButton",
+            AccessibleName = "About MouJig",
+            Text = "&About",
+            AutoSize = true,
+            Anchor = AnchorStyles.Left,
+            MinimumSize = new Size(0, 7 * Unit),
+            TabIndex = 1
         };
         footer = new TableLayoutPanel();
         footer.Name = "footer";
         footer.AutoSize = true;
         footer.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        footer.ColumnCount = 2;
-        footer.Margin = new Padding(0, 4 * Unit, 0, 0);
+        footer.ColumnCount = 4;
+        footer.Margin = new Padding(0, 2 * Unit, 0, 0);
         footer.TabStop = false;
         footer.Dock = DockStyle.Fill;
-        footer.TabIndex = 11;
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        footer.TabIndex = 2;
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         versionLabel = new Label();
         versionLabel.Name = "versionLabel";
         versionLabel.AutoSize = true;
         versionLabel.Text = "v0.1.0 · MIT";
         versionLabel.Margin = Padding.Empty;
-        versionLabel.Anchor = AnchorStyles.Left;
+        versionLabel.Anchor = AnchorStyles.Right;
         repositoryLink = new LinkLabel();
         repositoryLink.Name = "repositoryLink";
         repositoryLink.AccessibleName = "Open MouJig repository in browser";
-        repositoryLink.Anchor = AnchorStyles.Right;
+        repositoryLink.Anchor = AnchorStyles.Left;
         repositoryLink.AutoSize = true;
-        repositoryLink.Margin = Padding.Empty;
-        repositoryLink.TabIndex = 0;
+        repositoryLink.MinimumSize = new Size(0, 7 * Unit);
+        repositoryLink.TextAlign = ContentAlignment.MiddleLeft;
+        repositoryLink.Margin = new Padding(2 * Unit, 0, 0, 0);
+        repositoryLink.TabIndex = 2;
         repositoryLink.TabStop = true;
-        repositoryLink.Text = "Repository";
-        footer.Controls.Add(versionLabel, 0, 0);
-        footer.Controls.Add(repositoryLink, 1, 0);
+        repositoryLink.Text = "&Repository";
+        footer.Controls.Add(SettingsButton, 0, 0);
+        footer.Controls.Add(AboutButton, 1, 0);
+        footer.Controls.Add(repositoryLink, 2, 0);
+        footer.Controls.Add(versionLabel, 3, 0);
         content.Controls.Add(identity, 0, 0);
         content.Controls.Add(statusPanel, 0, 1);
         content.Controls.Add(modeLabel, 0, 2);
@@ -359,15 +383,25 @@ partial class MainForm
         content.Controls.Add(modeOptions, 0, 5);
         content.Controls.Add(durationLabel, 0, 6);
         content.Controls.Add(DurationSelector, 0, 7);
-        content.Controls.Add(SessionActionButton, 0, 8);
-        content.Controls.Add(errorPanel, 0, 9);
-        content.Controls.Add(PreferencesStatusLabel, 0, 10);
-        content.Controls.Add(SettingsButton, 0, 11);
-        content.Controls.Add(footer, 0, 12);
+        content.Controls.Add(errorPanel, 0, 8);
+        content.Controls.Add(PreferencesStatusLabel, 0, 9);
         viewport.Controls.Add(content);
+        TableLayoutPanel actions = new();
+        actions.Name = "sessionActions";
+        actions.AutoSize = true;
+        actions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        actions.ColumnCount = 1;
+        actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        actions.Dock = DockStyle.Bottom;
+        actions.Padding = new Padding(0, 2 * Unit, 0, 0);
+        actions.TabIndex = 1;
+        actions.TabStop = false;
+        actions.Controls.Add(SessionActionButton, 0, 0);
+        actions.Controls.Add(footer, 0, 1);
+        SessionActionButton.TabIndex = 0;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(380, 500);
+        ClientSize = new Size(380, 476);
         MinimumSize = new Size(344, 320);
         Name = "MainForm";
         AccessibleName = "MouJig";
@@ -375,12 +409,14 @@ partial class MainForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "MouJig";
         Controls.Add(viewport);
+        Controls.Add(actions);
         refreshTimer.Tick += RefreshTimer_Tick;
         logo.Paint += Logo_Paint;
         statusIcon.Paint += StatusIcon_Paint;
         ModeSelector.SelectedIndexChanged += ModeSelector_SelectedIndexChanged;
         SessionActionButton.Click += SessionActionButton_Click;
         SettingsButton.Click += (_, _) => OpenSettings();
+        AboutButton.Click += (_, _) => OpenAbout();
         errorDetails.LinkClicked += ErrorDetails_LinkClicked;
         repositoryLink.LinkClicked += RepositoryLink_LinkClicked;
         FormClosing += MainForm_FormClosing;

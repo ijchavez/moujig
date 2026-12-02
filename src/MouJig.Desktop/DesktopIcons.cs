@@ -15,6 +15,11 @@ internal static class DesktopIcons
     public static string TrayPalette()
     {
         // Windows can set the shell and app appearances independently.
+        if (SystemInformation.HighContrast)
+        {
+            return SystemColors.Control.GetBrightness() >= 0.5F ? "light" : "dark";
+        }
+
         const string personalization = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
         try
         {
