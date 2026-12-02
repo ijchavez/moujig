@@ -1,12 +1,12 @@
 # Entrega MJ-H02.2 — Bandeja e instancia única
 
-**Estado** `READY_FOR_OWNER_TRAY_LIFECYCLE_REVIEW`
+**Estado** `READY_FOR_OWNER_TRAY_LIFECYCLE_MERGE`
 
 **Verificación automatizada** 120 pruebas aprobadas. Las 101 del baseline se preservaron.
 
-**Smoke de Release** Apertura en `Stopped`, icono del ejecutable, minimización, restauración por segunda instancia y cierre con X verificados. Pendientes la captura directa de la bandeja y sus recorridos interactivos.
+**Smoke de Release** Apertura en `Stopped`, icono del ejecutable, minimización, restauración por segunda instancia y cierre con X verificados. La corrida 1 también verificó el doble clic, `Open MouJig` y `Exit` desde la bandeja.
 
-**Activación real desde la bandeja** Pendiente de autorización específica.
+**Validación nativa** Corridas 1 y 3 aprobadas. La corrida 2 aprobó el control de sesión desde la bandeja. El desplazamiento físico durante `Running` quedó como `INCONCLUSIVE` y se difirió a H03 como REV-24.
 
 ## Baseline
 
@@ -51,7 +51,7 @@ En Windows 11 x64 26H2, build 26300.10075, y .NET Desktop Runtime 10.0.15, se us
 
 [Icono extraído del ejecutable Release de 32 × 32 px](release-executable-icon.png). En el primer smoke, la restauración dejó el formulario minimizado y la segunda instancia mostró el aviso de restauración sin confirmar. Se corrigió el orden de Show y WindowState y el build final superó ese recorrido.
 
-La lectura del registro de notificaciones del shell encontró la entrada del ejecutable Release con el tooltip inicial `MouJig · Stopped · Mouse Jiggler` y sin promoción al área principal. El controlador disponible no expuso el área de notificación de Explorer. La captura del menú, el doble clic y Exit desde la bandeja requieren observación directa de esa superficie.
+La lectura del registro de notificaciones del shell encontró la entrada del ejecutable Release con el tooltip inicial `MouJig · Stopped · Mouse Jiggler` y sin promoción al área principal. El controlador disponible no expuso el área de notificación de Explorer. El propietario verificó esa superficie en la corrida 1.
 
 ## Quality gates locales
 
@@ -69,8 +69,46 @@ Las pruebas nuevas cubren conservación de sesión y tiempo al minimizar, selecc
 
 El primer CI terminó con cuatro fallos de IPC en el runner. Ninguna confirmación alcanzó el callback que sí se observó en la consola interactiva. Las pruebas de protocolo usan ahora un pipe local de usuario único y ejercitan la decisión sobre la sesión mediante un doble. Otra prueba inspecciona la ACL de producción. El ejecutable conserva la denegación del acceso de red y la comprobación nativa de sesión. La restauración entre dos procesos reales se verifica en el smoke de Windows. [Primer CI de rama](https://github.com/ijchavez/moujig/actions/runs/46735658150) · [Primer CI de PR](https://github.com/ijchavez/moujig/actions/runs/46735721481)
 
+En el cierre documental se ejecutaron restore, build Release, test Release, la comprobación del TRX y la verificación de formato. Los mismos 120 casos por nombre volvieron a aprobar, con cero errores y advertencias de compilación.
+
+## Validación interactiva del 2 de diciembre de 2026
+
+Se usó MouJig Release `0.1.0+4c3dcb44aa2ff64d544029a62747ce5a7f8c7c96` en la consola física de Windows 11 x64, build 26300, sesión 2. El build local de verificación con SDK 10.0.404 terminó con cero advertencias y errores. El TRX registró 120 pruebas ejecutadas y aprobadas. La verificación de formato pasó. Estos resultados corresponden a la máquina local.
+
+### Corrida 1 — Stopped
+
+El propietario confirmó visualmente el icono del ejecutable, el icono de bandeja, el tooltip, el menú contextual y el cierre. La ventana abrió con Mouse Jiggler en `Stopped`, con 30 segundos, 2 px y un máximo de 30 minutos.
+
+Se incorporaron las tres capturas originales del propietario, con sus archivos intactos. Documentan la ventana y la bandeja en `Stopped`, el tooltip y el menú de la bandeja.
+
+| Ventana e icono de bandeja | Tooltip | Menú contextual |
+| --- | --- | --- |
+| ![Ventana en Stopped con valores predeterminados e icono de bandeja](owner-stopped.png) | ![Tooltip MouJig · Stopped · Mouse Jiggler](owner-tray-tooltip.png) | ![Menú de bandeja con Open MouJig, Start session y Exit](owner-tray-menu.png) |
+
+En la repetición se eligió `1 hour` y se minimizó la ventana `134342` del PID `34748`. El formulario dejó de estar visible y el proceso siguió vivo. El propietario restauró con doble clic en la bandeja. Se volvió a observar el mismo identificador de ventana y PID, con `Stopped`, Mouse Jiggler, `30 seconds`, `2 px` y `1 hour`.
+
+El propietario también comprobó `Open MouJig` y el cierre con `Exit` desde ese menú. A las 11:07:04 ART el inventario de Windows mostró cero procesos `MouJig` y confirmó que el PID `34748` había terminado. **Resultado: PASS.**
+
+### Corrida 2 — Mouse Jiggler
+
+La instancia nueva (PID `37292`) recuperó los valores predeterminados de apertura. El propietario inició y detuvo la sesión desde la bandeja y completó la observación frente al Bloc de notas. El formulario restaurado mostró `Stopped`, un tiempo de sesión de `00:01:25` y los controles editables con los valores originales.
+
+Durante la fase activa, el colector de la consola física registró dos reinicios del contador de inactividad a las 11:14:06.493 y 11:14:36.546 ART, con el cursor en `(-1067, 1125)` antes y después de cada lectura. El propietario no pudo distinguir visualmente un desplazamiento. Los reinicios del contador por sí solos no permiten inferir un cambio de posición. Tras detener la sesión, el colector registró 49,47 segundos con coordenadas constantes, de 11:15:12.286 a 11:16:01.752 ART.
+
+**Resultados** `PASS` para el control de sesión desde la bandeja e `INCONCLUSIVE` para el desplazamiento físico durante `Running` (REV-24).
+
+### Corrida 3 — Keep Awake
+
+En el mismo PID `37292` se seleccionó Keep Awake y se dejó desactivada la opción `Keep display on`. El propietario inició desde la bandeja y verificó el icono y el tooltip activo. La ventana mostró `Running` y `Stop session`. El propietario seleccionó `Exit`, comprobó la confirmación, canceló y verificó que la sesión seguía activa. Luego eligió `Exit` otra vez, confirmó y verificó que el icono desapareció.
+
+El colector de solo lectura ejecutó `powercfg /requests` desde una consola separada con permisos de administrador. Las 137 lecturas devolvieron código `0`. La línea base de las 11:18:49 ART mostró cero solicitudes propias. Se observó una solicitud `SYSTEM` propia sin interrupciones entre las 11:19:34.184 y las 11:20:35.404 ART, incluida la cancelación del primer cierre. `DISPLAY` permaneció en cero. El PID salió con código `0` a las 11:20:36.111 ART y quedaron cero procesos de MouJig. Las lecturas de las 11:20:36.188 y 11:20:36.974 ART confirmaron que la solicitud propia había desaparecido. **Resultado: PASS.**
+
 ## Pendientes y ejecución
 
-La activación real de ambos motores desde la bandeja requiere autorización específica. Quedan los refinamientos de REV-17 a REV-21, el contraste de controles deshabilitados en oscuro y el bloqueo intermitente REV-23. No se alteraron los motores ni las preferencias de Windows durante el smoke. La legibilidad de los iconos pequeños merece una comprobación sobre fondos claro y oscuro en un entorno habilitado para ambos.
+### REV-24 — Physical cursor displacement during tray-initiated session not confirmed
+
+La comprobación específica queda diferida a MJ-H03. En un intervalo elegible de una sesión iniciada desde la bandeja, el criterio es observar un cambio medible en las coordenadas físicas del cursor con muestreo pasivo. H01.4 registró 1 px horizontal con el host nativo y H02.1 registró +2 px horizontales con inicio desde la ventana. Esos resultados permanecen aprobados en sus respectivos recorridos. [Matriz nativa H01.4](../../testing/NATIVE_VALIDATION_MATRIX.md#mouse-jiggler) · [Entrega H02.1](../mj-h02-1/DELIVERY_REPORT.md#corrida-1--mouse-jiggler) · [Estrategia de pruebas H03](../../testing/TEST_STRATEGY.md#future-coverage)
+
+Quedan los refinamientos de REV-17 a REV-21, el contraste de controles deshabilitados en oscuro y el bloqueo intermitente REV-23. La legibilidad de los iconos pequeños merece una comprobación sobre fondos claro y oscuro en un entorno habilitado para ambos.
 
 Los comandos de [build y pruebas](../../../README.md#build-and-test) se ejecutan desde la raíz. Para reproducir el build aislado, agregar `--artifacts-path artifacts/mj-h02-2/release` a restore, build y test. El ejecutable queda en `artifacts/mj-h02-2/release/bin/MouJig.Desktop/release/MouJig.exe`. Para el smoke visual, abrir el área de notificación, revisar el tooltip y el menú en Stopped, minimizar, restaurar con doble clic y elegir Exit. [Guía de aprendizaje](../../learning/H02_2_TRAY_AND_IPC_FOR_JAVA_DEVELOPERS.md)

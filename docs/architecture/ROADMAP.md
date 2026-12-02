@@ -15,7 +15,7 @@
 | MJ-H02.2 — System Tray & Lifecycle | R1 icons, notification area, minimize and restore, one instance per user and session, and coordinated explicit Exit. | [Delivery evidence](../delivery/mj-h02-2/DELIVERY_REPORT.md) and [instance and lifetime decision](../adr/ADR-010-single-instance-and-desktop-lifetime.md). Real engine activation from the tray requires separate owner authorization. |
 | MJ-H02.3 — Settings & Persistence | Local JSON, independent settings window, opt-in startup and global shortcut, and defaults restoration. | Verify settings round trips and explicit activation after every launch. |
 | MJ-H02.4 — Visual Polish & Accessibility | Finish appearance selection, icons, About, DPI and accessibility validation. | Review against R1 in all appearance modes and at relevant DPI scales. |
-| MJ-H03 — Reliability & QA | Integration, concurrency, security and long-run performance testing on Windows. | Record 8- and 24-hour results, CPU and memory evidence, and Windows coverage including KA-09, KA-10, MJ-06 and MJ-07. |
+| MJ-H03 — Reliability & QA | Integration, concurrency, security and long-run performance testing on Windows. | Record 8- and 24-hour results, CPU and memory evidence, and Windows coverage including KA-09, KA-10, MJ-06, MJ-07 and [REV-24](../testing/TEST_STRATEGY.md#future-coverage). |
 | MJ-H04 — Packaging & Distribution | Self-contained Windows x64 build, portable packaging, single-file evaluation and SHA-256 checksums. | Validate the artifact on a clean machine and document its contents. |
 | MJ-H05 — Open Source Release | Final documentation, release readiness and owner approval for publishing 1.0.0. | Confirm copyright notice, supported Windows configurations and release evidence before publishing. |
 
