@@ -284,6 +284,28 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 - Use doubles for startup and hotkey conflicts, replacement, release and rollback. Check approved native signatures structurally. Ordinary tests acquire only temporary files and in-memory resources.
 - Smoke Release with process-local `LOCALAPPDATA` pointing to an isolated directory. Check Stopped, Settings controls, keyboard focus, Save, Cancel, Restore defaults, relaunch with saved choices and final process Exit. Keep both Windows integrations disabled. Real logon, startup registry changes and global shortcut registration require separately authorized Windows runs.
 
+## MJ-H02.5 desktop integration review
+
+- Preserve the 171 baseline test names by comparing the full baseline and review TRX results. Apply the [README gates](../../README.md#build-and-test), audit resolved direct and transitive production dependencies, audit native imports, and verify the eleven runtime ICOs, original brand archive and documentation links.
+- Use the [desktop integration matrix](DESKTOP_INTEGRATION_MATRIX.md) for cross-surface interactions. Reuse approved evidence for native engine activation, DPI, high contrast, Designer and the dark Explorer notification area. Use an isolated Release smoke for persistence and the normal second-launch path, with startup and the global shortcut disabled.
+- Exercise the window, tray and hotkey dispatcher with managed strategies and doubles. Use a virtual clock where necessary and keep diagnostics outside the distributed executable. Keep graphical diagnostics outside the automatic CI workflow.
+- Collect speech evidence for REV-26 and a real light Explorer observation for REV-27. Record the original Windows state and verify its restoration after the separately authorized checks. Use the [visual matrix](VISUAL_ACCESSIBILITY_MATRIX.md) to track each result and the [R1.1 freeze review](../design/DESKTOP_UI_FREEZE_R1_1.md) to record the acceptance boundary.
+
+## MJ-H03 review inventory
+
+| Review | Evidence to collect in H03 |
+| --- | --- |
+| REV-21 | UI responsiveness and update behavior under controlled idle, running and transition conditions. |
+| REV-23 | Reproduce the intermittent executable lock and record the holding process or handle, build path and normal close behavior. |
+| REV-24 | Measure physical cursor displacement after a tray-initiated session under an eligible interval. [Prior tray result](../delivery/mj-h02-2/DELIVERY_REPORT.md#rev-24--physical-cursor-displacement-during-tray-initiated-session-not-confirmed) |
+| KA-09 and KA-10 | Observe battery and AC behavior, then lock, Sleep and shutdown. Independently verify the effect of Keep Awake on automatic system suspension with controlled Windows power settings. |
+| MJ-06 and MJ-07 | Exercise multimonitor topology, mixed DPI and pointer configuration in motion tests. [Native matrix](NATIVE_VALIDATION_MATRIX.md) |
+| Windows logon | Observe the opt-in startup entry taking effect at Windows sign-in and verify the new process opens Stopped. [Startup ADR](../adr/ADR-012-windows-startup.md) |
+| Reliability, concurrency and security | Exercise contention, transitions, fault and release paths, and standard-user/session boundaries on a controlled host. |
+| Soak and performance | Record 8- and 24-hour runs, CPU, working set, private bytes and resource counts, with the host and measurement method recorded. |
+
+Disruptive, native and long-running H03 campaigns require their own execution record and the applicable owner authorization.
+
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |

@@ -1,6 +1,6 @@
 # MJ-H02.4 visual and accessibility acceptance
 
-**Review status** `READY_FOR_OWNER_VISUAL_ACCESSIBILITY_MERGE`. [Direct owner confirmation](../delivery/mj-h02-4/DELIVERY_REPORT.md#confirmación-directa-del-propietario)
+**Review status** The owner approved the R1.1 refinement at MJ-H02.4 and merged PR #10. Both accessibility follow-ups passed in MJ-H02.5. Final freeze acceptance is subject to owner review. [Direct owner confirmation](../delivery/mj-h02-4/DELIVERY_REPORT.md#confirmación-directa-del-propietario) · [H02.5 integration matrix](DESKTOP_INTEGRATION_MATRIX.md)
 
 PASS means the stated criterion was observed or verified by the listed method. OWNER PASS means the owner directly confirmed the manual scenario. FAIL means an observed discrepancy remains. BLOCKED means the available surface or authorization prevented verification. NOT_EXECUTED means the check was outside this run. Calculated checks apply to application-owned colors. The matrix does not claim standards conformance.
 
@@ -40,9 +40,9 @@ PASS means the stated criterion was observed or verified by the listed method. O
 | Asset integrity and graphics ownership | PASS | Baseline SHA-256, 11 unchanged ICO assets, loading both tray sets, independent icon ownership and distinct action glyphs. |
 | Designer action-panel regression | PASS | A unit test verifies the docked panel is backed by a Designer field. Visual Studio verifies the deserialization and design tree. |
 
-## Deferred to H02.5
+## H02.5 accessibility follow-up
 
-| Review | Criterion | H02.4 result |
-| --- | --- | --- |
-| REV-26 | Use Windows Narrator to verify spoken state changes, errors, control names, locked values and modal focus, plus the absence of unsolicited elapsed-time announcements. | NOT_EXECUTED. Narrator was shut down before speech evidence was captured. |
-| REV-27 | Inspect icon legibility directly against the light shell of Explorer in Stopped and Running. | NOT_EXECUTED. The existing probe verified the selected icon variants. |
+| Review | Criterion | H02.4 result | H02.5 result |
+| --- | --- | --- | --- |
+| REV-26 | Use Windows Narrator to verify spoken state changes, errors, control names, locked values and modal focus, plus the absence of unsolicited elapsed-time announcements. | NOT_EXECUTED. Narrator was shut down before speech evidence was captured. | PASS. The Windows Narrator speech recap captured Running, Stopped, Faulted, the error, named controls, the read-only 30-second interval and About modal focus. The recap contained no unsolicited elapsed announcements during the observed 15-second interval. Narrator returned to off. [Delivery report](../delivery/mj-h02-5/DELIVERY_REPORT.md#narrador-y-bandeja-clara) |
+| REV-27 | Inspect icon legibility directly against the light shell of Explorer in Stopped and Running. | NOT_EXECUTED. The existing probe verified the selected icon variants. | OWNER PASS. The owner confirmed that both states were distinguishable and individually identifiable in the light Explorer tray. Running used a managed strategy. The Dark shell and Dark app settings were verified after the observation. [Delivery report](../delivery/mj-h02-5/DELIVERY_REPORT.md#narrador-y-bandeja-clara) |

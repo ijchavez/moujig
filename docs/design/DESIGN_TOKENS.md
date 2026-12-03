@@ -13,7 +13,7 @@
 
 Use Segoe UI, line iconography and spacing on a 4- and 8-unit grid. Use the background for the canvas and the surface for the session panel and controls. Pair status colors with text and an icon. Windows contrast themes use system foregrounds, backgrounds and native focus.
 
-## R1.1 candidate refinements
+## Approved R1.1 refinements
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
