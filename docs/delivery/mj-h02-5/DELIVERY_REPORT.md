@@ -1,6 +1,6 @@
 # Entrega MJ-H02.5 — Integración de escritorio y revisión de R1.1
 
-**Estado de revisión** `OWNER_DESKTOP_INTEGRATION_REVIEW_ACCESSIBILITY_PENDING`. DI-01 a DI-04 aprobados y REV-27 con OWNER PASS. REV-26 permanece abierto. La aceptación del freeze corresponde al propietario. [Matriz de integración](../../testing/DESKTOP_INTEGRATION_MATRIX.md) · [Freeze R1.1](../../design/DESKTOP_UI_FREEZE_R1_1.md)
+DI-01 a DI-04 aprobados, REV-26 con PASS en el resumen de voz de Narrador y REV-27 con OWNER PASS. El objetivo `READY_FOR_OWNER_DESKTOP_INTEGRATION_MERGE` se verifica en la Draft PR una vez aprobadas las dos corridas de CI del head. La aceptación final del freeze corresponde al propietario. [Draft PR #11](https://github.com/ijchavez/moujig/pull/11) · [Matriz de integración](../../testing/DESKTOP_INTEGRATION_MATRIX.md) · [Freeze R1.1](../../design/DESKTOP_UI_FREEZE_R1_1.md)
 
 ## Baseline y alcance
 
@@ -23,7 +23,7 @@ No se reprodujo una discrepancia que requiriera corrección de producción. El p
 
 El propietario autorizó ambos escenarios. El registro previo mostró Narrador apagado y los modos de apps y shell en Oscuro.
 
-**REV-26 · evidencia parcial.** Se activó Narrador con la sonda de estrategias administradas. Se inició la sesión, se enfocó el valor bloqueado de intervalo, se abrió y cerró About, se detuvo la sesión y se generó un fallo controlado. El Resumen de voz mostró las entradas `MouJig ventana. About MouJig, botón, Alt+ a`, `Session status: Stopped`, `Start session, botón`, `Session status: Faulted` y `The session ended with an error.` Al detener la sesión aparecieron varias entradas de `Session status: Stopped`. El segmento visible no incluyó Running ni el valor bloqueado. Todavía falta acreditar el anuncio de Running, la lectura del intervalo de solo lectura, el foco dentro del diálogo y la ausencia de anuncios espontáneos durante el avance del contador. Se apagó Narrador con `Insert+Escape` y se confirmó que su proceso ya no estaba en ejecución. [Resumen de voz de Microsoft](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-2-narrator-basics)
+**REV-26 · PASS.** Dos observaciones breves usaron el Resumen de voz real de Narrador, con estrategias administradas para Running y Faulted. En la primera se detuvo la sesión y se generó un fallo controlado. El historial mostró `Session status: Stopped`, `Start session, botón`, `Session status: Faulted` y `The session ended with an error.` En la segunda, el historial completo desde el arranque del lector mostró `Mode, Mouse Jiggler`, `Stop session, botón`, `Session status: Running`, `Interval, editar, read-only, 30 seconds` y `About MouJig ventana, View source code panel, Close, botón`. El foco entró a About y volvió al botón About al cerrar. El contador pasó de `00:00:00` a `00:00:15` mientras Narrador estaba activo. El historial de esa observación no contiene anuncios espontáneos del contador. Los avisos de estado aparecieron más de una vez en el historial. Se apagó Narrador con `Insert+Escape` después de cada observación y se comprobó que terminó su proceso. [Resumen de voz de Microsoft](https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-2-narrator-basics)
 
 **REV-27 · OWNER PASS.** El controlador no expuso la bandeja de Explorer. El propietario confirmó el 2 de diciembre de 2026 que observó los iconos en Stopped y Running sobre el fondo Claro de la bandeja y pudo identificar cada estado. Running se produjo mediante la estrategia administrada. El log acreditó Running y registró la paleta oscura al despachar la transición. La evidencia del fondo Claro es la observación directa del propietario. Después se comprobó que `AppsUseLightTheme` y `SystemUsesLightTheme` recuperaron sus valores originales `0`, y que la sonda había cerrado. [Matriz visual](../../testing/VISUAL_ACCESSIBILITY_MATRIX.md)
 
@@ -38,6 +38,8 @@ El propietario autorizó ambos escenarios. El registro previo mostró Narrador a
 | APIs nativas | 19 importaciones idénticas al baseline, todas en Infrastructure.Windows. Pruebas de allowlist e IPC aprobadas. |
 | Identidad | Once ICO y SVG de R1 coinciden con sus blobs del baseline. El ZIP original coincide con el blob del baseline y con el SHA-256 `6d27416c68899db0e40fcd99de21e6d9d5cf1ad06ea4a5e6c54dfabf45ac278f`. Verificados los 125 hashes del manifiesto interno. |
 | Enlaces | Se comprobaron destinos locales y anclas en los Markdown afectados. El conector de GitHub confirmó la corrida del baseline y el issue #8. |
+
+La CI de rama y pull request se registra por SHA en la [Draft PR #11](https://github.com/ijchavez/moujig/pull/11). Las observaciones de Windows y del propietario corresponden a la validación local.
 
 La [estrategia de pruebas](../../testing/TEST_STRATEGY.md#mj-h03-review-inventory) contiene el inventario de H03. El smoke de H02.5 permaneció en Stopped y la prueba de sesión usó dobles. El rendimiento, los casos de hardware, el inicio real de sesión y las campañas nativas, disruptivas y de larga duración quedan en H03.
 
