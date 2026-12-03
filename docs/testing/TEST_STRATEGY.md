@@ -310,6 +310,8 @@ The [roadmap](../architecture/ROADMAP.md) assigns this inventory to H03.1 throug
 
 Run H03.3 against the isolated production Release with the authorized Windows operator. Its [execution protocol](H03_NATIVE_EXECUTION_PROTOCOL.md) defines per-block approvals, evidence and recovery. The [scenario matrix](H03_NATIVE_HARDWARE_MATRIX.md) keeps hardware and manual outcomes outside automatic CI and references the inherited evidence.
 
+Block B separated valid samples, visibility mismatches, verified Stop and verified Exit by process. PERF-05 completed all three repetitions. The incomplete configurations and REV-24 need another approved run. Investigate the PERF-06-2 observation with an unambiguous Stop command source, continuous state observation and a power-request reader active before and after Stop. Use the same measurement and resource scope for the follow-up. [Production evidence](../delivery/mj-h03-3/data/BLOCK_B_EVIDENCE.md)
+
 H03.2 uses an external sampler and a separate managed diagnostic host. The [measurement protocol](PERFORMANCE_MEASUREMENT_PROTOCOL.md) records the method, CPU normalization and bounded authorization for native active profiling. The [performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) links the measured data. Local timing and resource observations remain outside the ordinary CI assertions.
 
 ## Future coverage

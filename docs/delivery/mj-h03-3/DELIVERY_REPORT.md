@@ -1,6 +1,6 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
-**Estado al 3 de diciembre de 2026** `BLOCK_A_COMPLETE_AWAITING_BLOCK_B_AUTHORIZATION`. El preflight y los controles locales del baseline terminaron. Los motores reales esperan autorización. La lectura de solicitudes de energía quedó bloqueada con el token estándar. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Protocolo](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md)
+**Estado al 3 de diciembre de 2026** `BLOCK_B_EXECUTED_NATIVE_EVIDENCE_INCOMPLETE`. Se consumieron los 12 arranques autorizados. PERF-05 pasó. PERF-03, PERF-04, PERF-06 y REV-24 quedaron inconclusos. Los 12 procesos salieron con código 0 y la verificación final confirmó cero procesos y ninguna solicitud de energía propia. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Datos y registros de Bloque B](data/BLOCK_B_EVIDENCE.md)
 
 ## Baseline y CI posmerge
 
@@ -45,14 +45,48 @@ Se conservaron el TRX original en `TestResults/mj-h03-3/preflight/moujig.trx` y 
 
 Se ejecutó una sola copia Release con `LOCALAPPDATA` vacío y limitado al proceso. UI Automation confirmó Stopped y Start session habilitado en el PID 23348, en la sesión 3 a 96 DPI. El cierre ordinario devolvió código 0. La lectura posterior confirmó cero procesos MouJig y verificó el mismo plan, temporizadores, alimentación y configuración del puntero. El perfil aislado quedó sin `settings.json`. [Evidencia del smoke](data/preflight.json)
 
-## Autorización pendiente para el Bloque B
+## Autorización y ejecución de Bloque B
 
-La solicitud abarca PERF-03 a PERF-06 y una observación pasiva REV-24 en una corrida Mouse Jiggler oculta que se inicia desde el menú real de bandeja. Son cuatro configuraciones, con tres procesos independientes en cada una. Mouse Jiggler usa 30 s y 2 px nominales. Keep Awake mantiene apagada la opción de retener la pantalla. Para observar la liberación se precisa una consola diagnóstica separada con permiso de leer `powercfg /requests`. El Release conserva su token estándar.
+El dueño aprobó el Bloque A sobre `c8e3f02e27e9114866fc8c3b482f2fec739bdf92` y autorizó 12 arranques en Bloque B, la observación física pasiva y un lector separado de `powercfg /requests` con elevación. Habilitó la terminación de emergencia sólo para el PID aislado tras verificar identidad, ruta y sesión, con interrupción de campaña si llegara a usarse. Se reutilizó la copia Release de Bloque A, con un LocalAppData por proceso. Mouse Jiggler usó 30 s y 2 px nominales. Keep Awake usó retención de pantalla apagada. Todos los procesos MouJig se ejecutaron con token estándar, en la sesión física 3 y a 120 DPI.
 
-Cada corrida verifica Running antes de 10 s de calentamiento y 65 s de muestreo. El procedimiento prevé iniciar Stop a más tardar a los 80 s, con un techo de 90 s activos por corrida, 18 min activos acumulados y 25 min de campaña. Si el proceso propio queda sin responder, se usará la salida coordinada y se abortará la campaña. El cierre de emergencia del PID de prueba al alcanzar el techo requiere autorización explícita. REV-24 requiere coordinar con el dueño un intervalo sin actividad humana y otros 30 s de observación después de Stop. [Perfilado, cancelación y evidencia](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#b-production-profiling-and-rev-24)
+El ensayo del cutoff terminó un proceso desechable verificado a los 3,045 s en la modalidad acelerada, independientemente del recolector. El ensayo del Release en Stopped verificó visibilidad y salida ordinaria. En la campaña real se confirmó Running antes del calentamiento de 10 s y el muestreo previsto de 65 s. El respaldo local inició su último Stop a los 79,042 s. El mayor tiempo activo conservador fue 86,466 s, incluyendo el tiempo hasta la salida cuando no se observó Stopped. El acumulado conservador fue 811,391 s y la campaña duró 1.050,026 s, incluida la pausa para retomar las diez corridas restantes tras el primer intento. No hubo terminación forzada de MouJig. [Perfilado, cancelación y evidencia](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#b-production-profiling-and-rev-24) · [Relojes y autorización medida](data/block-b/campaign.json)
+
+## Resultados nativos
+
+| Escenario | Resultado | Evidencia |
+| --- | --- | --- |
+| PERF-03 Mouse Jiggler visible | INCONCLUSIVE | 1/3 corridas completas. Las dos primeras llegaron a Stopped a los 11,154 s y 1,739 s y cerraron con código 0. El dueño reportó haber seguido el aviso de Stop. No quedó un evento de aviso en esas dos corridas y la causa de la discrepancia quedó sin determinar. |
+| PERF-04 Mouse Jiggler oculto | INCONCLUSIVE | 1/3 corridas completas. Las otras dos registraron la ventana visible en las 67 filas, incluida la inicial. Sus métricas quedaron en los datos crudos y fuera del resumen oculto. |
+| PERF-05 Keep Awake visible | PASS | 3/3 corridas completas. Las tres confirmaron Stopped, controles recuperados y salida con código 0. `SYSTEM` apareció en Running y se liberó al detener. `DISPLAY` propio estuvo ausente. |
+| PERF-06 Keep Awake oculto | INCONCLUSIVE | 1/3 corridas completas. La segunda registró visibilidad incompatible. La tercera completó el muestreo oculto y salió tras el flujo coordinado, con código 0 y sin confirmación de Stopped anterior a Exit. |
+| PERF-06-2 · solicitud posterior a Stop | FAIL | El lector registró `SYSTEM` propio en tres lecturas completas entre Stopped y el pedido de Exit, con `DISPLAY` propio ausente. Una cuarta lectura aún lo mostró mientras se procesaba Exit. La primera muestra posterior a la salida ya no lo mostró. |
+| REV-24 · movimiento iniciado desde bandeja | INCONCLUSIVE | La observación principal midió `+1 px` y `−1 px` horizontales a los 30,088 s y 60,101 s, sin delta vertical ni botones presionados. La ventana principal estaba en primer plano al iniciar. La observación complementaria entró 27,463 s después del inicio y tampoco estableció la procedencia del comando. |
+
+En REV-24, tras usar el panel de prueba al inicio, el primer movimiento pasó de `(223, 113)` a `(224, 113)` y el segundo volvió a `(223, 113)`. El observador continuó 36,056 s luego de Stopped, con actividad manual posterior registrada. En la segunda captura se observó `+1 px` horizontal a los 30,042 s y se conservaron 31 s posteriores a Stop. La única repetición de Mouse Jiggler que conservó la visibilidad esperada no tenía observación de coordenadas. [Trazas del puntero](data/BLOCK_B_EVIDENCE.md)
+
+En PERF-06-2, el PID 8684 mostró Stopped y controles editables. La ventana de 3 s entre Stop y la solicitud de Exit incluyó tres muestras `SYSTEM` del ejecutable aislado, con el motivo esperado. El estado de la sesión entre la primera confirmación de Stopped y Exit no se midió continuamente. La coincidencia temporal con el comando de respaldo local y la posibilidad de que hubiese otro comando de usuario quedaron como hipótesis para contrastar. El código espera `Clear` y cierre del handle antes del estado Stopped. La observación quedó abierta para reproducción controlada con un único operador de Stop, registro continuo del estado y consultas de energía mientras el PID sigue vivo. [Capturas de energía](data/block-b/power-requests.csv) · [Riesgo REL-02a](../../testing/H03_RISK_REGISTER.md)
+
+La comprobación posterior registró el mismo plan, estado AC, temporizadores, coordenadas de WinForms y opciones del puntero que al inicio. El perfil personal y la entrada propia de startup siguieron ausentes. La consulta elevada final devolvió código 0 sin una solicitud MouJig. El lector de energía y los observadores finalizaron. [Estado antes y después](data/block-b/host-snapshots.json) · [Última consulta](data/block-b/campaign.json)
+
+## Recursos del Release en Running
+
+El resumen usa las seis corridas con visibilidad y limpieza verificadas. Hubo siete ventanas de muestreo completas y compatibles con su visibilidad, incluyendo PERF-06-3, cuya limpieza normal previa a Exit quedó sin confirmar. Las seis ventanas resumidas midieron de 64,982 a 65,000 s. La CPU promedio usa las duraciones reales y la normalización de 32 procesadores lógicos. [Resumen por corrida](data/block-b/trial-summary.json) · [Resumen por escenario](data/block-b/scenario-summary.json)
+
+| Escenario | Corridas resumidas | CPU media de un núcleo / del host | Working set MB mín.–máx. | Memoria privada MB mín.–máx. |
+| --- | ---: | ---: | ---: | ---: |
+| PERF-03 | 1 | 1,635% / 0,0511% | 90,17–96,82 | 32,45–38,47 |
+| PERF-04 | 1 | 0,962% / 0,0301% | 90,38–96,12 | 32,10–37,38 |
+| PERF-05 | 3 | 1,611% / 0,0503% | 88,44–93,32 | 30,22–34,56 |
+| PERF-06 | 1 | 0,817% / 0,0255% | 89,35–92,86 | 30,65–33,76 |
+
+Los percentiles 95 de carga del host estuvieron entre 10,86% y 14,57% en los cuatro grupos. El P95 de costo por muestra estuvo entre 10,81 ms y 11,47 ms. El recolector acumuló entre 1,14 y 1,34 s de CPU por ventana, medidos por separado. H03.2 usó estrategias administradas, 96 DPI y ventanas de 30 s. La carga, la DPI, el número de corridas por grupo y la duración difieren. La comparación describe mediciones observadas. La causa de las diferencias queda sin establecer. RNF-02 sigue como objetivo aspiracional. [Matriz de rendimiento](../../testing/PERFORMANCE_RESOURCE_MATRIX.md)
+
+## Calidad local de Bloque B
+
+Restore y build Release completados, con 0 errores y 0 advertencias de compilación. Pasaron 183 pruebas, con 0 fallidas y 0 omitidas, el validador TRX y la comparación exacta de nombres. También pasaron formato, cero paquetes NuGet productivos, las 19 importaciones, los 11 ICO, el SHA-256 del Brand Kit, enlaces y diff. El build de verificación usó otro directorio de artefactos. El Release perfilado siguió siendo la copia verificada al inicio.
 
 ## Autorizaciones y riesgos restantes
 
-El encargo autorizó ejecutar el preflight y publicar el estado intermedio en la rama dedicada. Los bloques B a E quedan regidos por las aprobaciones propias de cada escenario. El protocolo propone 120 s de suspensión automática AC para KA-IDLE y una ventana de observación de 180 s. Son valores propuestos para una futura aprobación. STARTUP requiere un entorno Windows autorizado con LocalAppData propio del inicio de sesión real.
+Para cerrar H03.2c faltan seis corridas válidas, dos de PERF-03, dos de PERF-04 y dos de PERF-06. Una de Mouse Jiggler oculta puede cubrir REV-24 si se establece el inicio desde bandeja y se mantiene la observación pasiva. Cualquier repetición requiere una nueva autorización. Los bloques C, D y E conservan sus aprobaciones propias. El protocolo propone 120 s de suspensión automática AC para KA-IDLE y una ventana de observación de 180 s. STARTUP requiere un entorno Windows autorizado con LocalAppData propio del inicio de sesión real.
 
 REV-23 sigue `NOT_REPRODUCED`, con causa original desconocida. H03.2c sigue abierto y las mediciones administradas de H03.2 conservan su alcance. También siguen abiertos el seguimiento de GDI, la aspiración de memoria RNF-02 y las limitaciones de cancelación cooperativa, muestreo no atómico y políticas de Windows. El diff del preflight se limita a documentación y evidencia. El freeze R1.1 y el alcance de 1.0 siguen vigentes. [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)

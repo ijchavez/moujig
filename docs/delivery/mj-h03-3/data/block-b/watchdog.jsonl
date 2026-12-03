@@ -1,0 +1,57 @@
+{"trial": "PERF-03-1", "tick": 2018632195196, "session": 3, "pid": 41796, "creationTicks": 639319271636297976, "executable": "MouJig.exe", "utc": "2026-12-03T20:39:25.5468469+00:00", "probePid": 11372, "fixture": false}
+{"trial": "PERF-03-1", "observedAction": "Stop session", "probePid": 11372, "utc": "2026-12-03T20:39:44.6132412+00:00", "tick": 2018822825728, "conservativeStartTick": 2018821937739}
+{"trial": "PERF-03-1", "frequency": 10000000, "utc": "2026-12-03T20:39:44.6182609+00:00", "tick": 2018822875323, "probePid": 11372, "conservativeStartTick": 2018821937739}
+{"trial": "PERF-03-1", "probePid": 11372, "utc": "2026-12-03T20:39:55.6782677+00:00", "tick": 2018933475406, "conservativeStartTick": 2018821937739, "activeSeconds": 11.1536599}
+{"trial": "PERF-03-2", "tick": 2018953405090, "pid": 58052, "probePid": 27384, "creationTicks": 639319271958415183, "fixture": false, "session": 3, "utc": "2026-12-03T20:39:57.6677244+00:00", "executable": "MouJig.exe"}
+{"trial": "PERF-03-2", "utc": "2026-12-03T20:40:03.0572290+00:00", "tick": 2019007265521, "conservativeStartTick": 2019006185585, "observedAction": "Stop session", "probePid": 27384}
+{"trial": "PERF-03-2", "utc": "2026-12-03T20:40:03.0626616+00:00", "tick": 2019007319324, "conservativeStartTick": 2019006185585, "frequency": 10000000, "probePid": 27384}
+{"trial": "PERF-03-2", "utc": "2026-12-03T20:40:04.6885855+00:00", "activeSeconds": 1.7391114, "conservativeStartTick": 2019006185585, "probePid": 27384, "tick": 2019023578905}
+{"trial": "PERF-03-3", "probePid": 23960, "utc": "2026-12-03T20:41:28.1023125+00:00", "pid": 28244, "creationTicks": 639319272862757881, "fixture": false, "executable": "MouJig.exe", "tick": 2019857749087, "session": 3}
+{"trial": "PERF-03-3", "observedAction": "Stop session", "tick": 2019872262277, "probePid": 23960, "utc": "2026-12-03T20:41:29.5569054+00:00", "conservativeStartTick": 2019871469025}
+{"trial": "PERF-03-3", "probePid": 23960, "tick": 2019872319860, "utc": "2026-12-03T20:41:29.5626470+00:00", "conservativeStartTick": 2019871469025, "frequency": 10000000}
+{"trial": "PERF-03-3", "ageSeconds": 79.0415683, "commandPosted": true, "probePid": 23960, "tick": 2020661963205, "fixture": false, "utc": "2026-12-03T20:42:48.5270100+00:00"}
+{"trial": "PERF-03-3", "activeSeconds": 79.1125329, "tick": 2020662595358, "probePid": 23960, "utc": "2026-12-03T20:42:48.5902644+00:00", "conservativeStartTick": 2019871469025}
+{"trial": "PERF-04-1", "executable": "MouJig.exe", "fixture": false, "utc": "2026-12-03T20:42:50.2510514+00:00", "creationTicks": 639319273687685923, "probePid": 36244, "pid": 4544, "tick": 2020679236969, "session": 3}
+{"trial": "PERF-04-1", "probePid": 36244, "utc": "2026-12-03T20:43:06.4807363+00:00", "conservativeStartTick": 2020840533128, "tick": 2020841500381, "observedAction": "Stop session"}
+{"trial": "PERF-04-1", "probePid": 36244, "utc": "2026-12-03T20:43:06.4863822+00:00", "conservativeStartTick": 2020840533128, "frequency": 10000000, "tick": 2020841556612}
+{"trial": "PERF-04-1", "probePid": 36244, "utc": "2026-12-03T20:44:24.3530344+00:00", "conservativeStartTick": 2020840533128, "activeSeconds": 77.9688904, "tick": 2021620223111}
+{"trial": "PERF-04-2", "probePid": 28032, "tick": 2021999634997, "fixture": false, "executable": "MouJig.exe", "session": 3, "creationTicks": 639319275005293252, "utc": "2026-12-03T20:45:02.2908945+00:00", "pid": 4236}
+{"trial": "PERF-04-2", "tick": 2022109337714, "probePid": 28032, "observedAction": "Stop session", "utc": "2026-12-03T20:45:13.2644405+00:00", "conservativeStartTick": 2022108678874}
+{"trial": "PERF-04-2", "tick": 2022109410108, "frequency": 10000000, "utc": "2026-12-03T20:45:13.2717237+00:00", "conservativeStartTick": 2022108678874, "probePid": 28032}
+{"trial": "PERF-04-2", "tick": 2022899021270, "commandPosted": true, "probePid": 28032, "ageSeconds": 79.0282197, "utc": "2026-12-03T20:46:32.2328257+00:00", "fixture": false}
+{"trial": "PERF-04-2", "tick": 2022899640875, "activeSeconds": 79.0960956, "utc": "2026-12-03T20:46:32.2948151+00:00", "conservativeStartTick": 2022108678874, "probePid": 28032}
+{"trial": "PERF-04-3", "session": 3, "tick": 2022919951651, "creationTicks": 639319275925084022, "executable": "MouJig.exe", "fixture": false, "utc": "2026-12-03T20:46:34.3219407+00:00", "pid": 39664, "probePid": 11492}
+{"trial": "PERF-04-3", "tick": 2022975821495, "utc": "2026-12-03T20:46:39.9128394+00:00", "conservativeStartTick": 2022975035487, "observedAction": "Stop session", "probePid": 11492}
+{"trial": "PERF-04-3", "tick": 2022975879384, "utc": "2026-12-03T20:46:39.9186398+00:00", "conservativeStartTick": 2022975035487, "frequency": 10000000, "probePid": 11492}
+{"trial": "PERF-04-3", "tick": 2023765172512, "ageSeconds": 79.0086768, "fixture": false, "commandPosted": true, "utc": "2026-12-03T20:47:58.8479380+00:00", "probePid": 11492}
+{"trial": "PERF-04-3", "tick": 2023765776992, "utc": "2026-12-03T20:47:58.9084253+00:00", "conservativeStartTick": 2022975035487, "activeSeconds": 79.0740367, "probePid": 11492}
+{"trial": "PERF-05-1", "utc": "2026-12-03T20:48:00.7556705+00:00", "session": 3, "tick": 2023784287047, "fixture": false, "probePid": 19240, "executable": "MouJig.exe", "pid": 19756, "creationTicks": 639319276790544761}
+{"trial": "PERF-05-1", "observedAction": "Stop session", "tick": 2023840059368, "conservativeStartTick": 2023838953441, "utc": "2026-12-03T20:48:06.3365924+00:00", "probePid": 19240}
+{"trial": "PERF-05-1", "tick": 2023840157007, "frequency": 10000000, "conservativeStartTick": 2023838953441, "utc": "2026-12-03T20:48:06.3464237+00:00", "probePid": 19240}
+{"trial": "PERF-05-1", "utc": "2026-12-03T20:49:25.2530594+00:00", "tick": 2024629223803, "fixture": false, "commandPosted": true, "probePid": 19240, "ageSeconds": 79.0191927}
+{"trial": "PERF-05-1", "probePid": 19240, "tick": 2024630081914, "conservativeStartTick": 2023838953441, "utc": "2026-12-03T20:49:25.3388708+00:00", "activeSeconds": 79.1126525}
+{"trial": "PERF-05-2", "probePid": 13572, "creationTicks": 639319277685415010, "executable": "MouJig.exe", "fixture": false, "session": 3, "pid": 39020, "utc": "2026-12-03T20:49:30.0459966+00:00", "tick": 2024677193321}
+{"trial": "PERF-05-2", "tick": 2024706641859, "probePid": 13572, "observedAction": "Stop session", "utc": "2026-12-03T20:49:32.9948851+00:00", "conservativeStartTick": 2024705883546}
+{"trial": "PERF-05-2", "tick": 2024706706588, "frequency": 10000000, "probePid": 13572, "utc": "2026-12-03T20:49:33.0013664+00:00", "conservativeStartTick": 2024705883546}
+{"trial": "PERF-05-2", "probePid": 13572, "utc": "2026-12-03T20:50:51.9510218+00:00", "fixture": false, "commandPosted": true, "ageSeconds": 79.0281073, "tick": 2025496203003}
+{"trial": "PERF-05-2", "tick": 2025496663608, "probePid": 13572, "utc": "2026-12-03T20:50:51.9970881+00:00", "conservativeStartTick": 2024705883546, "activeSeconds": 79.0779005}
+{"trial": "PERF-05-3", "utc": "2026-12-03T20:50:56.7434548+00:00", "fixture": false, "session": 3, "tick": 2025544162919, "executable": "MouJig.exe", "probePid": 40588, "pid": 10336, "creationTicks": 639319278551672347}
+{"trial": "PERF-05-3", "probePid": 40588, "conservativeStartTick": 2025563951952, "observedAction": "Stop session", "utc": "2026-12-03T20:50:58.8107855+00:00", "tick": 2025564801028}
+{"trial": "PERF-05-3", "probePid": 40588, "tick": 2025564868524, "conservativeStartTick": 2025563951952, "utc": "2026-12-03T20:50:58.8175718+00:00", "frequency": 10000000}
+{"trial": "PERF-05-3", "probePid": 40588, "conservativeStartTick": 2025563951952, "utc": "2026-12-03T20:52:17.4947123+00:00", "tick": 2026351640360, "activeSeconds": 78.7686353}
+{"trial": "PERF-06-1", "pid": 60824, "tick": 2026399144679, "creationTicks": 639319279407088647, "fixture": false, "executable": "MouJig.exe", "session": 3, "probePid": 4640, "utc": "2026-12-03T20:52:22.2416327+00:00"}
+{"trial": "PERF-06-1", "probePid": 4640, "observedAction": "Stop session", "utc": "2026-12-03T20:52:27.9704012+00:00", "conservativeStartTick": 2026455676905, "tick": 2026456397605}
+{"trial": "PERF-06-1", "probePid": 4640, "conservativeStartTick": 2026455676905, "utc": "2026-12-03T20:52:27.9788688+00:00", "frequency": 10000000, "tick": 2026456481466}
+{"trial": "PERF-06-1", "tick": 2027245991789, "commandPosted": true, "fixture": false, "utc": "2026-12-03T20:53:46.9298673+00:00", "probePid": 4640, "ageSeconds": 79.0245203}
+{"trial": "PERF-06-1", "activeSeconds": 80.7350329, "conservativeStartTick": 2026455676905, "probePid": 4640, "utc": "2026-12-03T20:53:48.6335580+00:00", "tick": 2027263028350}
+{"trial": "PERF-06-2", "pid": 8684, "tick": 2027310773276, "session": 3, "creationTicks": 639319280318478617, "utc": "2026-12-03T20:53:53.4040610+00:00", "probePid": 61908, "executable": "MouJig.exe", "fixture": false}
+{"trial": "PERF-06-2", "tick": 2027348656640, "probePid": 61908, "conservativeStartTick": 2027347871607, "observedAction": "Stop session", "utc": "2026-12-03T20:53:57.1963483+00:00"}
+{"trial": "PERF-06-2", "tick": 2027348712378, "utc": "2026-12-03T20:53:57.2019602+00:00", "conservativeStartTick": 2027347871607, "probePid": 61908, "frequency": 10000000}
+{"trial": "PERF-06-2", "commandPosted": true, "tick": 2028138186835, "probePid": 61908, "utc": "2026-12-03T20:55:16.1493715+00:00", "ageSeconds": 79.0232687, "fixture": false}
+{"trial": "PERF-06-2", "activeSeconds": 79.0863978, "probePid": 61908, "conservativeStartTick": 2027347871607, "tick": 2028138736563, "utc": "2026-12-03T20:55:16.2043859+00:00"}
+{"trial": "PERF-06-3", "fixture": false, "executable": "MouJig.exe", "probePid": 46236, "session": 3, "tick": 2028206477651, "pid": 27800, "utc": "2026-12-03T20:55:22.9744065+00:00", "creationTicks": 639319281214356983}
+{"trial": "PERF-06-3", "conservativeStartTick": 2028240212956, "probePid": 46236, "tick": 2028241323199, "observedAction": "Stop session", "utc": "2026-12-03T20:55:26.4630104+00:00"}
+{"trial": "PERF-06-3", "conservativeStartTick": 2028240212956, "frequency": 10000000, "probePid": 46236, "tick": 2028241377126, "utc": "2026-12-03T20:55:26.4684385+00:00"}
+{"trial": "PERF-06-3", "fixture": false, "ageSeconds": 79.002174, "tick": 2029030313719, "commandPosted": true, "probePid": 46236, "utc": "2026-12-03T20:56:45.3620588+00:00"}
+{"trial": "PERF-06-3", "fixture": false, "probePid": 46236, "ageSeconds": 83.0082394, "tick": 2029070340746, "utc": "2026-12-03T20:56:49.3647465+00:00"}
+{"trial": "PERF-06-3", "probePid": 46236, "observedRunning": true, "tick": 2029104874344, "utc": "2026-12-03T20:56:52.8181189+00:00", "exitCode": 0}

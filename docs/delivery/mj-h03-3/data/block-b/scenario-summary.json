@@ -1,0 +1,290 @@
+{
+  "PERF-03": {
+    "rows": 66,
+    "measurementRows": 66,
+    "validPairs": 65,
+    "invalidRows": {},
+    "invalidPairs": 0,
+    "measuredSeconds": 64.9923909,
+    "cpuSeconds": 1.0625,
+    "coreAverage": 1.6348067601248994,
+    "coreIntervals": {
+      "min": 0.0,
+      "median": 1.5427940459307288,
+      "p95": 6.2773567205883,
+      "max": 9.439153204756126
+    },
+    "systemLoad": {
+      "min": 3.9292730844793713,
+      "median": 7.42526518804243,
+      "p95": 11.753278290432249,
+      "max": 12.946859903381643
+    },
+    "workingSetMb": {
+      "min": 90.17344,
+      "median": 93.927424,
+      "p95": 96.567296,
+      "max": 96.821248
+    },
+    "privateMb": {
+      "min": 32.452608,
+      "median": 35.760128,
+      "p95": 38.211584,
+      "max": 38.473728
+    },
+    "handles": {
+      "min": 417,
+      "median": 432.0,
+      "p95": 443,
+      "max": 443
+    },
+    "threads": {
+      "min": 15,
+      "median": 17.0,
+      "p95": 21,
+      "max": 21
+    },
+    "gdi": {
+      "min": 54,
+      "median": 54.0,
+      "p95": 54,
+      "max": 54
+    },
+    "user": {
+      "min": 71,
+      "median": 72.0,
+      "p95": 72,
+      "max": 72
+    },
+    "sampleMs": {
+      "min": 5.354300000000478,
+      "median": 9.281600000001333,
+      "p95": 10.960900000000606,
+      "max": 43.81120000000038
+    },
+    "collectorCpuSeconds": {
+      "min": 1.203125,
+      "median": 1.203125,
+      "p95": 1.203125,
+      "max": 1.203125
+    },
+    "completeTrials": 1,
+    "machineAverage32Logical": 0.05108771125390311
+  },
+  "PERF-04": {
+    "rows": 66,
+    "measurementRows": 66,
+    "validPairs": 65,
+    "invalidRows": {},
+    "invalidPairs": 0,
+    "measuredSeconds": 64.9853812,
+    "cpuSeconds": 0.625,
+    "coreAverage": 0.9617547646238935,
+    "coreIntervals": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 3.18996295763974,
+      "max": 6.272696497737761
+    },
+    "systemLoad": {
+      "min": 4.00390625,
+      "median": 7.246376811594203,
+      "p95": 10.864197530864198,
+      "max": 18.15490873211643
+    },
+    "workingSetMb": {
+      "min": 90.382336,
+      "median": 93.55264,
+      "p95": 95.883264,
+      "max": 96.116736
+    },
+    "privateMb": {
+      "min": 32.096256,
+      "median": 34.918400000000005,
+      "p95": 37.113856,
+      "max": 37.376
+    },
+    "handles": {
+      "min": 419,
+      "median": 434.0,
+      "p95": 443,
+      "max": 443
+    },
+    "threads": {
+      "min": 13,
+      "median": 16.5,
+      "p95": 20,
+      "max": 20
+    },
+    "gdi": {
+      "min": 49,
+      "median": 49.0,
+      "p95": 49,
+      "max": 49
+    },
+    "user": {
+      "min": 73,
+      "median": 74.0,
+      "p95": 74,
+      "max": 75
+    },
+    "sampleMs": {
+      "min": 5.0329000000033375,
+      "median": 7.720400000000183,
+      "p95": 10.884300000000735,
+      "max": 12.985300000000422
+    },
+    "collectorCpuSeconds": {
+      "min": 1.15625,
+      "median": 1.15625,
+      "p95": 1.15625,
+      "max": 1.15625
+    },
+    "completeTrials": 1,
+    "machineAverage32Logical": 0.030054836394496673
+  },
+  "PERF-05": {
+    "rows": 198,
+    "measurementRows": 198,
+    "validPairs": 195,
+    "invalidRows": {},
+    "invalidPairs": 0,
+    "measuredSeconds": 194.96968700000002,
+    "cpuSeconds": 3.140625,
+    "coreAverage": 1.6108273282502625,
+    "coreIntervals": {
+      "min": 0.0,
+      "median": 1.547955564313267,
+      "p95": 4.709569040523893,
+      "max": 12.618156416685865
+    },
+    "systemLoad": {
+      "min": 4.013705335291238,
+      "median": 7.546251217137293,
+      "p95": 12.59765625,
+      "max": 16.237238697131744
+    },
+    "workingSetMb": {
+      "min": 88.444928,
+      "median": 90.945536,
+      "p95": 92.860416,
+      "max": 93.315072
+    },
+    "privateMb": {
+      "min": 30.224384,
+      "median": 32.339968,
+      "p95": 34.033664,
+      "max": 34.557952
+    },
+    "handles": {
+      "min": 427,
+      "median": 432.0,
+      "p95": 433,
+      "max": 433
+    },
+    "threads": {
+      "min": 13,
+      "median": 18.0,
+      "p95": 20,
+      "max": 20
+    },
+    "gdi": {
+      "min": 53,
+      "median": 53.0,
+      "p95": 53,
+      "max": 53
+    },
+    "user": {
+      "min": 63,
+      "median": 63.0,
+      "p95": 63,
+      "max": 63
+    },
+    "sampleMs": {
+      "min": 5.180799999997987,
+      "median": 9.477000000000402,
+      "p95": 11.471900000003643,
+      "max": 14.69220000000071
+    },
+    "collectorCpuSeconds": {
+      "min": 1.140625,
+      "median": 1.171875,
+      "p95": 1.265625,
+      "max": 1.265625
+    },
+    "completeTrials": 3,
+    "machineAverage32Logical": 0.050338354007820704
+  },
+  "PERF-06": {
+    "rows": 66,
+    "measurementRows": 66,
+    "validPairs": 65,
+    "invalidRows": {},
+    "invalidPairs": 0,
+    "measuredSeconds": 64.9933362,
+    "cpuSeconds": 0.53125,
+    "coreAverage": 0.8173914912833786,
+    "coreIntervals": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 3.1314714989998302,
+      "max": 4.75496872676088
+    },
+    "systemLoad": {
+      "min": 4.16054821341165,
+      "median": 7.534246575342466,
+      "p95": 14.572127139364303,
+      "max": 25.71846078908914
+    },
+    "workingSetMb": {
+      "min": 89.346048,
+      "median": 91.154432,
+      "p95": 92.725248,
+      "max": 92.85632
+    },
+    "privateMb": {
+      "min": 30.650368,
+      "median": 32.202752000000004,
+      "p95": 33.624064,
+      "max": 33.755136
+    },
+    "handles": {
+      "min": 427,
+      "median": 432.0,
+      "p95": 433,
+      "max": 433
+    },
+    "threads": {
+      "min": 13,
+      "median": 18.0,
+      "p95": 20,
+      "max": 20
+    },
+    "gdi": {
+      "min": 49,
+      "median": 49.0,
+      "p95": 49,
+      "max": 49
+    },
+    "user": {
+      "min": 65,
+      "median": 65.0,
+      "p95": 65,
+      "max": 65
+    },
+    "sampleMs": {
+      "min": 5.2741000000011695,
+      "median": 9.3196500000019,
+      "p95": 10.813300000009463,
+      "max": 15.211900000000611
+    },
+    "collectorCpuSeconds": {
+      "min": 1.34375,
+      "median": 1.34375,
+      "p95": 1.34375,
+      "max": 1.34375
+    },
+    "completeTrials": 1,
+    "machineAverage32Logical": 0.025543484102605582
+  }
+}
