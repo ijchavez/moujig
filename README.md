@@ -2,7 +2,7 @@
 
 A lightweight, open-source mouse jiggler and keep-awake utility for Windows.
 
-**MouJig 0.1.0** implements the desktop shell, notification-area lifecycle, local settings, and the **MJ-H02.4** R1.1 visual candidate. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [desktop design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
+**MouJig 0.1.0** implements the desktop shell, notification-area lifecycle, local settings, and the owner-approved R1.1 visual refinement. Select Mouse Jiggler for small cursor movements during eligible idle intervals or Keep Awake to request prevention of automatic system sleep with optional display retention. Windows determines the actual effect of each request. See the [desktop design](docs/design/MOUJIG_DESIGN_R1.md) and [session lifecycle](docs/architecture/SESSION_LIFECYCLE.md).
 
 ## Use MouJig
 

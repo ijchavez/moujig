@@ -26,11 +26,12 @@ The [vector reference](moujig-logo-r1.svg) uses a 100 × 100 viewBox. The outlin
 | H02.2 | `NotifyIcon`, state and mode icons, minimize to tray by default, double-click restore, and single instance. The tray menu contains Open MouJig, Start/Stop, Settings, About and Exit as their commands become available. Exit waits for cleanup. Closing with X must account for active sessions. |
 | H02.3 | Separate Settings window, local JSON for general and operational preferences, optional Windows startup and global shortcut both off by default, and Restore defaults. Launch always starts stopped. |
 | H02.4 | Finish Follow Windows, Light and Dark, final iconography, About, scaling and DPI checks, accessibility, and visual review against R1. |
+| H02.5 | Validate the integration of the existing desktop surfaces, close the two outstanding accessibility scenarios, and prepare the R1.1 freeze. |
 
 See the [tokens](DESIGN_TOKENS.md), [desktop UX contract](DESKTOP_UX_CONTRACT.md), and [wireframes](WIREFRAMES.md).
 
-## R1.1 candidate
+## Owner-approved R1.1 refinement
 
 MJ-H02.4 retains the R1 identity and refines its WinForms presentation. MainForm gives the current state prominence and keeps the session action and footer visible while the configuration scrolls as needed. Locked values remain available as read-only text. Settings uses section headings and keeps the draft actions visible. About presents the version, license, privacy statement and source link.
 
-The R1.1 refinement awaits owner review. The R1 wireframes illustrate layout and hierarchy. Release captures show how Windows renders the native controls, window chrome and themes on the tested host. [Visual and accessibility matrix](../testing/VISUAL_ACCESSIBILITY_MATRIX.md)
+The owner approved the R1.1 refinement for desktop integration at the PR #10 merge. Release captures show how Windows renders the native controls, window chrome and themes on the tested host. REV-26 and REV-27 remain part of the H02.5 acceptance decision and the final freeze requires owner review. [Visual and accessibility matrix](../testing/VISUAL_ACCESSIBILITY_MATRIX.md) · [Freeze review](DESKTOP_UI_FREEZE_R1_1.md)
