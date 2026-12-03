@@ -50,6 +50,40 @@ public sealed class WindowsSettingsTests
     }
 
     [Fact]
+    public void StartupRejectsInvalidOrOversizedPathsBeforeChangingTheEntry()
+    {
+        StartupRegistration.Entry missing = new(null);
+        Action<StartupRegistration.Entry, string?> rejectWrite = (_, _) => Assert.Fail("Unexpected registry write.");
+        Assert.Throws<ArgumentException>("executablePath",
+            () => new StartupRegistration("MouJig.exe", () => missing, rejectWrite));
+
+        StartupRegistration longPath = new($@"C:\{new string('x', 250)}\MouJig.exe", () => missing, rejectWrite);
+        Assert.Contains("too long", Assert.Throws<InvalidOperationException>(() => longPath.Change(enable: true)).Message);
+    }
+
+    [Fact]
+    public void StartupCompensationPreservesAnExternallyChangedEntry()
+    {
+        StartupRegistration.Entry entry = new(null);
+        StartupRegistration startup = new(@"C:\MouJig.exe", () => entry, (expected, value) =>
+        {
+            if (entry != expected)
+            {
+                throw new InvalidOperationException("The entry changed.");
+            }
+
+            entry = new(value);
+        });
+        Action undo = Assert.IsType<Action>(startup.Change(enable: true));
+        StartupRegistration.Entry external = new(@"C:\Other.exe");
+        entry = external;
+
+        Assert.Throws<InvalidOperationException>(undo);
+        Assert.Same(external, entry);
+        Assert.Contains("unrecognized", startup.GetWarning(requested: false));
+    }
+
+    [Fact]
     public void HotkeyConflictKeepsPreviousRegistrationAndChangeReleasesIt()
     {
         HotkeyChord original = HotkeyChord.Default;
@@ -120,6 +154,42 @@ public sealed class WindowsSettingsTests
         refuseRelease = false;
         hotkey.Change(null);
         Assert.Empty(acquired);
+    }
+
+    [Fact]
+    public void RetainedCandidateNeverDispatchesAndIsReleasedOnDispose()
+    {
+        HotkeyChord original = HotkeyChord.Default;
+        HotkeyChord candidate = original with { Key = 'X' };
+        Dictionary<int, HotkeyChord> acquired = [];
+        bool refuseRelease = true;
+        using GlobalHotkey hotkey = new((id, chord) =>
+        {
+            acquired.Add(id, chord);
+            return null;
+        }, id =>
+        {
+            if (refuseRelease)
+            {
+                return 5;
+            }
+
+            Assert.True(acquired.Remove(id));
+            return null;
+        });
+        hotkey.Change(original);
+
+        Assert.Contains("both registrations", Assert.Throws<Win32Exception>(() => hotkey.Change(candidate)).Message);
+        Assert.Equal(2, acquired.Count);
+        int originalId = Assert.Single(acquired, registration => registration.Value == original).Key;
+        int candidateId = Assert.Single(acquired, registration => registration.Value == candidate).Key;
+        Assert.True(hotkey.Matches(originalId, MessageData(original)));
+        Assert.False(hotkey.Matches(candidateId, MessageData(candidate)));
+
+        refuseRelease = false;
+        hotkey.Dispose();
+        Assert.Empty(acquired);
+        Assert.False(hotkey.Matches(originalId, MessageData(original)));
     }
 
     [Theory]

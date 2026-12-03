@@ -92,12 +92,26 @@ internal sealed class RestoreChannel : IDisposable
                 while (!shutdown.IsCancellationRequested)
                 {
                     await pipe.WaitForConnectionAsync(shutdown).ConfigureAwait(false);
-                    if (isClientInSession(pipe.SafePipeHandle))
+                    try
                     {
-                        await ServeAsync(pipe, restoreWindow, shutdown).ConfigureAwait(false);
+                        if (isClientInSession(pipe.SafePipeHandle))
+                        {
+                            await ServeAsync(pipe, restoreWindow, shutdown).ConfigureAwait(false);
+                        }
                     }
-
-                    pipe.Disconnect();
+                    catch (IOException)
+                    {
+                        // The peer can disconnect while the request is in progress.
+                    }
+                    catch (InvalidOperationException exception)
+                    {
+                        // The window handle may be unavailable when a request reaches UI dispatch.
+                        Trace.WriteLine(exception);
+                    }
+                    finally
+                    {
+                        pipe.Disconnect();
+                    }
                 }
             }
             catch (OperationCanceledException) when (shutdown.IsCancellationRequested)
@@ -131,9 +145,9 @@ internal sealed class RestoreChannel : IDisposable
             // Hold the connection until the client reads and closes, or until its deadline.
             await pipe.ReadAsync(frame, token).ConfigureAwait(false);
         }
-        catch (Exception exception) when (exception is OperationCanceledException or IOException)
+        catch (OperationCanceledException)
         {
-            // A truncated, abandoned or timed-out request cannot disable the listener.
+            // Canceled dispatch, shutdown, and the connection deadline end only this request.
         }
     }
 

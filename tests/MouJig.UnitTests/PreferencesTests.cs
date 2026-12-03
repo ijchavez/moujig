@@ -94,6 +94,7 @@ public sealed class PreferencesTests : IDisposable
     [InlineData("interval", "00:00:07")]
     [InlineData("maximumDuration", "00:24:00")]
     [InlineData("mode", "unknown")]
+    [InlineData("displacement", "2")]
     public void InvalidValuesRecoverAsOneDocument(string property, string invalid)
     {
         Write(Preferences.Default with { Appearance = Appearance.Light });
@@ -117,6 +118,39 @@ public sealed class PreferencesTests : IDisposable
 
         Assert.Equal(before, File.ReadAllBytes(FilePath));
         Assert.Empty(Directory.EnumerateFiles(_directory, "*.tmp"));
+    }
+
+    [Fact]
+    public void OversizedDocumentIsPreservedEvenDuringExplicitRecovery()
+    {
+        byte[] original = new byte[64 * 1024 + 1];
+        File.WriteAllBytes(FilePath, original);
+
+        LoadedPreferences loaded = Store.Load();
+        Assert.Equal(SettingsFileState.Unreadable, loaded.State);
+        Assert.Equal(Preferences.Default, loaded.Value);
+        Assert.Throws<InvalidOperationException>(() => Store.Prepare(loaded, Preferences.Default, recover: true));
+        Assert.Equal(original, File.ReadAllBytes(FilePath));
+    }
+
+    [Fact]
+    public void ReplacementFailurePreservesTheOriginalAndReleasesTheWriteLock()
+    {
+        Write(Preferences.Default);
+        byte[] original = File.ReadAllBytes(FilePath);
+        LoadedPreferences loaded = Store.Load();
+        Preferences updated = Preferences.Default with { Appearance = Appearance.Dark };
+        using (PreferencesStore.PendingWrite pending = Store.Prepare(loaded, updated))
+        using (FileStream reader = File.Open(FilePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.ThrowsAny<IOException>(() => pending.Commit());
+        }
+
+        Assert.Equal(original, File.ReadAllBytes(FilePath));
+        Assert.Empty(Directory.EnumerateFiles(_directory, "*.tmp"));
+        using PreferencesStore.PendingWrite retry = Store.Prepare(loaded, updated);
+        retry.Commit();
+        Assert.Equal(updated, Store.Load().Value);
     }
 
     [Fact]

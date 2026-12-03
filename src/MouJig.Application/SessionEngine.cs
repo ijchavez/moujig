@@ -147,6 +147,11 @@ public sealed class SessionEngine
 
         lock (_gate)
         {
+            if (session.ElapsedFailure is { } elapsedFailure)
+            {
+                failure = CombineFailures(failure, elapsedFailure);
+            }
+
             _snapshot = _snapshot with
             {
                 State = failure is null ? SessionState.Stopped : SessionState.Faulted,
@@ -235,10 +240,19 @@ public sealed class SessionEngine
     {
         if (_snapshot.State is SessionState.Starting or SessionState.Running)
         {
-            TimeSpan elapsed = session.StartedAt is { } startedAt
-                ? _timeProvider.GetElapsedTime(startedAt)
-                : TimeSpan.Zero;
-            _snapshot = _snapshot with { State = SessionState.Stopping, Elapsed = elapsed };
+            _snapshot = _snapshot with { State = SessionState.Stopping };
+            if (session.StartedAt is { } startedAt)
+            {
+                try
+                {
+                    _snapshot = _snapshot with { Elapsed = _timeProvider.GetElapsedTime(startedAt) };
+                }
+                catch (Exception exception)
+                {
+                    // A clock failure must leave cancellation and cleanup reachable.
+                    session.ElapsedFailure = exception;
+                }
+            }
         }
     }
 
@@ -265,6 +279,7 @@ public sealed class SessionEngine
         public SessionOptions Options { get; }
         public ISessionStrategy Strategy { get; }
         public long? StartedAt { get; set; }
+        public Exception? ElapsedFailure { get; set; }
         public CancellationTokenSource Cancellation { get; } = new();
         public TaskCompletionSource<bool> StartResult { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource StopRequested { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
