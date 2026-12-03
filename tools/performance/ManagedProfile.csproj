@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>MouJig.UnitTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="WindowMetrics.cs" />
+    <ProjectReference Include="../../src/MouJig.Desktop/MouJig.Desktop.csproj" />
+  </ItemGroup>
+</Project>

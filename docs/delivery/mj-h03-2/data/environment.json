@@ -1,0 +1,47 @@
+{
+  "sourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+  "windows": {
+    "edition": "Windows 11 Home",
+    "version": "26H2",
+    "build": "26300.10075",
+    "architecture": "x64"
+  },
+  "processor": {
+    "model": "Intel Core i9-14900HX",
+    "physicalCores": 24,
+    "logicalProcessors": 32
+  },
+  "physicalMemoryBytes": 68413153280,
+  "sdk": "10.0.404",
+  "dotnetRuntime": "10.0.15",
+  "windowsDesktopRuntime": "10.0.15",
+  "controllerPowerShell": "7.6.9",
+  "configuration": "Release x64, framework-dependent",
+  "productionApphostSha256": "aabe4612ffbf209bd79a84571b6fc5cb0f0b24f7480dabb664f5b7698d7a6484",
+  "productionAssemblySha256": "88fcc0983621cdaca61e3c4d72068ef7fa5d13377dd8036816d2f5fc9a4319be",
+  "steadyAndFunctionalProbeAssemblySha256": "89b0f76d598fdaee3b1255081735e3b3c5f4f2aba8d8e379694632fa1378729e",
+  "resourceIsolationProbeAssemblySha256": "3e6b5a4dea7c238d8489aa70d1313c66b9e5f844337a95c72ab4f25275611fcf",
+  "comparisonSourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+  "comparisonDesktopAssemblySha256": "7f9c69b4b5101fc348a148e1a94a004b9ea3e04218e3bd4c643347d4ea79c439",
+  "comparisonProbeAssemblySha256": "16cf557396eab0ecc02bc2413b10147c63c1f2c6732a6548ab66d26889cb8bb5",
+  "extendedDialogProbeAssemblySha256": "e644f7ead82ce85ab5330acd86a5c27a880a88d1d5101217eaf06bb348c625d8",
+  "matchedDialogProbeAssemblySha256": "f4bc268378a84418984a6f649aecc66e188376e50a8b3a63f1cbcbf1d82bece4",
+  "power": {
+    "observedLineStatus": "AC",
+    "plan": "Balanced",
+    "sleepIdleSecondsAc": 0,
+    "sleepIdleSecondsBattery": 600,
+    "displayIdleSecondsAc": 0,
+    "displayIdleSecondsBattery": 180
+  },
+  "monitors": [
+    { "primary": true, "widthPx": 2560, "heightPx": 1600, "scalePercent": 125, "effectiveDpi": 120 },
+    { "primary": false, "widthPx": 1920, "heightPx": 1080, "scalePercent": 100, "effectiveDpi": 96 },
+    { "primary": false, "widthPx": 1920, "heightPx": 1080, "scalePercent": 100, "effectiveDpi": 96 }
+  ],
+  "appearanceObservedByManagedHost": {
+    "application": "Dark",
+    "notificationAreaPalette": "Dark",
+    "highContrast": false
+  }
+}

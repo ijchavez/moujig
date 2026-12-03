@@ -1,0 +1,852 @@
+[
+  {
+    "Scenario": "functional",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 13836,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 46,
+    "Stops": 46
+  },
+  {
+    "Scenario": "PERF-03-1",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 39820,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-03-2",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 4252,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-03-3",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 20500,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-04-1",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 61400,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-04-2",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 9744,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-04-3",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 38892,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-05-1",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 26388,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-05-2",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 52760,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-05-3",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 34376,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-1",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 35360,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-2",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 36212,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-3",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 21852,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "resources-about-running",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 34888,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "resources-about-stopped",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 59208,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 0,
+    "Stops": 0
+  },
+  {
+    "Scenario": "resources-sessions",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 18084,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 30,
+    "Stops": 30
+  },
+  {
+    "Scenario": "resources-settings",
+    "Build": "Baseline",
+    "SourceSha": "4c361679dc088427f5007612b4b4c9d507241538",
+    "Pid": 19412,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 0,
+    "Stops": 0
+  },
+  {
+    "Scenario": "PERF-04-1",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 25824,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-04-2",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 20092,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-04-3",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 37592,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "MouseJiggler",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-1",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 55892,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-2",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 56944,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "PERF-06-3",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 62100,
+    "Dpi": 120,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": "KeepAwake",
+    "State": "Stopped",
+    "Visible": false,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Running",
+    "Starts": 1,
+    "Stops": 1
+  },
+  {
+    "Scenario": "resources-about-stopped-30-120dpi",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 51700,
+    "Dpi": 120,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 0,
+    "Stops": 0
+  },
+  {
+    "Scenario": "resources-about-stopped-30-96dpi",
+    "Build": "Candidate",
+    "SourceSha": "6779788dccd7d5f5d665e00673a6b8e6ce25908f",
+    "Pid": 40636,
+    "Dpi": 96,
+    "Dark": true,
+    "HighContrast": false,
+    "TrayPalette": "dark",
+    "Power": "Online",
+    "Mode": null,
+    "State": "Stopped",
+    "Visible": true,
+    "Displays": [
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      },
+      {
+        "Width": 2560,
+        "Height": 1600,
+        "Primary": true
+      },
+      {
+        "Width": 1920,
+        "Height": 1080,
+        "Primary": false
+      }
+    ],
+    "InitialState": "Stopped",
+    "Starts": 0,
+    "Stops": 0
+  }
+]

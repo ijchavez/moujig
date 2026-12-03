@@ -1,0 +1,3 @@
+Scenario,Pid,Executable,Sha,StartedUtc,ControllerPid,ProcessStartReturnMs,Dpi,VisibleMs,OperableMs,RestoredMs,IpcExitMs,SecondaryPid,SecondaryExitCode,ExitMs,ExitCode
+PERF-01-1,50740,artifacts/mj-h03-2/fixed-build/bin/MouJig.Desktop/release/MouJig.exe,6779788dccd7d5f5d665e00673a6b8e6ce25908f,2026-12-03T18:55:53.7635321+00:00,14868,26609.0816,120,27580.1042,27598.7284,,,,,165.1946,0
+PERF-02-1,32576,artifacts/mj-h03-2/fixed-build/bin/MouJig.Desktop/release/MouJig.exe,6779788dccd7d5f5d665e00673a6b8e6ce25908f,2026-12-03T18:56:27.1780850+00:00,14868,135.4641,96,1142.2584,1161.6207,202.8607,389.7382,42416,0,371.6312,0

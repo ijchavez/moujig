@@ -1,0 +1,14 @@
+{
+  "Sha": "4c361679dc088427f5007612b4b4c9d507241538",
+  "HolderPid": 51988,
+  "Holder": "PowerShell controller, FileStream with read sharing only",
+  "Target": "artifacts\\mj-h03-2\\rev23-control\\build\\bin\\MouJig.Desktop\\release\\MouJig.exe",
+  "Command": "dotnet build src/MouJig.Desktop/MouJig.Desktop.csproj --configuration Release --no-restore --artifacts-path artifacts\\mj-h03-2\\rev23-control\\build --disable-build-servers -m:1 -p:CopyRetryCount=2 -p:CopyRetryDelayMilliseconds=100",
+  "WhileHeldExitCode": 1,
+  "AfterReleaseExitCode": 0,
+  "Utc": "2026-12-03T18:34:12.4678870+00:00",
+  "ObservedErrors": [
+    "C:\\Program Files\\dotnet\\sdk\\10.0.404\\Microsoft.Common.CurrentVersion.targets(5455,5): error MSB3027: No se pudo copiar \"artifacts\\mj-h03-2\\rev23-control\\build\\obj\\MouJig.Desktop\\release\\apphost.exe\" en \"artifacts\\mj-h03-2\\rev23-control\\build\\bin\\MouJig.Desktop\\release\\MouJig.exe\". Se superó el número de 2 reintentos. Error. El archivo se ha bloqueado por: \"PowerShell 7 (51988)\" [src\\MouJig.Desktop\\MouJig.Desktop.csproj]",
+    "C:\\Program Files\\dotnet\\sdk\\10.0.404\\Microsoft.Common.CurrentVersion.targets(5455,5): error MSB3021: No se puede copiar \"artifacts\\mj-h03-2\\rev23-control\\build\\obj\\MouJig.Desktop\\release\\apphost.exe\" en \"artifacts\\mj-h03-2\\rev23-control\\build\\bin\\MouJig.Desktop\\release\\MouJig.exe\". The process cannot access the file 'artifacts\\mj-h03-2\\rev23-control\\build\\bin\\MouJig.Desktop\\release\\MouJig.exe' because it is being used by another process. [src\\MouJig.Desktop\\MouJig.Desktop.csproj]"
+  ]
+}
