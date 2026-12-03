@@ -4,6 +4,8 @@ The authorized production baseline is `178ae4428d2c3b97acd8d1e16073bcda7491a80e`
 
 Use `PASS` for direct evidence meeting the scenario criteria, `OWNER PASS` when an identified owner observation supplies the required evidence, `FAIL` for a verified deviation, `BLOCKED` for an unavailable prerequisite, `NOT_EXECUTED` for a planned run awaiting authorization or scheduling, `NOT_APPLICABLE` for an unsupported case on the tested host, and `INCONCLUSIVE` when an executed run cannot distinguish the expected behavior from other explanations.
 
+Block B.1 reproduced the historical instrument's stale-toggle path in a disposable fixture. The queued click admitted a new fixture session after operator Stop. PERF-06-2 retains its `FAIL` while the live cause remains unconfirmed. [Investigation and observations](../delivery/mj-h03-3/data/BLOCK_B1_EVIDENCE.md)
+
 | Block | Scenario | Result | Prerequisite or evidence required |
 | --- | --- | --- | --- |
 | A | Host preflight and Release provenance | PASS | Windows 11 Home 26H2 build 26300.10075, x64. Standard interactive console and matching Release source verified. Individual diagnostic gaps are recorded below. |
@@ -14,6 +16,8 @@ Use `PASS` for direct evidence meeting the scenario criteria, `OWNER PASS` when 
 | B | PERF-06 Keep Awake hidden | INCONCLUSIVE | One full trial met sampling and cleanup criteria. In trial 2 the main window was visible and SYSTEM remained listed after Stopped. Trial 3 provided a full hidden series, then reached coordinated Exit without a recorded Stopped confirmation. Both processes exited code 0. |
 | B | PERF-06-2 SYSTEM release before Exit | FAIL | Three complete post-Stop observations while PID 8684 was alive and before Exit listed the exact isolated path and reason, with DISPLAY absent. The request was absent in the first capture after process termination. Continuous state after the first Stopped observation and cause remain open. [Power evidence](../delivery/mj-h03-3/data/block-b/power-requests.csv) |
 | B | REV-24 Tray-start physical movement | INCONCLUSIVE | A passive trace confirmed +1 px and −1 px horizontal travel near the first and second slots, with the main window foreground at Start. A supplemental trace began after Start. The only full hidden Mouse Jiggler trial had no cursor trace. [Physical observations](../delivery/mj-h03-3/DELIVERY_REPORT.md#resultados-nativos) |
+| B.1 | PERF-06 SYSTEM release with verified continuous Stopped | BLOCKED | The standard console returned access denied to `powercfg /requests`. The separate diagnostic reader is pending Windows UAC. No B.1 native activation was recorded at preparation closeout. |
+| B.1 | PERF-03, PERF-04 and REV-24 recovery | NOT_EXECUTED | Wait for two qualifying PERF-06 trials before opening the Mouse Jiggler gate. |
 | C | KA-09 Same plan on AC and battery | NOT_EXECUTED | Battery and S3 available. Record matched SYSTEM acquisition and release before and after the owner switches the AC supply. |
 | C | KA-09 Modern Standby | NOT_APPLICABLE | The host firmware does not expose S0 Low Power Idle. This host can supply S3 evidence. |
 | C | KA-IDLE S3 control A | NOT_EXECUTED | Show automatic sleep with MouJig stopped or absent. AC timer is zero. The proposed temporary timer and physical recovery require approval. |

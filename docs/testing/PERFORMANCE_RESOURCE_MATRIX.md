@@ -64,6 +64,8 @@ Block B profiled the production x64 framework-dependent Release from `178ae4428d
 
 Machine load P95 ranged from 10.86% to 14.57%. Sampler per-sample P95 ranged from 10.81 to 11.47 ms. The sampler used 1.14–1.34 CPU seconds per included window. The managed workloads reported above ran at 96 DPI for 30-second windows with a different process composition and system load. The results provide measurements for each workload and leave the cause of the differences unresolved. The sample does not close H03.2c for PERF-03, PERF-04 or PERF-06. RNF-02 remains aspirational and dialog GDI retention keeps its separate follow-up.
 
+Block B.1 requires two PERF-06 trials with verified SYSTEM release before resuming Mouse Jiggler profiling. The original aggregate and every excluded sample remain linked above. [Recovery protocol](H03_NATIVE_EXECUTION_PROTOCOL.md#b1-native-evidence-recovery) · [Recovery evidence](../delivery/mj-h03-3/data/BLOCK_B1_EVIDENCE.md)
+
 ## Managed lifecycle and responsiveness
 
 | Workload | Observed result |
