@@ -1,6 +1,8 @@
-# MouJig Desktop UI freeze review for R1.1
+# MouJig Desktop UI freeze for R1.1
 
-The owner approved the R1.1 visual refinement through the MJ-H02.4 closure and PR #10 merge. This review prepares the functional and visual baseline for 1.0. Final freeze acceptance remains with the owner after the [desktop integration review](../testing/DESKTOP_INTEGRATION_MATRIX.md). The [approved R1](MOUJIG_DESIGN_R1.md), [design tokens](DESIGN_TOKENS.md), and [original brand kit](brand/r1/README.md) define the visual baseline. A frozen UI can receive scoped defect fixes with evidence. Additional functionality requires new owner authorization. [Post-1.0 backlog](https://github.com/ijchavez/moujig/issues/8)
+The owner explicitly approved the R1.1 functional and visual freeze for MouJig 1.0 after completing MJ-H02.5. PR #11 was merged into `main` with merge commit `3e5b5105566863d5ab3eeb54fcf0cd6d97622c42`. Its post-merge Windows CI passed. [PR #11](https://github.com/ijchavez/moujig/pull/11) · [Post-merge CI](https://github.com/ijchavez/moujig/actions/runs/47110592052)
+
+DI-01 through DI-04 passed, and REV-26 and REV-27 closed in the [desktop integration review](../testing/DESKTOP_INTEGRATION_MATRIX.md). The [approved R1](MOUJIG_DESIGN_R1.md), [design tokens](DESIGN_TOKENS.md), and [original brand kit](brand/r1/README.md) define the visual baseline. A frozen UI can receive scoped defect fixes with evidence. Additional functionality requires new owner authorization. [Post-1.0 backlog](https://github.com/ijchavez/moujig/issues/8)
 
 ## Windows and navigation
 
@@ -39,7 +41,7 @@ The shared admission gate applies while Settings is open or coordinated close is
 | About | `AboutForm`, `AboutCloseButton`, `RepositoryLink` | H02.4 inspected provider IDs for About and its controls. |
 | Tray | `TraySessionStatus`, `TrayOpen`, `TraySessionAction`, `TraySettings`, `TrayAbout`, `TrayExit` | WinForms item names. Explorer's icon and overflow expose their own Windows accessibility surfaces. |
 
-Use the [control contract](DESKTOP_UX_CONTRACT.md) for code names and the [visual matrix](../testing/VISUAL_ACCESSIBILITY_MATRIX.md) for observed provider properties. Provider elements vary by control, state and host. REV-26 tracks speech separately.
+Use the [control contract](DESKTOP_UX_CONTRACT.md) for code names and the [visual matrix](../testing/VISUAL_ACCESSIBILITY_MATRIX.md) for observed provider properties. Provider elements vary by control, state and host. REV-26 records the completed speech check separately.
 
 ## Preferences and appearance
 

@@ -2,7 +2,7 @@
 
 **Status** — Accepted for MJ-H02.3.
 
-Store preferences in `%LOCALAPPDATA%\MouJig\settings.json`. Use a UTF-8 JSON object with `schemaVersion: 1` and a `preferences` object. The latter contains `session`, `appearance`, `minimizeToTray`, `launchWithWindows`, `enableHotkey`, and `hotkey`. Session choices are mode, interval, displacement, maximum duration, and display retention. Durations use the .NET `TimeSpan` representation, with JSON `null` for “Until manually stopped.” The shortcut is a modifier combination and one letter or digit. Each launch constructs its own engine in Stopped. The schema holds only the inputs for future sessions. [Privacy](ADR-005-offline-first-and-privacy.md) · [Session composition](ADR-009-desktop-session-composition.md)
+Store preferences in `%LOCALAPPDATA%\MouJig\settings.json`. Use a UTF-8 JSON object with `schemaVersion: 1` and a `preferences` object. The latter contains `session`, `appearance`, `minimizeToTray`, `launchWithWindows`, `enableHotkey`, and `hotkey`. Session choices are mode, interval, displacement, maximum duration, and display retention. Displacement is a JSON integer. Durations use the .NET `TimeSpan` representation, with JSON `null` for “Until manually stopped.” The shortcut is a modifier combination and one letter or digit. Each launch constructs its own engine in Stopped. The schema holds only the inputs for future sessions. [Privacy](ADR-005-offline-first-and-privacy.md) · [Session composition](ADR-009-desktop-session-composition.md)
 
 | File state | Behavior |
 | --- | --- |

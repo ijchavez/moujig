@@ -119,6 +119,21 @@ public sealed class SingleInstanceTests
     }
 
     [Fact]
+    public async Task RestoreCanRetryAfterTheWindowDispatchFails()
+    {
+        string name = UniqueName();
+        int dispatches = 0;
+        using RestoreChannel channel = OpenTestChannel(name, _ => Interlocked.Increment(ref dispatches) == 1
+            ? Task.FromException<bool>(new InvalidOperationException("The window handle is unavailable."))
+            : Task.FromResult(true));
+
+        CancellationToken token = TestContext.Current.CancellationToken;
+        Assert.False(await RestoreChannel.RequestRestoreAsync(name, token));
+        Assert.True(await RestoreChannel.RequestRestoreAsync(name, token));
+        Assert.Equal(2, Volatile.Read(ref dispatches));
+    }
+
+    [Fact]
     public async Task DisposingChannelCancelsPendingDispatchAndReleasesItsName()
     {
         string name = UniqueName();

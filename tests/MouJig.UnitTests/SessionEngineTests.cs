@@ -515,6 +515,100 @@ public sealed class SessionEngineTests
     private static SessionEngine CreateEngine(StrategyDouble strategy, TimeProvider? timeProvider = null) =>
         new(new Dictionary<SessionMode, ISessionStrategy> { [SessionMode.KeepAwake] = strategy }, timeProvider);
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ElapsedTimeFailureCannotPreventCleanup(bool explicitStop)
+    {
+        TaskCompletionSource finishWork = Gate();
+        TaskCompletionSource cleanup = Gate();
+        FailingClock clock = new();
+        StrategyDouble strategy = new()
+        {
+            OnRun = token => finishWork.Task.WaitAsync(token),
+            OnStop = () =>
+            {
+                cleanup.TrySetResult();
+                return Task.CompletedTask;
+            }
+        };
+        SessionEngine engine = CreateEngine(strategy, clock);
+        Assert.True(await Within(engine.StartAsync(Options)));
+        clock.Fail = true;
+
+        if (explicitStop)
+        {
+            await Within(engine.StopAsync());
+        }
+        else
+        {
+            finishWork.SetResult();
+            await Within(cleanup.Task);
+            await Within(engine.StopAsync());
+        }
+
+        Assert.Equal(SessionState.Faulted, engine.Snapshot.State);
+        Assert.Same(clock.Failure, engine.Snapshot.Failure);
+        Assert.True(engine.GetStatus().CanStart);
+        Assert.Equal(1, strategy.Stops);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ExpirationAndExplicitStopShareCleanup(bool expireFirst)
+    {
+        FakeTimeProvider clock = new();
+        TimeSpan duration = TimeSpan.FromSeconds(30);
+        TaskCompletionSource runEntered = Gate();
+        TaskCompletionSource canceled = Gate();
+        TaskCompletionSource finishWork = Gate();
+        StrategyDouble strategy = new()
+        {
+            OnRun = async token =>
+            {
+                using CancellationTokenRegistration registration = token.Register(canceled.SetResult);
+                runEntered.SetResult();
+                await finishWork.Task;
+            }
+        };
+        SessionEngine engine = CreateEngine(strategy, clock);
+        Assert.True(await Within(engine.StartAsync(new SessionOptions(Options.Mode, duration))));
+        await Within(runEntered.Task);
+
+        if (expireFirst)
+        {
+            clock.Advance(duration);
+            await Within(canceled.Task);
+        }
+
+        Task stop = engine.StopAsync();
+        await Within(canceled.Task);
+        if (!expireFirst)
+        {
+            clock.Advance(duration);
+        }
+
+        Assert.Equal(SessionState.Stopping, engine.Snapshot.State);
+        Assert.Equal(expireFirst ? duration : TimeSpan.Zero, engine.Snapshot.Elapsed);
+        Assert.False(stop.IsCompleted);
+        finishWork.SetResult();
+        await Within(stop);
+
+        Assert.Equal(SessionState.Stopped, engine.Snapshot.State);
+        Assert.Equal(1, strategy.Stops);
+    }
+
+    private sealed class FailingClock : TimeProvider
+    {
+        private volatile bool _fail;
+
+        public bool Fail { set => _fail = value; }
+        public InvalidOperationException Failure { get; } = new("The timestamp is unavailable.");
+
+        public override long GetTimestamp() => _fail ? throw Failure : base.GetTimestamp();
+    }
+
     private static TaskCompletionSource Gate() => new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     private static Task Within(Task task) => task.WaitAsync(TestLimit, TestContext.Current.CancellationToken);

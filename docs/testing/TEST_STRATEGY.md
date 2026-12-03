@@ -306,6 +306,8 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 
 Disruptive, native and long-running H03 campaigns require their own execution record and the applicable owner authorization.
 
+The [roadmap](../architecture/ROADMAP.md) assigns this inventory to H03.1 through H03.5. H03.1 covers managed reliability and fault injection, source review, and temporary same-account IPC. H03.2 owns responsiveness, profiling and REV-23. H03.3 owns native, hardware and separate Windows security checks, including running Release offline. H03.4 owns the soak runs. H03.5 closes the evidence and risks. [H03.1 verification matrix](RELIABILITY_SECURITY_MATRIX.md) · [H03 risk register](H03_RISK_REGISTER.md)
+
 ## Future coverage
 
 | Test type | Scenarios and evidence | When |
