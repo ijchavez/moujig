@@ -308,6 +308,8 @@ Disruptive, native and long-running H03 campaigns require their own execution re
 
 The [roadmap](../architecture/ROADMAP.md) assigns this inventory to H03.1 through H03.5. H03.1 covers managed reliability and fault injection, source review, and temporary same-account IPC. H03.2 owns responsiveness, profiling and REV-23. H03.3 owns native, hardware and separate Windows security checks, including running Release offline. H03.4 owns the soak runs. H03.5 closes the evidence and risks. [H03.1 verification matrix](RELIABILITY_SECURITY_MATRIX.md) · [H03 risk register](H03_RISK_REGISTER.md)
 
+Run H03.3 against the isolated production Release with the authorized Windows operator. Its [execution protocol](H03_NATIVE_EXECUTION_PROTOCOL.md) defines per-block approvals, evidence and recovery. The [scenario matrix](H03_NATIVE_HARDWARE_MATRIX.md) keeps hardware and manual outcomes outside automatic CI and references the inherited evidence.
+
 H03.2 uses an external sampler and a separate managed diagnostic host. The [measurement protocol](PERFORMANCE_MEASUREMENT_PROTOCOL.md) records the method, CPU normalization and bounded authorization for native active profiling. The [performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) links the measured data. Local timing and resource observations remain outside the ordinary CI assertions.
 
 ## Future coverage

@@ -1,0 +1,129 @@
+{
+  "sourceSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "observedUtc": "2026-12-03T20:09:18.7822349+00:00",
+  "windows": {
+    "edition": "Windows 11 Home",
+    "version": "26H2",
+    "build": "26300.10075",
+    "architecture": "x64"
+  },
+  "dotnet": {
+    "sdk": "10.0.404",
+    "coreRuntime": "10.0.15",
+    "desktopRuntime": "10.0.15"
+  },
+  "hardware": {
+    "processor": "Intel(R) Core(TM) i9-14900HX",
+    "physicalCores": 24,
+    "logicalProcessors": 32,
+    "memoryBytes": 68413153280,
+    "hypervisorPresent": true
+  },
+  "context": {
+    "sessionId": 3,
+    "activeConsoleSessionId": 3,
+    "interactive": true,
+    "remote": false,
+    "administratorToken": false,
+    "integritySid": "S-1-16-8192"
+  },
+  "power": {
+    "source": "AC",
+    "batteryCount": 1,
+    "chargePercentCim": 78,
+    "chargePercentWinForms": 79,
+    "sleepStates": [
+      "S3",
+      "Hibernate",
+      "Fast Startup"
+    ],
+    "modernStandbyAvailable": false,
+    "activePlan": "Balanced",
+    "activePlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "sleepSeconds": {
+      "ac": 0,
+      "dc": 600
+    },
+    "displaySeconds": {
+      "ac": 0,
+      "dc": 180
+    },
+    "requestInventory": {
+      "status": "BLOCKED",
+      "command": "powercfg /requests",
+      "exitCode": 1,
+      "output": "No tiene los permisos necesarios para realizar esta acción."
+    }
+  },
+  "displaysObservedUtc": "2026-12-03T20:10:54.5002800+00:00",
+  "displays": [
+    {
+      "primary": false,
+      "x": -1920,
+      "y": 795,
+      "width": 1920,
+      "height": 1080,
+      "dpiX": 96,
+      "dpiY": 96
+    },
+    {
+      "primary": true,
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 1600,
+      "dpiX": 120,
+      "dpiY": 120
+    },
+    {
+      "primary": false,
+      "x": -1920,
+      "y": -285,
+      "width": 1920,
+      "height": 1080,
+      "dpiX": 96,
+      "dpiY": 96
+    }
+  ],
+  "pointer": {
+    "speed": "10",
+    "acceleration": "1",
+    "threshold1": "6",
+    "threshold2": "10"
+  },
+  "ownState": {
+    "settingsFileExists": false,
+    "startupRunValueExists": false,
+    "hotkeyEnabledByDefault": false,
+    "ownProcessCount": 0
+  },
+  "alternateEnvironment": {
+    "sandboxExecutableFound": false,
+    "hyperVHostServiceExecutableFound": false,
+    "authorizedGuestOrSecondIdentity": "unconfirmed"
+  },
+  "stoppedSmoke": {
+    "StartedUtc": "2026-12-03T20:13:39.9825107+00:00",
+    "FinishedUtc": "2026-12-03T20:14:08.3853367+00:00",
+    "Pid": 23348,
+    "SessionId": 3,
+    "StoppedLabel": true,
+    "StartButtonEnabled": true,
+    "WindowDpi": 96,
+    "ExitCode": 0,
+    "OwnResidualProcess": false,
+    "IsolatedPreferencesPresent": false,
+    "ApphostSha256": "43d67e0f00b236fe6bdc078c5bce994b3aaf729d96ae7d6e325bb89ad4b8977d",
+    "AssemblySha256": "b77bd867dbeae94c60e574a150b089535a5fd68e23a990374d983d609c071f26",
+    "PeMachine": "AMD64",
+    "CopiedFiles": 11
+  },
+  "postflight": {
+    "observedUtc": "2026-12-03T20:15:04.4409235+00:00",
+    "ownProcessCount": 0,
+    "settingsFileExists": false,
+    "startupRunValueExists": false,
+    "powerPolicyMatched": true,
+    "pointerSettingsMatched": true
+  }
+}

@@ -51,6 +51,8 @@ Each scenario supplied 96 valid rows across three fresh diagnostic processes. Th
 
 The post-Stop snapshot includes restored controls and first-use runtime or UI work. It therefore captures a different presentation state from hidden Running. Source review and the short follow-up distinguish resource ownership from process memory caching. The owner deferred Running measurements of the real engines in the production Release.
 
+The four native Running configurations are recorded separately in the [H03.3 hardware matrix](H03_NATIVE_HARDWARE_MATRIX.md). Block A staged the x64 Release of PR #13's merge. All four Running measurements await authorization. Keep Awake also needs a separate power-request reader for cleanup evidence.
+
 ## Managed lifecycle and responsiveness
 
 | Workload | Observed result |

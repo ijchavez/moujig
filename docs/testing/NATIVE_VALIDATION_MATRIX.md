@@ -4,6 +4,8 @@
 
 Use the [essential runs for owner authorization](TEST_STRATEGY.md#essential-runs-for-owner-authorization) for the exact commands, maximum duration, effects, and cancellation steps. The automated suite and the host build provide managed evidence. All matrix statuses below refer to observations from the real Windows adapters.
 
+The [H03.3 hardware matrix](H03_NATIVE_HARDWARE_MATRIX.md) tracks new observations and prerequisites for KA-09, KA-10, MJ-06, MJ-07 and the separate automatic sleep controls.
+
 ## Keep Awake
 
 | ID | Coverage | Scenario and required evidence | Status |
