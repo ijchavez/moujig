@@ -14,6 +14,7 @@ public partial class MainForm : Form
     private ReadOnlyOption[] _options = [];
     private ReadOnlyOption? _displayOption;
     private bool? _configurationEditable;
+    private bool? _elapsedVisible;
     private SessionState _state;
     private SessionCommand? _displayedCommand;
     private Bitmap? _actionImage;
@@ -483,7 +484,14 @@ public partial class MainForm : Form
             }
         }
 
-        ElapsedTimeLabel.Visible = display.Elapsed is not null;
+        // The control's effective visibility also depends on the main window.
+        bool showElapsed = display.Elapsed is not null;
+        if (_elapsedVisible != showElapsed)
+        {
+            ElapsedTimeLabel.Visible = showElapsed;
+            _elapsedVisible = showElapsed;
+        }
+
         if (display.Elapsed is { } elapsed && ElapsedTimeLabel.Text != elapsed)
         {
             ElapsedTimeLabel.Text = elapsed;

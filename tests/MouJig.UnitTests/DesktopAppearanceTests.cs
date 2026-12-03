@@ -2,8 +2,11 @@ using System.Drawing;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
+using Microsoft.Extensions.Time.Testing;
+using MouJig.Application;
 using MouJig.Core;
 using MouJig.Desktop;
+using MouJig.Infrastructure.Windows;
 using Xunit;
 using Appearance = MouJig.Desktop.Appearance;
 
@@ -179,6 +182,51 @@ public sealed class DesktopAppearanceTests
     }
 
     [Fact]
+    public void HiddenRunningRefreshUpdatesElapsedTextWithoutRepeatedVisibilityChanges()
+    {
+        OnSta(() =>
+        {
+            FakeTimeProvider clock = new();
+            SessionEngine engine = new(new Dictionary<SessionMode, ISessionStrategy>(), clock);
+            DesktopSession session = new(engine, _ => new WaitingStrategy(), _ => new WaitingStrategy());
+            string path = Path.Combine(Path.GetTempPath(), $"MouJig-Test-{Guid.NewGuid():N}", "settings.json");
+            PreferencesCoordinator preferences = new(new PreferencesStore(path),
+                new LoadedPreferences(Preferences.Default, SettingsFileState.Missing, null, null),
+                new StartupRegistration(@"C:\MouJig.exe", () => new StartupRegistration.Entry(null),
+                    (_, _) => Assert.Fail("Unexpected registry write.")));
+            using MainForm main = new(session, preferences);
+            Label elapsed = Assert.IsType<Label>(Assert.Single(main.Controls.Find("ElapsedTimeLabel", true)));
+            _ = main.Handle;
+            _ = elapsed.Handle;
+            Assert.False(main.Visible);
+            Assert.True(engine.StartAsync(SessionSettings.Default.CreateSessionOptions(), new WaitingStrategy())
+                .WaitAsync(TimeSpan.FromSeconds(5))
+                .GetAwaiter().GetResult());
+
+            try
+            {
+                main.RenderSession();
+                int visibilityChanges = 0;
+                elapsed.VisibleChanged += (_, _) => visibilityChanges++;
+
+                clock.Advance(TimeSpan.FromSeconds(1));
+                main.RenderSession();
+                clock.Advance(TimeSpan.FromSeconds(1));
+                main.RenderSession();
+
+                Assert.Equal("00:00:02", elapsed.Text);
+                Assert.Equal("Elapsed time: 00:00:02", elapsed.AccessibleName);
+                Assert.False(elapsed.Visible);
+                Assert.Equal(0, visibilityChanges);
+            }
+            finally
+            {
+                engine.StopAsync().WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
+            }
+        });
+    }
+
+    [Fact]
     public void EmbeddedIconsAreCompleteAndIndependentlyOwned()
     {
         string[] icons = ["app-obsidian", .. from palette in new[] { "dark", "light" }
@@ -197,6 +245,16 @@ public sealed class DesktopAppearanceTests
     }
 
     private static int Rgb(Color color) => color.ToArgb() & 0xFFFFFF;
+
+    private sealed class WaitingStrategy : ISessionStrategy
+    {
+        public Task StartAsync(SessionOptions options, CancellationToken cancellationToken) => Task.CompletedTask;
+
+        public Task RunAsync(CancellationToken cancellationToken) =>
+            Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+
+        public Task StopAsync() => Task.CompletedTask;
+    }
 
     private static void AssertContrast(Color a, Color b, double target)
     {

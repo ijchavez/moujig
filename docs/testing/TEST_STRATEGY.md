@@ -295,8 +295,8 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 
 | Review | Evidence to collect in H03 |
 | --- | --- |
-| REV-21 | UI responsiveness and update behavior under controlled idle, running and transition conditions. |
-| REV-23 | Reproduce the intermittent executable lock and record the holding process or handle, build path and normal close behavior. |
+| REV-21 | H03.2 measured the presentation callback and UI dispatch in Stopped, managed Running and controlled transitions. [Performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) |
+| REV-23 | H03.2 observed successful default builds and reproduced the error signature with a known holder on a disposable copy. The original intermittent lock remains open. [Investigation](PERFORMANCE_RESOURCE_MATRIX.md#rev-23--original-incident-not-reproduced) |
 | REV-24 | Measure physical cursor displacement after a tray-initiated session under an eligible interval. [Prior tray result](../delivery/mj-h02-2/DELIVERY_REPORT.md#rev-24--physical-cursor-displacement-during-tray-initiated-session-not-confirmed) |
 | KA-09 and KA-10 | Observe battery and AC behavior, then lock, Sleep and shutdown. Independently verify the effect of Keep Awake on automatic system suspension with controlled Windows power settings. |
 | MJ-06 and MJ-07 | Exercise multimonitor topology, mixed DPI and pointer configuration in motion tests. [Native matrix](NATIVE_VALIDATION_MATRIX.md) |
@@ -307,6 +307,8 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 Disruptive, native and long-running H03 campaigns require their own execution record and the applicable owner authorization.
 
 The [roadmap](../architecture/ROADMAP.md) assigns this inventory to H03.1 through H03.5. H03.1 covers managed reliability and fault injection, source review, and temporary same-account IPC. H03.2 owns responsiveness, profiling and REV-23. H03.3 owns native, hardware and separate Windows security checks, including running Release offline. H03.4 owns the soak runs. H03.5 closes the evidence and risks. [H03.1 verification matrix](RELIABILITY_SECURITY_MATRIX.md) · [H03 risk register](H03_RISK_REGISTER.md)
+
+H03.2 uses an external sampler and a separate managed diagnostic host. The [measurement protocol](PERFORMANCE_MEASUREMENT_PROTOCOL.md) records the method, CPU normalization and bounded authorization for native active profiling. The [performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) links the measured data. Local timing and resource observations remain outside the ordinary CI assertions.
 
 ## Future coverage
 
