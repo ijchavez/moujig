@@ -1,0 +1,5 @@
+{"event":"minimize-cue","utc":"2026-12-04T13:57:02.8772354+00:00","tick":2641240255514,"data":{"origin":"owner","state":"Stopped"}}
+{"event":"start-cue","utc":"2026-12-04T13:57:03.7893180+00:00","tick":2641249377600,"data":{"origin":"owner / Explorer notification-area menu","visible":false,"state":"Stopped"}}
+{"event":"stop-cue","utc":"2026-12-04T13:57:10.9938899+00:00","tick":2641321423421,"data":{"origin":"owner","windowVisible":false,"power":{"utc":"2026-12-04T10:57:10.8269639-03:00","completedUtc":"2026-12-04T10:57:10.8522494-03:00","startTick":2641319763504,"endTick":2641320009928,"observerPid":9488,"session":4,"exitCode":0,"parsed":true,"requests":[{"category":"SYSTEM","expectedReason":true}]}}}
+{"event":"post-stop-observation","utc":"2026-12-04T13:57:16.0582857+00:00","tick":2641372067362,"data":{"durationSeconds":31.5,"pid":25624}}
+{"event":"exit-cue","utc":"2026-12-04T13:57:47.6085195+00:00","tick":2641687569708,"data":{"origin":"owner","pid":25624,"afterSeconds":31.5475551}}
