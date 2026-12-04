@@ -1,0 +1,6 @@
+{"event":"source","data":{"previous":"","current":"Online"},"tick":2699849939298,"utc":"2026-12-04T15:34:43.8458099+00:00"}
+{"event":"start-cue","data":{"pid":4268,"origin":"owner / main window","phase":"AC","source":"Online"},"tick":2699914174110,"utc":"2026-12-04T15:34:50.2689639+00:00"}
+{"event":"stop-cue","data":{"pid":4268,"phase":"AC","origin":"owner / main window"},"tick":2700246651593,"utc":"2026-12-04T15:35:23.5167190+00:00"}
+{"event":"post-stop-observation","data":{"phase":"AC","pid":4268},"tick":2700401481149,"utc":"2026-12-04T15:35:38.9996663+00:00"}
+{"event":"exit-cue","data":{"pid":4268,"phase":"AC","origin":"owner / main window"},"tick":2700716150277,"utc":"2026-12-04T15:36:10.4665805+00:00"}
+{"event":"cleanup-cue","data":{"reason":"Manual Exit not confirmed","pid":4268,"phase":"AC"},"tick":2700936939456,"utc":"2026-12-04T15:36:32.5454965+00:00"}

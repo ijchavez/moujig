@@ -1,6 +1,34 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
-**Estado al 3 de diciembre de 2026** `BLOCK_B_EXECUTED_NATIVE_EVIDENCE_INCOMPLETE`. Se consumieron los 12 arranques autorizados. PERF-05 pasó. PERF-03, PERF-04, PERF-06 y REV-24 quedaron inconclusos. Los 12 procesos salieron con código 0 y la verificación final confirmó cero procesos y ninguna solicitud de energía propia. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Datos y registros de Bloque B](data/BLOCK_B_EVIDENCE.md)
+**Estado al 4 de diciembre de 2026** `KA_09_INCONCLUSIVE`. El dueño aprobó B.2 como requisito para continuar la validación nativa. KA-09 pasó en AC y quedó inconcluso en batería. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Evidencia de KA-09](data/BLOCK_C_KA09_EVIDENCE.md)
+
+## Bloque B.2 · Cierre funcional aprobado
+
+El dueño aprobó técnicamente el `PASS` funcional publicado en `d353573ed38a08f4bd998f13953fca60fb299878` tras verificar por su cuenta los datos crudos y ambas CI. El Release aislado adquirió `SYSTEM` en Running y `DISPLAY` propio estuvo ausente durante toda la observación. Después del Stop manual, las 493 muestras mostraron Stopped y las 42 consultas posteriores registraron cero solicitudes propias mientras el mismo PID 25624 seguía vivo durante 31,548 s. El dueño ejecutó Exit manualmente, con código de salida 0 y sin terminaciones forzadas. La primera consulta tras la salida también registró cero solicitudes propias. [Informe de B.2](data/BLOCK_B2_EVIDENCE.md) · [Resumen verificable](data/block-b2/verification.json)
+
+REL-02a queda mitigado por evidencia funcional y continúa bajo seguimiento de recurrencia en las próximas corridas autorizadas de Keep Awake. PERF-06-2 conserva su `FAIL` histórico con causa sin confirmar. PERF-06 sigue `INCONCLUSIVE` y conserva una corrida de perfilado válida de las tres previstas. [Registro de riesgos](../../testing/H03_RISK_REGISTER.md) · [Matriz de rendimiento](../../testing/PERFORMANCE_RESOURCE_MATRIX.md)
+
+## Replanificación y Bloque C
+
+La aprobación de B.2 sustituye el requisito anterior de dos corridas PERF-06 válidas de B.1. H03.4 recibe dos repeticiones válidas por escenario para PERF-03, PERF-04 y PERF-06 en una campaña corta propia, separada de los soak tests de 8 y 24 horas. H03.2c sigue abierto hasta completar o revisar explícitamente las seis repeticiones. La única activación de B.2 constituye la evidencia funcional aprobada. El trabajo del controlador de perfilado queda diferido a la campaña de H03.4. [Hoja de ruta](../../architecture/ROADMAP.md) · [Protocolo](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#b2-functional-closure-and-remaining-profiling)
+
+1. **KA-09 primero.** El dueño autorizó una corrida de Keep Awake en AC y otra en batería, con la retención de pantalla apagada y el mismo plan y temporizadores de Windows. El presupuesto fue de 12 min totales, hasta 30 s activos por corrida y 60 s activos acumulados, con Stop manual a más tardar a los 20 s. También autorizó el lector elevado de solo lectura y realizó la desconexión y reconexión del cargador. Las dos activaciones se consumieron. [Procedimiento y presupuesto](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-09--ac-and-battery) · [Resultado](data/BLOCK_C_KA09_EVIDENCE.md)
+2. **KA-IDLE.** En AC, observar suspensión S3 en Stopped, permanencia en Running con `SYSTEM` y vuelta a suspensión después de Stop. Proponer un temporizador AC temporal de 120 s y hasta 180 s de observación por control. La activación, el cambio de temporizador, la suspensión automática y hasta dos reanudaciones manuales requieren autorización aparte. Registrar y verificar la restauración del valor original. [Procedimiento KA-IDLE](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-idle--automatic-s3-sleep)
+3. **MJ-06, MJ-07 y REV-24.** Agrupar una sesión desde la bandeja en la topología y configuración del puntero actuales. Usar el mismo registro pasivo de coordenadas físicas para la procedencia del comando, interiores, límites y comparación a 96 y 120 DPI. Requiere autorización propia para una activación de Mouse Jiggler. Confinamiento y cambios de topología, DPI o puntero llevan autorización y restauración específicas. [Procedimiento físico](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#mj-06-mj-07-and-rev-24--physical-mouse-jiggler)
+
+El freeze R1.1 sigue vigente y la revisión continúa en la Draft PR #14. KA-IDLE, las pruebas físicas de Mouse Jiggler, los bloques D y E y los soak tests quedan pendientes. [Draft PR #14](https://github.com/ijchavez/moujig/pull/14)
+
+## Bloque C · Resultado de KA-09
+
+**AC PASS.** Como usuario estándar y con Keep display on apagado, MouJig adquirió `SYSTEM` en Running con `DISPLAY` ausente. El Stop manual quedó confirmado en 15,899 s activos conservadores. El mismo PID permaneció vivo en Stopped durante 31,525 s, con 487 muestras de estado y 41 consultas sin solicitudes propias. El dueño confirmó Exit manual con código 0. El observador agotó una espera auxiliar de Exit justo antes del cierre. Al reabrir el lector se confirmó cero solicitudes propias después de Exit y antes de desconectar AC. La revisión conservó el reloj y el cargo activo originales. [Evidencia AC](data/BLOCK_C_KA09_EVIDENCE.md#ac-close-review)
+
+**Batería INCONCLUSIVE.** Windows confirmó batería y el lector confirmó ausencia de solicitudes propias antes del arranque. Start ocurrió antes del aviso del observador. Durante Running se observó `SYSTEM` con `DISPLAY` ausente. El dueño confirmó que cerró con X y eligió Stop and Exit. Se observó Stopping, código de salida 0 y cero solicitudes propias después de Exit. Quedaron sin verificar el Stop manual separado y la liberación en Stopped con el mismo PID vivo. La corrida consumió 13,588 s activos conservadores y agotó la activación autorizada para batería. [Evidencia de batería](data/BLOCK_C_KA09_EVIDENCE.md#battery-and-restoration)
+
+**Cierre del host.** La campaña duró 262,359 s y acumuló 29,488 s activos conservadores. Quedaron confirmados AC, el plan Equilibrado, los cuatro temporizadores originales y cero solicitudes propias. Ambos procesos salieron normalmente y el lector terminó. REL-02a conserva el seguimiento de recurrencia. KA-IDLE queda pendiente como comprobación de suspensión automática. [Resumen verificable](data/block-c-ka09/verification.json)
+
+## Verificación local del cierre funcional
+
+Con el SDK 10.0.404, el restore y el build Release pasaron con salidas aisladas. El build registró cero errores y cero advertencias. Las 183 pruebas pasaron en la consola estándar de Windows, con cero fallos y cero omisiones. El validador TRX y la comparación exacta de los 183 nombres con H03.2 pasaron, al igual que la verificación de formato. En el entorno restringido, ocho pruebas de IPC fallaron y el verificador de formato no pudo conectarse a su canalización local. La repetición en consola estándar resolvió ambos fallos. La validación local corresponde a este cambio documental. La aprobación de CI y la evidencia física corresponden al SHA de B.2 citado arriba.
 
 ## Baseline y CI posmerge
 
@@ -47,6 +75,8 @@ Se ejecutó una sola copia Release con `LOCALAPPDATA` vacío y limitado al proce
 
 ## Autorización y ejecución de Bloque B
 
+En el Bloque B original se consumieron los 12 arranques autorizados. PERF-05 pasó. PERF-03, PERF-04, PERF-06 y REV-24 quedaron inconclusos. Los 12 procesos salieron con código 0 y la verificación final confirmó cero procesos y cero solicitudes propias. [Datos y registros de Bloque B](data/BLOCK_B_EVIDENCE.md)
+
 El dueño aprobó el Bloque A sobre `c8e3f02e27e9114866fc8c3b482f2fec739bdf92` y autorizó 12 arranques en Bloque B, la observación física pasiva y un lector separado de `powercfg /requests` con elevación. Habilitó la terminación de emergencia sólo para el PID aislado tras verificar identidad, ruta y sesión, con interrupción de campaña si llegara a usarse. Se reutilizó la copia Release de Bloque A, con un LocalAppData por proceso. Mouse Jiggler usó 30 s y 2 px nominales. Keep Awake usó retención de pantalla apagada. Todos los procesos MouJig se ejecutaron con token estándar, en la sesión física 3 y a 120 DPI.
 
 El ensayo del cutoff terminó un proceso desechable verificado a los 3,045 s en la modalidad acelerada, independientemente del recolector. El ensayo del Release en Stopped verificó visibilidad y salida ordinaria. En la campaña real se confirmó Running antes del calentamiento de 10 s y el muestreo previsto de 65 s. El respaldo local inició su último Stop a los 79,042 s. El mayor tiempo activo conservador fue 86,466 s, incluyendo el tiempo hasta la salida cuando no se observó Stopped. El acumulado conservador fue 811,391 s y la campaña duró 1.050,026 s, incluida la pausa para retomar las diez corridas restantes tras el primer intento. No hubo terminación forzada de MouJig. [Perfilado, cancelación y evidencia](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#b-production-profiling-and-rev-24) · [Relojes y autorización medida](data/block-b/campaign.json)
@@ -85,9 +115,9 @@ Los percentiles 95 de carga del host estuvieron entre 10,86% y 14,57% en los cua
 
 Restore y build Release completados, con 0 errores y 0 advertencias de compilación. Pasaron 183 pruebas, con 0 fallidas y 0 omitidas, el validador TRX y la comparación exacta de nombres. También pasaron formato, cero paquetes NuGet productivos, las 19 importaciones, los 11 ICO, el SHA-256 del Brand Kit, enlaces y diff. El build de verificación usó otro directorio de artefactos. El Release perfilado siguió siendo la copia verificada al inicio.
 
-## Autorizaciones y riesgos restantes
+## Autorizaciones y riesgos al cierre del Bloque B original
 
-Para cerrar H03.2c faltaban seis corridas válidas al terminar el Bloque B. El dueño autorizó el Bloque B.1 con hasta dos intentos PERF-06, dos PERF-03 y dos PERF-04, uno de ellos con REV-24. La ejecución de Mouse Jiggler queda condicionada a dos resultados PERF-06 válidos. Los bloques C, D y E conservan sus aprobaciones propias. El protocolo propone 120 s de suspensión automática AC para KA-IDLE y una ventana de observación de 180 s. STARTUP requiere un entorno Windows autorizado con LocalAppData propio del inicio de sesión real.
+Para cerrar H03.2c faltaban seis corridas válidas al terminar el Bloque B. El dueño autorizó el Bloque B.1 con hasta dos intentos PERF-06, dos PERF-03 y dos PERF-04, uno de ellos con REV-24. La autorización de entonces condicionaba la ejecución de Mouse Jiggler a dos resultados PERF-06 válidos. STARTUP requiere un entorno Windows autorizado con LocalAppData propio del inicio de sesión real.
 
 REV-23 sigue `NOT_REPRODUCED`, con causa original desconocida. H03.2c sigue abierto y las mediciones administradas de H03.2 conservan su alcance. También siguen abiertos el seguimiento de GDI, la aspiración de memoria RNF-02 y las limitaciones de cancelación cooperativa, muestreo no atómico y políticas de Windows. El diff del preflight se limita a documentación y evidencia. El freeze R1.1 y el alcance de 1.0 siguen vigentes. [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)
 
@@ -99,7 +129,7 @@ En el procedimiento corregido, el operador acciona Start y Stop. El watchdog obs
 
 La verificación local del Bloque B.1 usó SDK 10.0.404. Pasaron restore, build Release sin advertencias ni errores, las 183 pruebas sin fallos ni omisiones, el validador TRX y la comparación de los 183 nombres con Bloque B. El control de formato terminó sin cambios. Las mediciones físicas y CI se registran por separado.
 
-Al cierre de la preparación, la sesión estándar devolvió acceso denegado a `powercfg /requests` y el lector separado seguía pendiente del aviso de Windows UAC. Quedaron cero activaciones nativas adicionales registradas y las dos verificaciones reforzadas de PERF-06 pendientes. El estado general sigue `BLOCK_B_EXECUTED_NATIVE_EVIDENCE_INCOMPLETE`.
+Al cierre de la preparación, la sesión estándar devolvió acceso denegado a `powercfg /requests` y el lector separado seguía pendiente del aviso de Windows UAC. Quedaron cero activaciones nativas adicionales registradas y las dos verificaciones reforzadas de PERF-06 pendientes. En ese momento el estado general era `BLOCK_B_EXECUTED_NATIVE_EVIDENCE_INCOMPLETE`.
 
 ## Reanudación del Bloque B.1 · 4 de diciembre de 2026
 
