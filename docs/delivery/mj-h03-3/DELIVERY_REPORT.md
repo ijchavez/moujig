@@ -1,6 +1,6 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
-**Estado al 4 de diciembre de 2026** `KA_09_INCONCLUSIVE`. El dueño aprobó B.2 como requisito para continuar la validación nativa. KA-09 pasó en AC, la primera corrida en batería quedó inconclusa y la recuperación quedó bloqueada antes de la activación. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Evidencia de KA-09](data/BLOCK_C_KA09_EVIDENCE.md) · [Preflight de recuperación](data/BLOCK_C_KA09_BATTERY_RECOVERY.md)
+**Estado al 4 de diciembre de 2026** `KA_09_PASS`. El dueño aprobó B.2 como requisito para continuar la validación nativa. El PASS original en AC y el PASS de recuperación en batería cierran KA-09 en el host S3 evaluado. La primera corrida en batería conserva su resultado inconcluso. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Recuperación en batería](data/BLOCK_C_KA09_BATTERY_PASS.md)
 
 ## Bloque B.2 · Cierre funcional aprobado
 
@@ -31,6 +31,14 @@ El freeze R1.1 sigue vigente y la revisión continúa en la Draft PR #14. KA-IDL
 **BLOCKED.** El dueño aprobó la evidencia de `ea950fb81ca5b6959ba0305a016efad6d452a776` y autorizó una activación adicional exclusivamente en batería. Se cotejaron los 11 hashes del Release y se preparó el perfil aislado con Keep Awake y retención de pantalla apagada. El lector elevado quedó pendiente del aviso de Windows hasta que ya faltaba tiempo para completar la observación. Windows informó que se canceló el arranque del lector. MouJig permaneció cerrado y el cargador siguió conectado. La activación autorizada quedó sin consumir.
 
 El cierre a los 292,422 s confirmó AC, 78% de batería, el plan Equilibrado, los cuatro temporizadores originales y ningún proceso MouJig ni aviso UAC. El inventario de solicitudes de energía quedó sin lectura porque el lector no arrancó. KA-09 conserva el PASS de AC y el `INCONCLUSIVE` histórico de batería. [Preflight y resultados](data/BLOCK_C_KA09_BATTERY_RECOVERY.md)
+
+## Bloque C · Resultado de la recuperación en batería
+
+**PASS funcional.** El dueño retomó la única activación disponible. El lector elevado de solo lectura confirmó cero solicitudes propias antes de habilitar Start. Windows confirmó batería al 78% y el plan original. MouJig arrancó como usuario estándar con retención de pantalla apagada. Se registraron 23 consultas con `SYSTEM` en Running y ausencia de `DISPLAY` durante la corrida.
+
+El Stop manual independiente quedó confirmado en **17,599 s activos conservadores**. Las **1.035 muestras** mostraron Stopped y las **94 consultas** registraron cero solicitudes propias mientras el mismo PID permanecía vivo durante **71,965 s**. Exit manual devolvió código 0 y la primera consulta posterior, a los 0,559 s, también quedó limpia. La campaña duró **249,900 s**. Se confirmó AC, los cuatro temporizadores y el plan originales, cero solicitudes propias y ausencia de procesos residuales. [Evidencia de recuperación](data/BLOCK_C_KA09_BATTERY_PASS.md)
+
+KA-09 queda cerrado para el host S3 evaluado junto con el PASS original en AC. Se conserva el `INCONCLUSIVE` de la primera corrida en batería. REL-02a sigue mitigado con seguimiento de recurrencia. KA-IDLE sigue pendiente para comprobar la suspensión automática. [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)
 
 ## Verificación local del cierre funcional
 
