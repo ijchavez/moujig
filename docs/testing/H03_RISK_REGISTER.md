@@ -25,4 +25,4 @@ H03.1 distinguishes confirmed defects, potential risks and documented limits. Se
 
 H03.1 identified no confirmed Critical or High findings. The open items above retain their stated evidence limits and owners by milestone. [Roadmap](../architecture/ROADMAP.md)
 
-KA-09 recurrence monitoring for REL-02a found zero own requests throughout the valid AC post-Stop window. The battery process released its requests by the first post-exit observation after coordinated close. Same-live-PID release on battery remains inconclusive. [KA-09 evidence](../delivery/mj-h03-3/data/BLOCK_C_KA09_EVIDENCE.md)
+KA-09 recurrence monitoring for REL-02a found zero own requests throughout the valid AC post-Stop window. The original battery process released its requests by the first post-exit observation after coordinated close. Same-live-PID release on battery remains inconclusive. The authorized recovery stopped at preflight while awaiting the diagnostic reader and provided no new Keep Awake lifecycle evidence. [KA-09 evidence](../delivery/mj-h03-3/data/BLOCK_C_KA09_EVIDENCE.md) · [Recovery preflight](../delivery/mj-h03-3/data/BLOCK_C_KA09_BATTERY_RECOVERY.md)
