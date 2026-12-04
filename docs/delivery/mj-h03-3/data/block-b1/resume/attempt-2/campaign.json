@@ -1,0 +1,33 @@
+{
+  "startedTick": 2623608779822,
+  "endTick": 2625930779243,
+  "frequency": 10000000,
+  "activeSeconds": 95.9385138,
+  "priorActiveSeconds": 87.5915373,
+  "error": "at <ScriptBlock>, <repository>\\tools\\native-evidence\\Invoke-BlockB1.ps1: line 310\r\nat <ScriptBlock>, <No file>: line 7\nPERF-06-B1-2 failed. Unexpected window visibility after Start Forced termination ",
+  "trials": [
+    {
+      "name": "PERF-06-B1-2",
+      "pid": 12520,
+      "result": "FAIL",
+      "activeSeconds": 8.3469765,
+      "startTick": 2625847419675,
+      "error": "Unexpected window visibility after Start",
+      "armedTick": 2625801237939,
+      "activeIntervals": [
+        {
+          "ending": "Stopped",
+          "startTick": 2625833464499,
+          "endTick": 2625835169851
+        },
+        {
+          "ending": "Process exit",
+          "startTick": 2625847419675,
+          "endTick": 2625929184088
+        }
+      ],
+      "cleanup": "Forced termination",
+      "exitCode": -1
+    }
+  ]
+}

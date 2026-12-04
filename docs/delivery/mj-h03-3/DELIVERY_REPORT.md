@@ -100,3 +100,16 @@ En el procedimiento corregido, el operador acciona Start y Stop. El watchdog obs
 La verificación local del Bloque B.1 usó SDK 10.0.404. Pasaron restore, build Release sin advertencias ni errores, las 183 pruebas sin fallos ni omisiones, el validador TRX y la comparación de los 183 nombres con Bloque B. El control de formato terminó sin cambios. Las mediciones físicas y CI se registran por separado.
 
 Al cierre de la preparación, la sesión estándar devolvió acceso denegado a `powercfg /requests` y el lector separado seguía pendiente del aviso de Windows UAC. Quedaron cero activaciones nativas adicionales registradas y las dos verificaciones reforzadas de PERF-06 pendientes. El estado general sigue `BLOCK_B_EXECUTED_NATIVE_EVIDENCE_INCOMPLETE`.
+
+## Reanudación del Bloque B.1 · 4 de diciembre de 2026
+
+Se corrigió el presupuesto para contabilizar cada activación, incluso si falla el muestreo o el cierre. Pasaron nueve casos de un fixture sin motores. Se comprobaron los 11 hashes del Release, un LocalAppData por intento y la ausencia de procesos o avisos UAC de la preparación previa. Las dos consolas diagnósticas obtuvieron un baseline limpio después de la autorización manual. Cada controlador y cada instancia de MouJig se iniciaron con un token estándar.
+
+| Intento | Resultado | Observación |
+| --- | --- | --- |
+| PERF-06-B1-1 | `FAIL` | SYSTEM presente en Running y DISPLAY ausente. La ventana pasó a visible a los 20,93 s. La salida de emergencia forzada interrumpió la observación. Se contabilizaron 87,592 s activos y se conservaron las 67 muestras. |
+| PERF-06-B1-2 | `FAIL` | La ventana ya era visible al confirmar Running. El controlador pidió Close antes de avisar al operador que pulsara Stop. Hubo corte forzado y la primera lectura posterior a la salida confirmó ausencia de solicitudes propias. Se contabilizaron 8,347 s activos. |
+
+El dueño pidió repetir el primer ensayo y el segundo conservó el presupuesto y el reloj iniciales. El acumulado fue de 95,939 s activos en 232,200 s de campaña. La inspección posterior confirmó cero procesos de prueba y cero avisos UAC. Las dos verificaciones reforzadas no alcanzaron 30 segundos en Stopped con el mismo PID vivo. PERF-03, PERF-04 y REV-24 quedaron sin ejecutar. La causa histórica de PERF-06-2 sigue abierta. [Trazas y resultados](data/BLOCK_B1_EVIDENCE.md#december-4-resumption)
+
+Después del segundo ensayo, se corrigió el cierre temprano reportado por el operador. Una visibilidad incompatible invalida la medición y genera un aviso de Stop. Tras Stopped, se completa la observación antes de pedir Exit. El nuevo flujo quedó revisado estáticamente y pendiente de confirmación nativa. La verificación local pasó con SDK 10.0.404, build Release sin errores ni advertencias, 183 pruebas y los mismos 183 nombres del TRX de Bloque B, formato y diff.

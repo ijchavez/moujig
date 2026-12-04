@@ -1,10 +1,12 @@
 param(
     [Parameter(Mandatory)][string] $Executable,
     [Parameter(Mandatory)][string] $OutputDirectory,
-    [switch] $StoppedSmoke
+    [switch] $StoppedSmoke,
+    [string] $ResumeFrom
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'Get-ActiveBudget.ps1')
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $out = (Resolve-Path -LiteralPath $OutputDirectory).Path
@@ -28,7 +30,9 @@ if (Test-Path -LiteralPath (Join-Path $out 'campaign.json')) { throw 'Use a fres
 if (-not $StoppedSmoke) {
     $powerReady = Get-Content -Raw (Join-Path $out 'power-ready.json') | ConvertFrom-Json
     if (-not $powerReady.parsed -or $powerReady.exitCode -ne 0 -or $powerReady.session -ne $session -or
-        (Test-Path -LiteralPath (Join-Path $out 'power-finished'))) { throw 'The separate diagnostics reader is unavailable' }
+        $powerReady.requests.Count -ne 0 -or (Test-Path -LiteralPath (Join-Path $out 'power-finished'))) {
+        throw 'The separate diagnostics reader did not supply a successful own-request-free baseline'
+    }
 }
 
 $panel = [Windows.Forms.Form]::new()
@@ -87,20 +91,31 @@ function Wait-Operator([string] $message, [double] $seconds) {
 }
 
 $trials = if ($StoppedSmoke) { @('Stopped-smoke') } else { @('PERF-06-B1-1', 'PERF-06-B1-2', 'PERF-03-B1-1', 'PERF-03-B1-2', 'PERF-04-B1-1', 'PERF-04-B1-2') }
-$totalActive = 0.0
+$prior = $null
+if ($ResumeFrom) {
+    $prior = Get-Content -Raw -LiteralPath $ResumeFrom | ConvertFrom-Json
+    if ($StoppedSmoke -or $prior.frequency -ne $hz -or $prior.startedTick -le 0 -or $prior.endTick -gt (Tick) -or
+        $prior.trials.Count -ne 1 -or $prior.trials[0].name -ne 'PERF-06-B1-1' -or
+        $prior.trials[0].result -ne 'FAIL' -or $prior.activeSeconds -ne $prior.trials[0].activeSeconds) {
+        throw 'Resume only the remaining PERF-06 attempt from the interrupted first-trial campaign record'
+    }
+    $trials = @('PERF-06-B1-2')
+}
+$priorActive = if ($prior) { [double]$prior.activeSeconds } else { 0.0 }
+$totalActive = $priorActive
 $results = [Collections.Generic.List[object]]::new()
 $campaignError = $null
 $start = 0L
 try {
     $panel.Show()
     if (-not $StoppedSmoke) { Wait-Operator 'Pulsa Ready para comenzar. Solo vos vas a pulsar Start y Stop. Cuando indiquemos Stop, verificá que el menú diga Stop session y pulsalo una sola vez.' 120 }
-    $start = Tick
+    $start = if ($prior) { [long]$prior.startedTick } else { Tick }
     $campaignDeadline = $start + 900 * $hz
     foreach ($name in $trials) {
         if ($name -eq 'PERF-03-B1-1' -and @($results | Where-Object { $_.name -like 'PERF-06-*' -and $_.result -eq 'PASS' }).Count -ne 2) {
             throw 'Two valid PERF-06 results are required before any Mouse Jiggler activation'
         }
-        if ($script:canceled -or ((Tick) + 124 * $hz) -gt $campaignDeadline -or $totalActive + 90 -gt 540) { throw 'Campaign budget or operator cancellation' }
+        if ($script:canceled -or ((Tick) + 137 * $hz) -gt $campaignDeadline -or $totalActive + 90 -gt 540) { throw 'Campaign budget or operator cancellation' }
         if (Get-Process MouJig -ErrorAction SilentlyContinue) { throw 'A conflicting MouJig process exists' }
         $keepAwake = $name -notmatch '^PERF-0[34]'
         $hidden = $name -match '^PERF-0[46]'
@@ -117,6 +132,8 @@ try {
         $watch = $collector = $null
         $window = 0
         $fail = $false
+        $armedTick = 0L
+        $stopped = $null
         $script:post = @()
         try {
             Tell "$name | Preparando Release aislado. Esperá la indicación de Start."
@@ -141,7 +158,7 @@ try {
                 name = $name; pid = $target.Id; creationTicks = $target.StartTime.ToUniversalTime().Ticks; session = $session
                 window = $window.ToInt64(); button = $button.ToInt64(); status = $status.ToInt64(); options = $observedOptions
                 exe = $exe; launchedTick = $launchTick; campaignDeadline = $campaignDeadline; rev24 = $rev24
-                visibility = $(if ($hidden) { 'Hidden' } else { 'Visible' }); startSource = $source; stopSource = $source
+                visibility = $(if ($hidden) { 'Hidden' } else { 'Visible' }); startSource = $source
                 fixtureHwnd = $panel.Handle.ToInt64(); dpi = [MouJig.Diagnostics.WindowMetrics]::GetDpiForWindow($window)
                 releaseSha = '178ae4428d2c3b97acd8d1e16073bcda7491a80e'; mode = $mode
                 preferencesSha256 = (Get-FileHash -LiteralPath (Join-Path $prefs 'settings.json')).Hash
@@ -171,25 +188,30 @@ try {
                 throw 'Missing or contaminated power baseline before Start'
             }
             if ([MouJig.Diagnostics.WindowMetrics]::IsWindowVisible($window) -eq $hidden -or $watch.HasExited) { throw 'Visibility or watchdog failed before Start' }
-            New-Item -ItemType File -Path (Join-Path $dir 'armed') | Out-Null
+            $armedTick = Tick
+            $armedTick | Set-Content -LiteralPath (Join-Path $dir 'armed')
             Write-Event 'start-cue' @{ origin = $source; before = 'Stopped'; powerBefore = $script:before }
             $launchInstruction = if ($hidden) { 'Desde el menú real de la bandeja de Explorer, pulsá Start session una sola vez.' } else { 'En la ventana de MouJig, pulsá Start session una sola vez.' }
             Tell "$name | START. $launchInstruction"
             if (-not (Wait-Until { (Test-Path $runningPath) -or $watch.HasExited -or $script:canceled } 20) -or -not (Test-Path $runningPath)) { throw 'Running was not confirmed before the Start timeout' }
             $running = Get-Content -Raw $runningPath | ConvertFrom-Json
             $summary.startTick = $running.startTick
-            if ($running.visible -eq $hidden) { throw 'Unexpected window visibility after Start' }
+            $visibilityChangedPath = Join-Path $dir 'visibility-mismatch.json'
             $safeSpot = if ($rev24) { 'Hacé clic en el texto de este panel y dejá quieto el puntero hasta el aviso de Stop.' } else { 'Mantené el escritorio y la ventana en su estado actual.' }
             Tell "$name | Running. $safeSpot Esperá a STOP."
             $cue = $preparationCue = $false
             while (-not (Test-Path $stoppedPath) -and -not $target.HasExited -and -not $watch.HasExited) {
                 $age = ((Tick) - $running.startTick) / $hz
-                if (-not $cue -and ((Test-Path (Join-Path $dir 'collector-done')) -or (Test-Path (Join-Path $dir 'collector-error')) -or $age -ge 76 -or $script:canceled)) {
+                $placementInvalid = $running.visible -eq $hidden -or (Test-Path -LiteralPath $visibilityChangedPath)
+                if (-not $cue -and ($placementInvalid -or (Test-Path (Join-Path $dir 'collector-done')) -or (Test-Path (Join-Path $dir 'collector-error')) -or $age -ge 76 -or $script:canceled)) {
                     $cue = $true
                     $summary.stopCueTick = Tick
-                    Write-Event 'stop-cue' @{ origin = $source; before = 'Running'; ageSeconds = $age }
-                    $stopInstruction = if ($hidden) { 'En el menú real de la bandeja, verificá que diga Stop session y pulsalo una sola vez.' } else { 'En la ventana de MouJig, verificá que diga Stop session y pulsalo una sola vez.' }
-                    Tell "$name | STOP AHORA. $stopInstruction Si aparece Stop and Exit, confirmá la salida de la copia de prueba."
+                    $visibleNow = [MouJig.Diagnostics.WindowMetrics]::IsWindowVisible($window)
+                    $stopSource = if ($visibleNow) { 'operator / main window' } else { 'operator / Explorer notification-area menu' }
+                    Write-Event 'stop-cue' @{ origin = $stopSource; before = 'Running'; ageSeconds = $age; invalidVisibility = $placementInvalid }
+                    $stopInstruction = if ($visibleNow) { 'En la ventana de MouJig, verificá que diga Stop session y pulsalo una sola vez.' } else { 'En el menú real de la bandeja, verificá que diga Stop session y pulsalo una sola vez.' }
+                    $reason = if ($placementInvalid) { ' La visibilidad invalida el muestreo.' } else { '' }
+                    Tell "$name | STOP AHORA.$reason $stopInstruction Si aparece Stop and Exit, confirmá la salida de la copia de prueba."
                     [System.Media.SystemSounds]::Exclamation.Play()
                 } elseif (-not $cue -and -not $preparationCue -and $age -ge 69) {
                     $preparationCue = $true
@@ -200,8 +222,6 @@ try {
             }
             if (-not (Test-Path $stoppedPath) -or (Test-Path (Join-Path $dir 'close-dispatch.json'))) { throw 'Normal Stop was not confirmed before emergency close' }
             $stopped = Get-Content -Raw $stoppedPath | ConvertFrom-Json
-            $summary.activeSeconds = $stopped.activeSeconds
-            $totalActive += $stopped.activeSeconds
             $observe = if ($rev24) { 34 } elseif ($keepAwake) { 32 } else { 1 }
             Tell "$name | Stopped. Observando durante $observe s. No pulses ningún comando de MouJig."
             $null = Wait-Until {
@@ -239,6 +259,7 @@ try {
             }
             $gaps = for ($i = 1; $i -lt $postSamples.Count; $i++) { ($postSamples[$i].tick - $postSamples[$i - 1].tick) / $hz }
             if ($target.HasExited -or $watch.HasExited -or $postSamples.Count -lt 2 -or $unexpected.Count -or ($gaps | Where-Object { $_ -gt 0.3 }) -or
+                $running.visible -eq $hidden -or (Test-Path -LiteralPath $visibilityChangedPath) -or
                 ($activeSamples | Where-Object { $_.data.visible -eq $hidden }) -or -not $cue -or
                 -not (Test-Path (Join-Path $dir 'collector-done')) -or $stopped.activeSeconds -gt 90) {
                 throw 'The observed state, visibility, timing or samples did not meet the protocol'
@@ -252,16 +273,43 @@ try {
             if (-not $summary.startTick -or $fail -or $script:canceled) { throw }
         }
         finally {
-            if (-not $target.HasExited) {
-                Write-Event 'window-close-requested' @{ origin = 'controller'; pid = $target.Id }
-                if ($watch -and -not $watch.HasExited) {
-                    New-Item -ItemType File -Path (Join-Path $dir 'close-requested') -Force | Out-Null
-                } elseif ($window -ne 0) {
-                    [MouJig.Diagnostics.WindowMetrics]::Close($window, $target.Id)
+            try {
+                if ($stopped -and -not $script:canceled -and -not $target.HasExited -and -not (Test-Path (Join-Path $dir 'close-dispatch.json'))) {
+                    Write-Event 'exit-cue' @{ origin = 'operator'; before = 'Stopped'; pid = $target.Id }
+                    Tell "$name | Observación finalizada. Ahora elegí Exit en la bandeja o cerrá la ventana de MouJig."
+                    $null = Wait-Until { $target.HasExited -or $script:canceled } 8
                 }
-                if (-not (Wait-Until { $target.HasExited } 10)) { $summary.result = 'FAIL'; $summary.cleanup = 'PID still alive' }
+                if (-not $target.HasExited) {
+                    Write-Event 'window-close-requested' @{ origin = 'controller'; pid = $target.Id }
+                    if ($watch -and -not $watch.HasExited) {
+                        New-Item -ItemType File -Path (Join-Path $dir 'close-requested') -Force | Out-Null
+                    } elseif ($window -ne 0) {
+                        [MouJig.Diagnostics.WindowMetrics]::Close($window, $target.Id)
+                    }
+                    if (-not (Wait-Until { $target.HasExited } 10)) { $summary.result = 'FAIL'; $summary.cleanup = 'PID still alive' }
+                }
+            } catch {
+                $summary.result = 'FAIL'
+                $summary.cleanup = $_.Exception.Message
             }
+            $processExited = $target.HasExited
+            $endTick = Tick
             if ($watch -and $target.HasExited) { $null = Wait-Until { $watch.HasExited } 2 }
+            $exitEvidence = Join-Path $dir 'exited.json'
+            if ($processExited -and (Test-Path -LiteralPath $exitEvidence)) {
+                $exitObservation = Get-Content -Raw -LiteralPath $exitEvidence | ConvertFrom-Json
+                $endTick = [Math]::Min($endTick, [long]$exitObservation.tick)
+            }
+            $stateFile = Join-Path $dir 'session.jsonl'
+            $budgetSamples = if ($armedTick -and (Test-Path -LiteralPath $stateFile)) {
+                Get-Content -LiteralPath $stateFile | ConvertFrom-Json -ErrorAction SilentlyContinue | Where-Object kind -eq 'sample'
+            }
+            $budget = Get-ActiveBudget -ArmedTick $armedTick -EndTick $endTick -Frequency $hz -Samples $budgetSamples -ProcessExited $processExited
+            $summary.armedTick = $armedTick
+            $summary.activeSeconds = $budget.seconds
+            $summary.activeIntervals = $budget.intervals
+            $totalActive += $budget.seconds
+            if ($budget.seconds -gt 90 -or $totalActive -gt 540) { $summary.result = 'FAIL'; $summary.budgetError = 'Active budget exceeded' }
             if (Test-Path (Join-Path $dir 'forced.json')) { $summary.result = 'FAIL'; $summary.cleanup = 'Forced termination' }
             $summary.exitCode = if ($target.HasExited) { $target.ExitCode }
             if ($target.HasExited -and $target.ExitCode -ne 0) { $summary.result = 'FAIL' }
@@ -270,15 +318,18 @@ try {
             $target.Dispose()
             if ($watch) { $watch.Dispose() }
             if ($collector) { $collector.Dispose() }
-            if ($summary.result -eq 'FAIL') { throw "$name failed. $($summary.error) $($summary.cleanup)" }
+            if ($summary.result -eq 'FAIL') { throw "$name failed. $($summary.error) $($summary.cleanup) $($summary.budgetError)" }
         }
     }
 }
 catch { $campaignError = $_.ScriptStackTrace + "`n" + $_.Exception.Message }
 finally {
     $end = Tick
-    if (-not $StoppedSmoke) { New-Item -ItemType File -Path (Join-Path $out 'power-stop') -Force | Out-Null }
-    [ordered]@{ startedTick = $start; endTick = $end; frequency = $hz; activeSeconds = $totalActive; error = $campaignError; trials = $results.ToArray() } |
+    if (-not $StoppedSmoke) {
+        if ($results.Count) { $null = Wait-Until { Power-Rows | Where-Object { $_.startTick -ge $end } | Select-Object -First 1 } 2 }
+        New-Item -ItemType File -Path (Join-Path $out 'power-stop') -Force | Out-Null
+    }
+    [ordered]@{ startedTick = $start; endTick = $end; frequency = $hz; activeSeconds = $totalActive; priorActiveSeconds = $priorActive; error = $campaignError; trials = $results.ToArray() } |
         ConvertTo-Json -Depth 9 | Set-Content -LiteralPath (Join-Path $out 'campaign.json')
     Tell "Finalizado. Corridas registradas: $($results.Count). $campaignError"
     $null = Wait-Until { $false } 4

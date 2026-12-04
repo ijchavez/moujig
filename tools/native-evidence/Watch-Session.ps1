@@ -19,6 +19,8 @@ $registeredStart = $false
 $startTick = 0L
 $lastStoppedTick = 0L
 $closeTick = 0L
+$closeReachedStopped = $false
+$visibilityMismatchReported = $false
 $latest = $null
 
 function Tick { [Diagnostics.Stopwatch]::GetTimestamp() }
@@ -76,9 +78,14 @@ try {
             if ($state -eq 'Running' -and $action -eq 'Stop session' -and -not (Test-Path -LiteralPath (Join-Path $TrialDirectory 'running.json'))) {
                 Signal 'running' @{ tick = (Tick); startTick = $startTick; visible = $visible }
             }
+            if ($registeredStart -and -not $visibilityMismatchReported -and $visible -ne ($expected.visibility -eq 'Visible')) {
+                $visibilityMismatchReported = $true
+                Signal 'visibility-mismatch' @{ tick = (Tick); expected = $expected.visibility; observed = $latest }
+            }
             if ($registeredStart -and $isStopped -and -not (Test-Path -LiteralPath (Join-Path $TrialDirectory 'stopped.json'))) {
                 $stopped = Tick
-                Record 'operator-stop-observed' @{ upperBoundTick = $stopped; before = $previous; after = $latest; origin = $expected.stopSource }
+                $origin = if ($closeTick) { 'After coordinated Close' } else { 'Operator Stop expected. See controller cue for control.' }
+                Record 'stop-observed' @{ upperBoundTick = $stopped; before = $previous; after = $latest; origin = $origin }
                 Signal 'stopped' @{ tick = $stopped; startTick = $startTick; activeSeconds = ($stopped - $startTick) / $frequency }
             }
         }
@@ -101,7 +108,10 @@ try {
             [MouJig.Diagnostics.WindowMetrics]::Close($window, $expected.pid)
             Record 'window-close-posted' @{ origin = 'independent watchdog'; dispatchTick = $closeTick }
         }
-        $normalExitTimedOut = $closeTick -ne 0 -and (((Tick) - $closeTick) -ge (8 * $frequency) -or
+        # Once emergency cleanup confirms Stopped, allow normal process exit to settle.
+        if ($closeTick -ne 0 -and $isStopped) { $closeReachedStopped = $true }
+        $closeGrace = if ($closeReachedStopped -and -not $unexpectedAdmission) { 15 } else { 8 }
+        $normalExitTimedOut = $closeTick -ne 0 -and (((Tick) - $closeTick) -ge ($closeGrace * $frequency) -or
             (Tick) -ge ($expected.campaignDeadline - $frequency / 2))
         $activeLimit = $registeredStart -and (-not $stoppedSignal -or $unexpectedAdmission) -and $age -ge 88.5
         if (($normalExitTimedOut -or $activeLimit) -and -not $target.HasExited) {
