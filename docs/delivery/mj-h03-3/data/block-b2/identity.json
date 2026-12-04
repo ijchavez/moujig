@@ -1,0 +1,18 @@
+{
+  "pid": 25624,
+  "creationTicks": 639319894201539739,
+  "session": 4,
+  "executable": "<isolated-release>/MouJig.exe",
+  "window": 5310940,
+  "mode": 4918190,
+  "status": 1969032,
+  "action": 1313356,
+  "display": 920450,
+  "launchTick": 2641212827604,
+  "deadlineTick": 2644212222245,
+  "standardUser": true,
+  "displayOn": false,
+  "initialDpi": 120,
+  "apphostSha256": "43D67E0F00B236FE6BDC078C5BCE994B3AAF729D96AE7D6E325BB89AD4B8977D",
+  "assemblySha256": "B77BD867DBEAE94C60E574A150B089535A5FD68E23A990374D983D609C071F26"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "PERF-06-B1-1",
+  "pid": 17240,
+  "result": "FAIL",
+  "activeSeconds": 87.5915373,
+  "startTick": 2623723560766,
+  "stopCueTick": 2624476961088,
+  "error": "Normal Stop was not confirmed before emergency close",
+  "armedTick": 2623638831235,
+  "activeIntervals": [
+    {
+      "startTick": 2623723560766,
+      "ending": "Stopped",
+      "endTick": 2624599476139
+    }
+  ],
+  "cleanup": "Forced termination",
+  "exitCode": -1
+}

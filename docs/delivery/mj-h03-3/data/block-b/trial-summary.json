@@ -1,0 +1,1271 @@
+[
+  {
+    "trial": "PERF-03-1",
+    "mode": "mouseJiggler",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:39:23.6163645+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 11602762,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 41796,
+    "creationTicks": 639319271636297976,
+    "dpi": 120,
+    "window": 23202514,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 11372,
+    "collectorPid": 30976,
+    "startCueUtc": "2026-12-03T20:39:25.6165734+00:00",
+    "runningObservedUtc": "2026-12-03T17:39:44.6182609-03:00",
+    "conservativeStartTick": 2018821937739,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stoppedUtc": "2026-12-03T17:39:55.6782677-03:00",
+    "activeSeconds": 11.1536599,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": false,
+    "sampleFinished": false,
+    "beforeExitUtc": "2026-12-03T20:39:55.6937449+00:00",
+    "finishedUtc": "2026-12-03T20:39:55.7978841+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "INCONCLUSIVE",
+    "limit": "Collector did not complete before Stop",
+    "recordedUtc": "2026-12-03T20:39:55.8085638+00:00",
+    "watchdogCpuSeconds": 3.125,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 1,
+      "invalidRows": {
+        "WindowUnavailable": 64
+      },
+      "invalidPairs": 64,
+      "measuredSeconds": 0.9920396,
+      "cpuSeconds": 0.140625,
+      "coreAverage": 14.175341387581705,
+      "coreIntervals": {
+        "min": 14.175341387581705,
+        "median": 14.175341387581705,
+        "p95": 14.175341387581705,
+        "max": 14.175341387581705
+      },
+      "systemLoad": {
+        "min": 12.272055199605717,
+        "median": 12.272055199605717,
+        "p95": 12.272055199605717,
+        "max": 12.272055199605717
+      },
+      "workingSetMb": {
+        "min": 89.808896,
+        "median": 90.673152,
+        "p95": 91.537408,
+        "max": 91.537408
+      },
+      "privateMb": {
+        "min": 31.911936,
+        "median": 32.57344,
+        "p95": 33.234944,
+        "max": 33.234944
+      },
+      "handles": {
+        "min": 416,
+        "median": 423.5,
+        "p95": 431,
+        "max": 431
+      },
+      "threads": {
+        "min": 17,
+        "median": 19.0,
+        "p95": 21,
+        "max": 21
+      },
+      "gdi": {
+        "min": 54,
+        "median": 56.5,
+        "p95": 59,
+        "max": 59
+      },
+      "user": {
+        "min": 71,
+        "median": 72.5,
+        "p95": 74,
+        "max": 74
+      },
+      "sampleMs": {
+        "min": 6.232900000000541,
+        "median": 9.921200000000852,
+        "p95": 13.609500000001162,
+        "max": 13.609500000001162
+      },
+      "collectorCpuSeconds": 2.359375
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 11.1536599,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-03-2",
+    "mode": "mouseJiggler",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:39:55.8407013+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 11602762,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 58052,
+    "creationTicks": 639319271958415183,
+    "dpi": 120,
+    "window": 5180788,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 27384,
+    "collectorPid": 33168,
+    "startCueUtc": "2026-12-03T20:39:57.7247526+00:00",
+    "runningObservedUtc": "2026-12-03T17:40:03.0626616-03:00",
+    "conservativeStartTick": 2019006185585,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stoppedUtc": "2026-12-03T17:40:04.6885855-03:00",
+    "activeSeconds": 1.7391114,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": false,
+    "sampleFinished": false,
+    "beforeExitUtc": "2026-12-03T20:40:04.6958519+00:00",
+    "finishedUtc": "2026-12-03T20:40:04.7870362+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "INCONCLUSIVE",
+    "limit": "Collector did not complete before Stop",
+    "recordedUtc": "2026-12-03T20:40:04.7913526+00:00",
+    "watchdogCpuSeconds": 3.03125,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 0,
+      "invalidRows": {
+        "WindowUnavailable": 66
+      },
+      "invalidPairs": 65,
+      "measuredSeconds": 0,
+      "cpuSeconds": 0,
+      "coreAverage": null,
+      "coreIntervals": null,
+      "systemLoad": null,
+      "workingSetMb": null,
+      "privateMb": null,
+      "handles": null,
+      "threads": null,
+      "gdi": null,
+      "user": null,
+      "sampleMs": null,
+      "collectorCpuSeconds": 2.46875
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 1.7391114,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-03-3",
+    "mode": "mouseJiggler",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:41:26.2614667+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 28244,
+    "creationTicks": 639319272862757881,
+    "dpi": 120,
+    "window": 4394310,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 23960,
+    "collectorPid": 22892,
+    "startCueUtc": "2026-12-03T20:41:28.1741461+00:00",
+    "runningObservedUtc": "2026-12-03T17:41:29.562647-03:00",
+    "conservativeStartTick": 2019871469025,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:42:44.6965456+00:00",
+    "stopCueSeconds": 75.2185305,
+    "stoppedUtc": "2026-12-03T17:42:48.5902644-03:00",
+    "activeSeconds": 79.1125329,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:42:48.6333691+00:00",
+    "finishedUtc": "2026-12-03T20:42:48.7372122+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:42:48.7434626+00:00",
+    "watchdogCpuSeconds": 4.609375,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.9923909,
+      "cpuSeconds": 1.0625,
+      "coreAverage": 1.6348067601248994,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 1.5427940459307288,
+        "p95": 6.2773567205883,
+        "max": 9.439153204756126
+      },
+      "systemLoad": {
+        "min": 3.9292730844793713,
+        "median": 7.42526518804243,
+        "p95": 11.753278290432249,
+        "max": 12.946859903381643
+      },
+      "workingSetMb": {
+        "min": 90.17344,
+        "median": 93.927424,
+        "p95": 96.567296,
+        "max": 96.821248
+      },
+      "privateMb": {
+        "min": 32.452608,
+        "median": 35.760128,
+        "p95": 38.211584,
+        "max": 38.473728
+      },
+      "handles": {
+        "min": 417,
+        "median": 432.0,
+        "p95": 443,
+        "max": 443
+      },
+      "threads": {
+        "min": 15,
+        "median": 17.0,
+        "p95": 21,
+        "max": 21
+      },
+      "gdi": {
+        "min": 54,
+        "median": 54.0,
+        "p95": 54,
+        "max": 54
+      },
+      "user": {
+        "min": 71,
+        "median": 72.0,
+        "p95": 72,
+        "max": 72
+      },
+      "sampleMs": {
+        "min": 5.354300000000478,
+        "median": 9.281600000001333,
+        "p95": 10.960900000000606,
+        "max": 43.81120000000038
+      },
+      "collectorCpuSeconds": 1.203125
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 79.1125329,
+    "fallbackStopDispatchSeconds": 79.0415683,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-04-1",
+    "mode": "mouseJiggler",
+    "visibility": "Hidden",
+    "rev24": true,
+    "launchedUtc": "2026-12-03T20:42:48.7675895+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 4544,
+    "creationTicks": 639319273687685923,
+    "dpi": 120,
+    "window": 2428324,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 36244,
+    "collectorPid": 35392,
+    "startCueUtc": "2026-12-03T20:42:50.3141841+00:00",
+    "runningObservedUtc": "2026-12-03T17:43:06.4863822-03:00",
+    "conservativeStartTick": 2020840533128,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:44:21.7243906+00:00",
+    "stopCueSeconds": 75.339483,
+    "stoppedUtc": "2026-12-03T17:44:24.3530344-03:00",
+    "activeSeconds": 77.9688904,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": false,
+    "sampleFinished": false,
+    "beforeExitUtc": "2026-12-03T20:45:00.4102045+00:00",
+    "finishedUtc": "2026-12-03T20:45:00.5023222+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "INCONCLUSIVE",
+    "limit": "Collector did not complete before Stop",
+    "recordedUtc": "2026-12-03T20:45:00.5075635+00:00",
+    "watchdogCpuSeconds": 4.296875,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 0,
+      "invalidRows": {
+        "VisibilityMismatch": 67
+      },
+      "invalidPairs": 65,
+      "measuredSeconds": 0,
+      "cpuSeconds": 0,
+      "coreAverage": null,
+      "coreIntervals": null,
+      "systemLoad": null,
+      "workingSetMb": null,
+      "privateMb": null,
+      "handles": null,
+      "threads": null,
+      "gdi": null,
+      "user": null,
+      "sampleMs": null,
+      "collectorCpuSeconds": 1.359375
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 77.9688904,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-04-2",
+    "mode": "mouseJiggler",
+    "visibility": "Hidden",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:45:00.5284311+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 4236,
+    "creationTicks": 639319275005293252,
+    "dpi": 120,
+    "window": 7143714,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 28032,
+    "collectorPid": 38908,
+    "startCueUtc": "2026-12-03T20:45:02.3595569+00:00",
+    "runningObservedUtc": "2026-12-03T17:45:13.2717237-03:00",
+    "conservativeStartTick": 2022108678874,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:46:28.3944466+00:00",
+    "stopCueSeconds": 75.1954139,
+    "stoppedUtc": "2026-12-03T17:46:32.2948151-03:00",
+    "activeSeconds": 79.0960956,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:46:32.3365044+00:00",
+    "finishedUtc": "2026-12-03T20:46:32.4276541+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:46:32.4285734+00:00",
+    "watchdogCpuSeconds": 4.125,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.9853812,
+      "cpuSeconds": 0.625,
+      "coreAverage": 0.9617547646238935,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 3.18996295763974,
+        "max": 6.272696497737761
+      },
+      "systemLoad": {
+        "min": 4.00390625,
+        "median": 7.246376811594203,
+        "p95": 10.864197530864198,
+        "max": 18.15490873211643
+      },
+      "workingSetMb": {
+        "min": 90.382336,
+        "median": 93.55264,
+        "p95": 95.883264,
+        "max": 96.116736
+      },
+      "privateMb": {
+        "min": 32.096256,
+        "median": 34.918400000000005,
+        "p95": 37.113856,
+        "max": 37.376
+      },
+      "handles": {
+        "min": 419,
+        "median": 434.0,
+        "p95": 443,
+        "max": 443
+      },
+      "threads": {
+        "min": 13,
+        "median": 16.5,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 49,
+        "median": 49.0,
+        "p95": 49,
+        "max": 49
+      },
+      "user": {
+        "min": 73,
+        "median": 74.0,
+        "p95": 74,
+        "max": 75
+      },
+      "sampleMs": {
+        "min": 5.0329000000033375,
+        "median": 7.720400000000183,
+        "p95": 10.884300000000735,
+        "max": 12.985300000000422
+      },
+      "collectorCpuSeconds": 1.15625
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 79.0960956,
+    "fallbackStopDispatchSeconds": 79.0282197,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-04-3",
+    "mode": "mouseJiggler",
+    "visibility": "Hidden",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:46:32.5076520+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 39664,
+    "creationTicks": 639319275925084022,
+    "dpi": 120,
+    "window": 12323606,
+    "preferencesSha256": "53D70D45D0BA101373A05E4B685329DFA410A15213DD6F0187FE7531DA7F6A01",
+    "watchdogPid": 11492,
+    "collectorPid": 60476,
+    "startCueUtc": "2026-12-03T20:46:34.3869130+00:00",
+    "runningObservedUtc": "2026-12-03T17:46:39.9186398-03:00",
+    "conservativeStartTick": 2022975035487,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:47:55.1891900+00:00",
+    "stopCueSeconds": 75.354362,
+    "stoppedUtc": "2026-12-03T17:47:58.9084253-03:00",
+    "activeSeconds": 79.0740367,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": false,
+    "beforeExitUtc": "2026-12-03T20:47:58.9371379+00:00",
+    "finishedUtc": "2026-12-03T20:47:59.0305850+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "INCONCLUSIVE",
+    "limit": "Collector did not complete before Stop",
+    "recordedUtc": "2026-12-03T20:47:59.0333353+00:00",
+    "watchdogCpuSeconds": 4.59375,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 0,
+      "invalidRows": {
+        "VisibilityMismatch": 67
+      },
+      "invalidPairs": 65,
+      "measuredSeconds": 0,
+      "cpuSeconds": 0,
+      "coreAverage": null,
+      "coreIntervals": null,
+      "systemLoad": null,
+      "workingSetMb": null,
+      "privateMb": null,
+      "handles": null,
+      "threads": null,
+      "gdi": null,
+      "user": null,
+      "sampleMs": null,
+      "collectorCpuSeconds": 1.28125
+    },
+    "powerEvidence": null,
+    "conservativeActiveUpperSeconds": 79.0740367,
+    "fallbackStopDispatchSeconds": 79.0086768,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-05-1",
+    "mode": "keepAwake",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:47:59.0536499+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 19756,
+    "creationTicks": 639319276790544761,
+    "dpi": 120,
+    "window": 3673290,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 19240,
+    "collectorPid": 56600,
+    "startCueUtc": "2026-12-03T20:48:00.8106826+00:00",
+    "runningObservedUtc": "2026-12-03T17:48:06.3464237-03:00",
+    "conservativeStartTick": 2023838953441,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:49:21.4941623+00:00",
+    "stopCueSeconds": 75.2677167,
+    "stoppedUtc": "2026-12-03T17:49:25.3388708-03:00",
+    "activeSeconds": 79.1126525,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:49:28.3872032+00:00",
+    "finishedUtc": "2026-12-03T20:49:28.5259356+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:49:28.5266426+00:00",
+    "watchdogCpuSeconds": 4.65625,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.9880714,
+      "cpuSeconds": 1.078125,
+      "coreAverage": 1.6589582930753044,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 1.5511753342373307,
+        "p95": 4.700717006005781,
+        "max": 6.2914290603624945
+      },
+      "systemLoad": {
+        "min": 5.183374083129585,
+        "median": 8.525232729054386,
+        "p95": 13.489736070381232,
+        "max": 16.237238697131744
+      },
+      "workingSetMb": {
+        "min": 88.752128,
+        "median": 90.810368,
+        "p95": 92.52864,
+        "max": 92.663808
+      },
+      "privateMb": {
+        "min": 30.343168,
+        "median": 32.069632,
+        "p95": 33.591296,
+        "max": 33.722368
+      },
+      "handles": {
+        "min": 427,
+        "median": 432.0,
+        "p95": 433,
+        "max": 433
+      },
+      "threads": {
+        "min": 13,
+        "median": 18.0,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 53,
+        "median": 53.0,
+        "p95": 53,
+        "max": 53
+      },
+      "user": {
+        "min": 63,
+        "median": 63.0,
+        "p95": 63,
+        "max": 63
+      },
+      "sampleMs": {
+        "min": 5.550899999995806,
+        "median": 9.490650000000045,
+        "p95": 11.604500000000684,
+        "max": 12.629500000002736
+      },
+      "collectorCpuSeconds": 1.265625
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      }
+    },
+    "conservativeActiveUpperSeconds": 79.1126525,
+    "fallbackStopDispatchSeconds": 79.0191927,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-05-2",
+    "mode": "keepAwake",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:49:28.5407478+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 39020,
+    "creationTicks": 639319277685415010,
+    "dpi": 120,
+    "window": 16124766,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 13572,
+    "collectorPid": 34000,
+    "startCueUtc": "2026-12-03T20:49:30.1254792+00:00",
+    "runningObservedUtc": "2026-12-03T17:49:33.0013664-03:00",
+    "conservativeStartTick": 2024705883546,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:50:48.1348630+00:00",
+    "stopCueSeconds": 75.215402,
+    "stoppedUtc": "2026-12-03T17:50:51.9970881-03:00",
+    "activeSeconds": 79.0779005,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:50:55.0563574+00:00",
+    "finishedUtc": "2026-12-03T20:50:55.1514524+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:50:55.1521822+00:00",
+    "watchdogCpuSeconds": 4.0625,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.9817022,
+      "cpuSeconds": 1.0,
+      "coreAverage": 1.5388947444346879,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 4.710876310427611,
+        "max": 9.559597744363199
+      },
+      "systemLoad": {
+        "min": 4.013705335291238,
+        "median": 7.455268389662028,
+        "p95": 12.40731586752348,
+        "max": 15.016900048285851
+      },
+      "workingSetMb": {
+        "min": 88.641536,
+        "median": 91.174912,
+        "p95": 93.151232,
+        "max": 93.315072
+      },
+      "privateMb": {
+        "min": 30.511104,
+        "median": 32.679936,
+        "p95": 34.418688,
+        "max": 34.557952
+      },
+      "handles": {
+        "min": 427,
+        "median": 431.0,
+        "p95": 432,
+        "max": 432
+      },
+      "threads": {
+        "min": 13,
+        "median": 18.0,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 53,
+        "median": 53.0,
+        "p95": 53,
+        "max": 53
+      },
+      "user": {
+        "min": 63,
+        "median": 63.0,
+        "p95": 63,
+        "max": 63
+      },
+      "sampleMs": {
+        "min": 5.180799999997987,
+        "median": 9.533199999999908,
+        "p95": 10.921899999999596,
+        "max": 14.69220000000071
+      },
+      "collectorCpuSeconds": 1.171875
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      }
+    },
+    "conservativeActiveUpperSeconds": 79.0779005,
+    "fallbackStopDispatchSeconds": 79.0281073,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-05-3",
+    "mode": "keepAwake",
+    "visibility": "Visible",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:50:55.1661813+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 10336,
+    "creationTicks": 639319278551672347,
+    "dpi": 120,
+    "window": 1314180,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 40588,
+    "collectorPid": 23572,
+    "startCueUtc": "2026-12-03T20:50:56.7866564+00:00",
+    "runningObservedUtc": "2026-12-03T17:50:58.8175718-03:00",
+    "conservativeStartTick": 2025563951952,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:52:13.8958968+00:00",
+    "stopCueSeconds": 75.1695067,
+    "stoppedUtc": "2026-12-03T17:52:17.4947123-03:00",
+    "activeSeconds": 78.7686353,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": false,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:52:20.5504120+00:00",
+    "finishedUtc": "2026-12-03T20:52:20.6916195+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:52:20.6924024+00:00",
+    "watchdogCpuSeconds": 4.40625,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.99991340000001,
+      "cpuSeconds": 1.0625,
+      "coreAverage": 1.6346175624289367,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 1.5489155459870299,
+        "p95": 4.720301374249663,
+        "max": 12.618156416685865
+      },
+      "systemLoad": {
+        "min": 4.19921875,
+        "median": 6.9745069745069745,
+        "p95": 12.548828125,
+        "max": 15.13353115727003
+      },
+      "workingSetMb": {
+        "min": 88.444928,
+        "median": 90.867712,
+        "p95": 92.762112,
+        "max": 92.946432
+      },
+      "privateMb": {
+        "min": 30.224384,
+        "median": 32.239616,
+        "p95": 33.968128,
+        "max": 34.0992
+      },
+      "handles": {
+        "min": 427,
+        "median": 432.0,
+        "p95": 433,
+        "max": 433
+      },
+      "threads": {
+        "min": 13,
+        "median": 18.0,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 53,
+        "median": 53.0,
+        "p95": 53,
+        "max": 53
+      },
+      "user": {
+        "min": 63,
+        "median": 63.0,
+        "p95": 63,
+        "max": 63
+      },
+      "sampleMs": {
+        "min": 5.332600000002685,
+        "median": 9.147350000000998,
+        "p95": 11.229100000001324,
+        "max": 14.421199999999246
+      },
+      "collectorCpuSeconds": 1.140625
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 1,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      }
+    },
+    "conservativeActiveUpperSeconds": 78.7686353,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-06-1",
+    "mode": "keepAwake",
+    "visibility": "Hidden",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:52:20.7078718+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 60824,
+    "creationTicks": 639319279407088647,
+    "dpi": 120,
+    "window": 1052066,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 4640,
+    "collectorPid": 31384,
+    "startCueUtc": "2026-12-03T20:52:22.2948480+00:00",
+    "runningObservedUtc": "2026-12-03T17:52:27.9788688-03:00",
+    "conservativeStartTick": 2026455676905,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:53:43.1022286+00:00",
+    "stopCueSeconds": 75.2034873,
+    "stoppedUtc": "2026-12-03T17:53:48.633558-03:00",
+    "activeSeconds": 80.7350329,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": true,
+    "beforeExitUtc": "2026-12-03T20:53:51.7149996+00:00",
+    "finishedUtc": "2026-12-03T20:53:51.7765130+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "MEASURED",
+    "recordedUtc": "2026-12-03T20:53:51.7771622+00:00",
+    "watchdogCpuSeconds": 4.40625,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 64.9933362,
+      "cpuSeconds": 0.53125,
+      "coreAverage": 0.8173914912833786,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 3.1314714989998302,
+        "max": 4.75496872676088
+      },
+      "systemLoad": {
+        "min": 4.16054821341165,
+        "median": 7.534246575342466,
+        "p95": 14.572127139364303,
+        "max": 25.71846078908914
+      },
+      "workingSetMb": {
+        "min": 89.346048,
+        "median": 91.154432,
+        "p95": 92.725248,
+        "max": 92.85632
+      },
+      "privateMb": {
+        "min": 30.650368,
+        "median": 32.202752000000004,
+        "p95": 33.624064,
+        "max": 33.755136
+      },
+      "handles": {
+        "min": 427,
+        "median": 432.0,
+        "p95": 433,
+        "max": 433
+      },
+      "threads": {
+        "min": 13,
+        "median": 18.0,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 49,
+        "median": 49.0,
+        "p95": 49,
+        "max": 49
+      },
+      "user": {
+        "min": 65,
+        "median": 65.0,
+        "p95": 65,
+        "max": 65
+      },
+      "sampleMs": {
+        "min": 5.2741000000011695,
+        "median": 9.3196500000019,
+        "p95": 10.813300000009463,
+        "max": 15.211900000000611
+      },
+      "collectorCpuSeconds": 1.34375
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 1,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      }
+    },
+    "conservativeActiveUpperSeconds": 80.7350329,
+    "fallbackStopDispatchSeconds": 79.0245203,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-06-2",
+    "mode": "keepAwake",
+    "visibility": "Hidden",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:53:51.8471567+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 8684,
+    "creationTicks": 639319280318478617,
+    "dpi": 120,
+    "window": 12389194,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 61908,
+    "collectorPid": 48232,
+    "startCueUtc": "2026-12-03T20:53:53.4435247+00:00",
+    "runningObservedUtc": "2026-12-03T17:53:57.2019602-03:00",
+    "conservativeStartTick": 2027347871607,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:55:12.5274722+00:00",
+    "stopCueSeconds": 75.4090665,
+    "stoppedUtc": "2026-12-03T17:55:16.2043859-03:00",
+    "activeSeconds": 79.0863978,
+    "modeEnabledAfterStop": true,
+    "stopFallbackUsed": true,
+    "sampleFinished": false,
+    "beforeExitUtc": "2026-12-03T20:55:19.2843281+00:00",
+    "finishedUtc": "2026-12-03T20:55:21.4150711+00:00",
+    "terminated": true,
+    "exitCode": 0,
+    "result": "INCONCLUSIVE",
+    "limit": "Collector did not complete before Stop",
+    "recordedUtc": "2026-12-03T20:55:21.4180462+00:00",
+    "watchdogCpuSeconds": 4.140625,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 0,
+      "invalidRows": {
+        "VisibilityMismatch": 67
+      },
+      "invalidPairs": 65,
+      "measuredSeconds": 0,
+      "cpuSeconds": 0,
+      "coreAverage": null,
+      "coreIntervals": null,
+      "systemLoad": null,
+      "workingSetMb": null,
+      "privateMb": null,
+      "handles": null,
+      "threads": null,
+      "gdi": null,
+      "user": null,
+      "sampleMs": null,
+      "collectorCpuSeconds": 1.296875
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 3,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      }
+    },
+    "conservativeActiveUpperSeconds": 79.0863978,
+    "fallbackStopDispatchSeconds": 79.0232687,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": false,
+    "emergencyTermination": false
+  },
+  {
+    "trial": "PERF-06-3",
+    "mode": "keepAwake",
+    "visibility": "Hidden",
+    "rev24": false,
+    "launchedUtc": "2026-12-03T20:55:21.4348944+00:00",
+    "session": 3,
+    "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "fixtureWindow": 3739024,
+    "nominalIntervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "keepDisplayOn": false,
+    "pid": 27800,
+    "creationTicks": 639319281214356983,
+    "dpi": 120,
+    "window": 2493834,
+    "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B",
+    "watchdogPid": 46236,
+    "collectorPid": 48176,
+    "startCueUtc": "2026-12-03T20:55:23.0212238+00:00",
+    "runningObservedUtc": "2026-12-03T17:55:26.4684385-03:00",
+    "conservativeStartTick": 2028240212956,
+    "frequency": 10000000,
+    "modeDisabledWhileRunning": true,
+    "stopCueUtc": "2026-12-03T20:56:41.5598097+00:00",
+    "stopCueSeconds": 75.2074495,
+    "error": "Normal Stop could not be verified",
+    "result": "INCONCLUSIVE",
+    "terminated": true,
+    "exitCode": 0,
+    "recordedUtc": "2026-12-03T20:56:52.8593683+00:00",
+    "watchdogCpuSeconds": 4.609375,
+    "sampleStatistics": {
+      "rows": 67,
+      "measurementRows": 66,
+      "validPairs": 65,
+      "invalidRows": {},
+      "invalidPairs": 0,
+      "measuredSeconds": 65.0123935,
+      "cpuSeconds": 0.828125,
+      "coreAverage": 1.2737955879135567,
+      "coreIntervals": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 4.712545293215348,
+        "max": 6.271166440971571
+      },
+      "systemLoad": {
+        "min": 3.6714975845410627,
+        "median": 6.7721206129510625,
+        "p95": 11.538461538461538,
+        "max": 13.234567901234568
+      },
+      "workingSetMb": {
+        "min": 89.21088,
+        "median": 91.099136,
+        "p95": 92.598272,
+        "max": 92.766208
+      },
+      "privateMb": {
+        "min": 30.605312,
+        "median": 32.182272,
+        "p95": 33.570816,
+        "max": 33.767424
+      },
+      "handles": {
+        "min": 427,
+        "median": 432.0,
+        "p95": 433,
+        "max": 433
+      },
+      "threads": {
+        "min": 13,
+        "median": 18.0,
+        "p95": 20,
+        "max": 20
+      },
+      "gdi": {
+        "min": 49,
+        "median": 49.0,
+        "p95": 49,
+        "max": 49
+      },
+      "user": {
+        "min": 65,
+        "median": 65.0,
+        "p95": 65,
+        "max": 65
+      },
+      "sampleMs": {
+        "min": 5.463599999998792,
+        "median": 9.296700000001046,
+        "p95": 11.361199999996074,
+        "max": 15.594600000000014
+      },
+      "collectorCpuSeconds": 1.328125
+    },
+    "powerEvidence": {
+      "before": {
+        "samples": 2,
+        "ownSystemMin": 0,
+        "ownSystemMax": 0,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": false
+      },
+      "running": {
+        "samples": 58,
+        "ownSystemMin": 1,
+        "ownSystemMax": 1,
+        "ownDisplayMax": 0,
+        "ownReasonObserved": true
+      },
+      "stopped": {
+        "samples": 0,
+        "ownSystemMin": null,
+        "ownSystemMax": null,
+        "ownDisplayMax": null,
+        "ownReasonObserved": false
+      }
+    },
+    "conservativeActiveUpperSeconds": 86.4661388,
+    "fallbackStopDispatchSeconds": 79.002174,
+    "fallbackStopPosted": true,
+    "coordinatedExitFallback": true,
+    "emergencyTermination": false
+  }
+]

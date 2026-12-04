@@ -1,0 +1,59 @@
+{
+  "frequency": 10000000,
+  "events": [
+    {
+      "utc": "2026-12-03T21:23:41.8901679+00:00",
+      "tick": 2045195636768,
+      "case": "Historical overlap",
+      "origin": "Historical watchdog",
+      "event": "BM_CLICK queued",
+      "before": "Running",
+      "after": null
+    },
+    {
+      "utc": "2026-12-03T21:23:41.9072813+00:00",
+      "tick": 2045195765558,
+      "case": "Historical overlap",
+      "origin": "Fixture operator",
+      "event": "Click handled",
+      "before": "Running",
+      "after": "Stopped"
+    },
+    {
+      "utc": "2026-12-03T21:23:41.9084587+00:00",
+      "tick": 2045195777098,
+      "case": "Historical overlap",
+      "origin": "Historical queued message",
+      "event": "Click handled",
+      "before": "Stopped",
+      "after": "Running"
+    },
+    {
+      "utc": "2026-12-03T21:23:41.9109868+00:00",
+      "tick": 2045195802361,
+      "case": "Single Stop authority",
+      "origin": "Fixture operator",
+      "event": "Click handled",
+      "before": "Running",
+      "after": "Stopped"
+    },
+    {
+      "utc": "2026-12-03T21:23:41.9115541+00:00",
+      "tick": 2045195807993,
+      "case": "Single Stop authority",
+      "origin": "Passive watchdog",
+      "event": "State observed",
+      "before": "Stopped",
+      "after": "Stopped"
+    },
+    {
+      "utc": "2026-12-03T21:23:42.0106339+00:00",
+      "tick": 2045196798927,
+      "case": "Hidden UI Automation query",
+      "origin": "Read-only observer",
+      "event": "Read name 'MouJig Block B.1 disposable fixture' and 0 children without changing visibility or foreground: True",
+      "before": "Hidden",
+      "after": "Hidden"
+    }
+  ]
+}

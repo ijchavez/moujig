@@ -24,3 +24,5 @@ MouJig is a standard-user Windows desktop utility. The primary instance composes
 ## Evidence
 
 Source and evaluated project review during H03.1 found no elevation mechanism, service, driver, telemetry, activity history or automatic network connection in the product. The build and CI have their own network access for test dependencies and verification. Temporary same-account IPC tests exercise the protocol and shutdown, while security descriptor and native entry-point counts are structural evidence. H03.3 retains the offline Release run and live standard-user, session, network and native Windows checks. [Verification matrix](../testing/RELIABILITY_SECURITY_MATRIX.md) · [Risk register](../testing/H03_RISK_REGISTER.md) · [Offline decision](../adr/ADR-005-offline-first-and-privacy.md)
+
+H03.3 preflight identified one active local console using a standard token. A second authorized identity, an additional test session and a suitable offline or remote Windows environment remain unconfirmed. The [H03.3 matrix](../testing/H03_NATIVE_HARDWARE_MATRIX.md) records the individual dynamic outcomes.

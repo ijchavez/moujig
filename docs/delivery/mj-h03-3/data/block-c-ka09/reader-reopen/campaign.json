@@ -1,0 +1,44 @@
+{
+  "result": "INCONCLUSIVE",
+  "beganTick": 2699795174964,
+  "deadlineTick": 2706995174964,
+  "frequency": 10000000,
+  "session": 4,
+  "readerRole": "powercfg /requests only",
+  "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "trials": [],
+  "initial": {
+    "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+    "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "charge": 79.0,
+    "source": "Online",
+    "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4",
+    "battery": "High"
+  },
+  "readerPid": 30888,
+  "error": "AC evidence does not qualify for battery run",
+  "final": {
+    "source": "Online",
+    "charge": 79.0,
+    "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4",
+    "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+    "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "battery": "High"
+  },
+  "planRestored": true,
+  "ownProcessGone": true,
+  "finalPower": {
+    "utc": "2026-12-04T12:37:39.0838731-03:00",
+    "completedUtc": "2026-12-04T12:37:39.1200664-03:00",
+    "startTick": 2701602332960,
+    "endTick": 2701602686088,
+    "observerPid": 30888,
+    "session": 4,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "totalActiveSeconds": 0.0,
+  "readerFinished": true,
+  "elapsedSeconds": 181.5138125
+}

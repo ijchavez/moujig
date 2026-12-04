@@ -1,0 +1,58 @@
+{
+  "result": "INCONCLUSIVE",
+  "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "publicationBaseline": "d353573ed38a08f4bd998f13953fca60fb299878",
+  "elapsedSeconds": 262.3588633,
+  "combinedConservativeActiveSeconds": 29.4875695,
+  "ac": {
+    "result": "PASS",
+    "pid": 4268,
+    "source": "Online",
+    "charge": 79.0,
+    "activeSeconds": 15.8993926,
+    "manualStop": true,
+    "liveStoppedSeconds": 31.5249543,
+    "stoppedSamples": 487,
+    "postStopQueries": 41,
+    "manualExit": true,
+    "exitCode": 0,
+    "firstPostExitQuerySeconds": 64.8397014,
+    "firstPostExitOwnRequests": 0
+  },
+  "battery": {
+    "result": "INCONCLUSIVE",
+    "pid": 23188,
+    "source": "Offline",
+    "charge": 79.0,
+    "startBeforeCue": true,
+    "ownRequestsBeforeLaunch": 0,
+    "runningPowerRead": {
+      "utc": "2026-12-04T12:38:44.6274003-03:00",
+      "completedUtc": "2026-12-04T12:38:44.6677714-03:00",
+      "startTick": 2702257759111,
+      "endTick": 2702258173843,
+      "observerPid": 11488,
+      "session": 4,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": [
+        {
+          "category": "SYSTEM",
+          "expectedReason": true
+        }
+      ]
+    },
+    "conservativeActiveSeconds": 13.5881769,
+    "stoppingObservedBySeconds": 13.4404631,
+    "ownerConfirmedClose": "X, then Stop and Exit",
+    "stoppedBeforeExit": false,
+    "exitCode": 0,
+    "ownRequestsAfterExit": 0
+  },
+  "finalSource": "Online",
+  "planAndTimersMatched": true,
+  "ownProcessGone": true,
+  "readerFinished": true,
+  "finalOwnRequests": 0,
+  "forcedTermination": false
+}

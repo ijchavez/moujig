@@ -1,0 +1,27 @@
+{
+  "name": "PERF-06-B1-1",
+  "pid": 17240,
+  "creationTicks": 639319876597852003,
+  "session": 4,
+  "window": 1313636,
+  "button": 199154,
+  "status": 592660,
+  "options": [
+    265010,
+    395680,
+    461678,
+    199506
+  ],
+  "exe": "<isolated-release>/MouJig.exe",
+  "launchedTick": 2623609211298,
+  "campaignDeadline": 2632608779822,
+  "rev24": false,
+  "visibility": "Hidden",
+  "startSource": "operator / Explorer notification-area menu",
+  "stopSource": "operator / Explorer notification-area menu",
+  "fixtureHwnd": 2951760,
+  "dpi": 120,
+  "releaseSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "mode": "Keep Awake",
+  "preferencesSha256": "B351E6D9BD07CB7207408F34954671A3CB7E60487BA9901A2DD776BF855C8F8B"
+}

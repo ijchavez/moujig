@@ -1,0 +1,4 @@
+{"event":"minimize-dispatch","tick":2623626365591,"utc":"2026-12-04T13:27:41.4856023+00:00","data":{"origin":"controller","pid":17240,"before":"Visible"}}
+{"event":"minimize-observed","tick":2623627026187,"utc":"2026-12-04T13:27:41.5541189+00:00","data":{"after":"Hidden","uiaQueryKeptWindowHidden":true}}
+{"event":"start-cue","tick":2623638846540,"utc":"2026-12-04T13:27:42.7361619+00:00","data":{"origin":"operator / Explorer notification-area menu","powerBefore":{"utc":"2026-12-04T10:27:42.3385375-03:00","completedUtc":"2026-12-04T10:27:42.364156-03:00","startTick":2623634877935,"endTick":2623635133363,"observerPid":30820,"session":4,"exitCode":0,"parsed":true,"requests":[]},"before":"Stopped"}}
+{"event":"stop-cue","tick":2624476969631,"utc":"2026-12-04T13:29:06.5484661+00:00","data":{"ageSeconds":75.3393311,"origin":"operator / Explorer notification-area menu","before":"Running"}}

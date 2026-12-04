@@ -1,0 +1,27 @@
+{
+  "elapsedSeconds": 249.9002154,
+  "matchingPromptOrApp": [],
+  "powerQuery": {
+    "utc": "2026-12-04T15:27:09.8564248-03:00",
+    "completedUtc": "2026-12-04T15:27:09.8766837-03:00",
+    "startTick": 2803310053748,
+    "endTick": 2803310256330,
+    "observerPid": 45916,
+    "session": 4,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "tick": 2803303225974,
+  "completeTick": 2803318046531,
+  "readerFinished": true,
+  "planAndTimersMatched": true,
+  "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4",
+  "residualPids": [],
+  "battery": "High",
+  "utc": "2026-12-04T18:27:09.1741576+00:00",
+  "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+  "source": "Online",
+  "charge": 75.0,
+  "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)"
+}

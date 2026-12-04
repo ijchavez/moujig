@@ -1,0 +1,628 @@
+{
+  "result": "INCONCLUSIVE",
+  "beganTick": 2699795174964,
+  "deadlineTick": 2706995174964,
+  "frequency": 10000000,
+  "session": 4,
+  "readerRole": "powercfg /requests only",
+  "release": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "trials": [
+    {
+      "sourceExpected": "Online",
+      "result": "PASS",
+      "before": {
+        "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+        "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+        "charge": 79.0,
+        "source": "Online",
+        "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4",
+        "battery": "High"
+      },
+      "pid": 4268,
+      "standardUser": true,
+      "displayOn": false,
+      "powerBefore": {
+        "utc": "2026-12-04T12:34:49.821638-03:00",
+        "completedUtc": "2026-12-04T12:34:49.857622-03:00",
+        "startTick": 2699909702071,
+        "endTick": 2699910067834,
+        "observerPid": 52748,
+        "session": 4,
+        "exitCode": 0,
+        "parsed": true,
+        "requests": []
+      },
+      "start": {
+        "armed": true,
+        "lowerBoundTick": 2700241676736,
+        "observed": {
+          "action": "Stop session",
+          "state": "Running",
+          "stopped": false,
+          "startAvailable": true,
+          "visible": true,
+          "beginTick": 2700242440726,
+          "modeEditable": false,
+          "displayEditable": false
+        },
+        "detectedTick": 2700242674719
+      },
+      "running": {
+        "visible": true,
+        "tick": 2700242717122,
+        "startTick": 2700241676736
+      },
+      "powerRunning": {
+        "utc": "2026-12-04T12:35:23.2974182-03:00",
+        "completedUtc": "2026-12-04T12:35:23.334834-03:00",
+        "startTick": 2700244464039,
+        "endTick": 2700244840925,
+        "observerPid": 52748,
+        "session": 4,
+        "exitCode": 0,
+        "parsed": true,
+        "requests": [
+          {
+            "category": "SYSTEM",
+            "expectedReason": true
+          }
+        ]
+      },
+      "stopped": {
+        "afterEmergencyClose": false,
+        "observed": {
+          "action": "Start session",
+          "state": "Stopped",
+          "stopped": true,
+          "startAvailable": true,
+          "visible": true,
+          "beginTick": 2700400415433,
+          "modeEditable": true,
+          "displayEditable": true
+        },
+        "tick": 2700400670662,
+        "startTick": 2700241676736,
+        "activeSeconds": 15.8993926
+      },
+      "activeSeconds": 15.8993926,
+      "postTargetSeconds": 31.5,
+      "postEndTick": 2700715920205,
+      "liveStoppedSeconds": 31.5249543,
+      "liveAtPostEnd": true,
+      "postPower": [
+        {
+          "utc": "2026-12-04T12:35:39.2812-03:00",
+          "completedUtc": "2026-12-04T12:35:39.3113561-03:00",
+          "startTick": 2700404305481,
+          "endTick": 2700404600473,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:40.0283908-03:00",
+          "completedUtc": "2026-12-04T12:35:40.0776128-03:00",
+          "startTick": 2700411768986,
+          "endTick": 2700412265522,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:40.7859916-03:00",
+          "completedUtc": "2026-12-04T12:35:40.8391194-03:00",
+          "startTick": 2700419350980,
+          "endTick": 2700419885434,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:41.5475735-03:00",
+          "completedUtc": "2026-12-04T12:35:41.5973846-03:00",
+          "startTick": 2700426964704,
+          "endTick": 2700427459378,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:42.3109901-03:00",
+          "completedUtc": "2026-12-04T12:35:42.3539186-03:00",
+          "startTick": 2700434599845,
+          "endTick": 2700435029242,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:43.0710064-03:00",
+          "completedUtc": "2026-12-04T12:35:43.1220789-03:00",
+          "startTick": 2700442195126,
+          "endTick": 2700442707573,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:43.8314884-03:00",
+          "completedUtc": "2026-12-04T12:35:43.8871926-03:00",
+          "startTick": 2700449804052,
+          "endTick": 2700450361225,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:44.5949837-03:00",
+          "completedUtc": "2026-12-04T12:35:44.6431039-03:00",
+          "startTick": 2700457442524,
+          "endTick": 2700457916195,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:45.358222-03:00",
+          "completedUtc": "2026-12-04T12:35:45.4145183-03:00",
+          "startTick": 2700465073270,
+          "endTick": 2700465634908,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:46.1211144-03:00",
+          "completedUtc": "2026-12-04T12:35:46.1781201-03:00",
+          "startTick": 2700472705858,
+          "endTick": 2700473272673,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:46.8826291-03:00",
+          "completedUtc": "2026-12-04T12:35:46.9356333-03:00",
+          "startTick": 2700480312141,
+          "endTick": 2700480844013,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:47.6459763-03:00",
+          "completedUtc": "2026-12-04T12:35:47.6999433-03:00",
+          "startTick": 2700487946538,
+          "endTick": 2700488489848,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:48.4060689-03:00",
+          "completedUtc": "2026-12-04T12:35:48.457099-03:00",
+          "startTick": 2700495552664,
+          "endTick": 2700496061353,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:49.1667167-03:00",
+          "completedUtc": "2026-12-04T12:35:49.2446594-03:00",
+          "startTick": 2700503153372,
+          "endTick": 2700503938834,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:49.95722-03:00",
+          "completedUtc": "2026-12-04T12:35:49.9925751-03:00",
+          "startTick": 2700511057405,
+          "endTick": 2700511419233,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:50.7018764-03:00",
+          "completedUtc": "2026-12-04T12:35:50.741882-03:00",
+          "startTick": 2700518513396,
+          "endTick": 2700518905333,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:51.450834-03:00",
+          "completedUtc": "2026-12-04T12:35:51.5017526-03:00",
+          "startTick": 2700525997547,
+          "endTick": 2700526508195,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:52.212112-03:00",
+          "completedUtc": "2026-12-04T12:35:52.2758537-03:00",
+          "startTick": 2700533616242,
+          "endTick": 2700534249482,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:52.9879625-03:00",
+          "completedUtc": "2026-12-04T12:35:53.0376014-03:00",
+          "startTick": 2700541372902,
+          "endTick": 2700541865018,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:53.7512045-03:00",
+          "completedUtc": "2026-12-04T12:35:53.8114281-03:00",
+          "startTick": 2700548999735,
+          "endTick": 2700549604041,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:54.5264177-03:00",
+          "completedUtc": "2026-12-04T12:35:54.5729754-03:00",
+          "startTick": 2700556750435,
+          "endTick": 2700557220030,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:55.2922584-03:00",
+          "completedUtc": "2026-12-04T12:35:55.3373005-03:00",
+          "startTick": 2700564412443,
+          "endTick": 2700564863537,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:56.0431948-03:00",
+          "completedUtc": "2026-12-04T12:35:56.0974879-03:00",
+          "startTick": 2700571943406,
+          "endTick": 2700572461446,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:56.8048613-03:00",
+          "completedUtc": "2026-12-04T12:35:56.8472049-03:00",
+          "startTick": 2700579537184,
+          "endTick": 2700579960463,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:57.5523995-03:00",
+          "completedUtc": "2026-12-04T12:35:57.6043289-03:00",
+          "startTick": 2700587011612,
+          "endTick": 2700587535137,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:58.3141125-03:00",
+          "completedUtc": "2026-12-04T12:35:58.3663464-03:00",
+          "startTick": 2700594633059,
+          "endTick": 2700595154484,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:59.0750136-03:00",
+          "completedUtc": "2026-12-04T12:35:59.1304148-03:00",
+          "startTick": 2700602235902,
+          "endTick": 2700602790174,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:35:59.8357825-03:00",
+          "completedUtc": "2026-12-04T12:35:59.8865846-03:00",
+          "startTick": 2700609850100,
+          "endTick": 2700610352885,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:00.5957001-03:00",
+          "completedUtc": "2026-12-04T12:36:00.6338565-03:00",
+          "startTick": 2700617450708,
+          "endTick": 2700617828956,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:01.3422844-03:00",
+          "completedUtc": "2026-12-04T12:36:01.3838346-03:00",
+          "startTick": 2700624911239,
+          "endTick": 2700625333653,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:02.1020841-03:00",
+          "completedUtc": "2026-12-04T12:36:02.1582295-03:00",
+          "startTick": 2700632512295,
+          "endTick": 2700633067145,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:02.8735991-03:00",
+          "completedUtc": "2026-12-04T12:36:02.9313183-03:00",
+          "startTick": 2700640222197,
+          "endTick": 2700640806529,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:03.6520555-03:00",
+          "completedUtc": "2026-12-04T12:36:03.6980269-03:00",
+          "startTick": 2700648010266,
+          "endTick": 2700648476220,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:04.4128847-03:00",
+          "completedUtc": "2026-12-04T12:36:04.4648899-03:00",
+          "startTick": 2700655615500,
+          "endTick": 2700656139386,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:05.1752491-03:00",
+          "completedUtc": "2026-12-04T12:36:05.229857-03:00",
+          "startTick": 2700663241469,
+          "endTick": 2700663785233,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:05.9359221-03:00",
+          "completedUtc": "2026-12-04T12:36:05.9901595-03:00",
+          "startTick": 2700670849119,
+          "endTick": 2700671394394,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:06.6981809-03:00",
+          "completedUtc": "2026-12-04T12:36:06.7523085-03:00",
+          "startTick": 2700678476659,
+          "endTick": 2700679010056,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:07.4579221-03:00",
+          "completedUtc": "2026-12-04T12:36:07.493598-03:00",
+          "startTick": 2700686076628,
+          "endTick": 2700686430104,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:08.2021804-03:00",
+          "completedUtc": "2026-12-04T12:36:08.2559305-03:00",
+          "startTick": 2700693513817,
+          "endTick": 2700694047874,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:08.9641345-03:00",
+          "completedUtc": "2026-12-04T12:36:09.0201377-03:00",
+          "startTick": 2700701135440,
+          "endTick": 2700701689144,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        },
+        {
+          "utc": "2026-12-04T12:36:09.7427606-03:00",
+          "completedUtc": "2026-12-04T12:36:09.7840828-03:00",
+          "startTick": 2700708914177,
+          "endTick": 2700709335198,
+          "observerPid": 52748,
+          "session": 4,
+          "exitCode": 0,
+          "parsed": true,
+          "requests": []
+        }
+      ],
+      "error": "Manual Exit not confirmed",
+      "exited": true,
+      "exitCode": 0,
+      "postStateSamples": 487,
+      "exit": {
+        "tick": 2700945122290,
+        "exitCode": 0
+      },
+      "powerAfterExit": {
+        "utc": "2026-12-04T12:38:33.3212705-03:00",
+        "completedUtc": "2026-12-04T12:38:33.3442114-03:00",
+        "startTick": 2702144742543,
+        "endTick": 2702144941081,
+        "observerPid": 11488,
+        "session": 4,
+        "exitCode": 0,
+        "parsed": true,
+        "requests": []
+      },
+      "stopInitiatedBySeconds": 15.8993926,
+      "review": "Owner confirmed manual Exit. The initial observer ended its local Exit wait just before the clean exit. Post-exit request absence verified by the resumed reader. The original campaign clock and active charge are retained."
+    },
+    {
+      "sourceExpected": "Offline",
+      "result": "INCONCLUSIVE",
+      "before": {
+        "source": "Offline",
+        "battery": "High",
+        "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+        "charge": 79.0,
+        "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+        "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4"
+      },
+      "pid": 23188,
+      "standardUser": true,
+      "displayOn": false,
+      "error": "Invalid baseline or early Start",
+      "exited": true,
+      "exitCode": 0,
+      "postStateSamples": 0
+    }
+  ],
+  "initial": {
+    "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+    "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "charge": 79.0,
+    "source": "Online",
+    "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4",
+    "battery": "High"
+  },
+  "readerPid": 11488,
+  "battery": {
+    "source": "Offline",
+    "battery": "High",
+    "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "charge": 79.0,
+    "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+    "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4"
+  },
+  "final": {
+    "source": "Online",
+    "battery": "High",
+    "plan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+    "charge": 78.0,
+    "sleep": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Suspender)\r\n    Alias de GUID: SUB_SLEEP\r\n    GUID de configuración de energía: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Suspender tras)\r\n      Alias de GUID: STANDBYIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x00000258",
+    "display": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)\r\n  Alias de GUID: SCHEME_BALANCED\r\n  GUID de subgrupo: 7516b95f-f776-4464-8c53-06167f40cc99  (Pantalla)\r\n    Alias de GUID: SUB_VIDEO\r\n    GUID de configuración de energía: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Apagar la pantalla tras)\r\n      Alias de GUID: VIDEOIDLE\r\n      Mínima configuración posible: 0x00000000\r\n      Máxima configuración posible: 0xffffffff\r\n      Incremento de configuración posible: 0x00000001\r\n      Unidades de configuración posibles: Segundos:\r\n    Índice de configuración de corriente alterna actual: 0x00000000\r\n    Índice de configuración de corriente continua actual: 0x000000b4"
+  },
+  "planRestored": true,
+  "ownProcessGone": true,
+  "finalPower": {
+    "utc": "2026-12-04T12:38:59.2400328-03:00",
+    "completedUtc": "2026-12-04T12:38:59.279276-03:00",
+    "startTick": 2702403891672,
+    "endTick": 2702404282174,
+    "observerPid": 11488,
+    "session": 4,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "totalActiveSeconds": 15.8993926,
+  "readerFinished": true,
+  "elapsedSeconds": 262.3588633
+}
