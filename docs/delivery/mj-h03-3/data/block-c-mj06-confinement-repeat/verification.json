@@ -1,0 +1,657 @@
+{
+  "result": "INCONCLUSIVE",
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "activations": 1,
+  "wide": {
+    "dx": 1,
+    "dy": 0,
+    "injected": 1,
+    "durationSeconds": 27.9369968
+  },
+  "narrow": {
+    "eligibleSlotsWithNoInjectedMoves": 1,
+    "predictedTick": 6290556689828,
+    "position": [
+      1333,
+      1077
+    ],
+    "probedX": [
+      1317,
+      1349
+    ],
+    "sampleCount": 74,
+    "windowFirstTick": 6290541732672,
+    "windowLastTick": 6290576198430,
+    "firstIdleMs": 28500,
+    "firstRestoredSampleTick": 6290602235289,
+    "maxSecondsAppliedToFirstRestoredSample": 34.5243324
+  },
+  "released": {
+    "originalBoundsConfirmed": true,
+    "eligibleMotionSlotsObserved": 0,
+    "firstRestoredSampleUtc": "2026-12-08T19:19:10.0845509+00:00"
+  },
+  "activeSeconds": 67.289009,
+  "campaignSeconds": 133.4395438,
+  "postStopSeconds": 31.0107389,
+  "postStopSamples": 644,
+  "exitCode": 0,
+  "fixtureSources": {
+    "ClipFixture.cs": "cab254b0ae6b88b6811d1c46f31814d8b87b70ec9603f3897fdf91e8cd0643da",
+    "Observe-Confinement.ps1": "d17137992ff6ed8378699930c408ad97622c66a095004323f5908d2a2c0f6247",
+    "Run-Confinement.ps1": "52c503d07b2cd762aebf7511cee8a3f629ce861212ff63647d4ab458802ba7b3",
+    "Watch-Confinement.ps1": "d58c37a6f1143e10ba7534e2965e4e4b3300808f96e6ac1363e7e160871576a7"
+  },
+  "guard": [
+    {
+      "kind": "ready",
+      "tick": 6289743323551,
+      "message": "Local watchdog verified observer session and original clip."
+    },
+    {
+      "kind": "done",
+      "tick": 6291071101919,
+      "message": "Original cursor bounds verified."
+    }
+  ],
+  "events": [
+    {
+      "kind": "baseline",
+      "utc": "2026-12-08T19:17:43.3638400+00:00",
+      "tick": 6289735020916,
+      "data": {
+        "releaseFiles": 11,
+        "frequency": 10000000,
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        },
+        "session": 5,
+        "standardUser": true
+      }
+    },
+    {
+      "kind": "isolated-stopped",
+      "utc": "2026-12-08T19:17:44.8099951+00:00",
+      "tick": 6289749489486,
+      "data": {
+        "pid": 8596,
+        "intervalSeconds": 30,
+        "nominalPixels": 2,
+        "mode": "Mouse Jiggler"
+      }
+    },
+    {
+      "kind": "fixture-gate",
+      "utc": "2026-12-08T19:17:45.0755521+00:00",
+      "tick": 6289752145057,
+      "data": {
+        "escapeSource": "WM_KEYDOWN to fixture window",
+        "stopped": true,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "actualApplicationRead": true,
+        "reason": "escape",
+        "path": "escape",
+        "durationSeconds": 0.0266671,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "kind": "fixture-gate",
+      "utc": "2026-12-08T19:17:45.1519826+00:00",
+      "tick": 6289752909436,
+      "data": {
+        "escapeSource": null,
+        "stopped": true,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "actualApplicationRead": true,
+        "reason": "lost-focus",
+        "path": "lost-focus",
+        "durationSeconds": 0.0118853,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "kind": "fixture-gate",
+      "utc": "2026-12-08T19:17:45.2362527+00:00",
+      "tick": 6289753752142,
+      "data": {
+        "escapeSource": null,
+        "stopped": true,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "actualApplicationRead": true,
+        "reason": "close",
+        "path": "close",
+        "durationSeconds": 0.0077225,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "kind": "fixture-gate",
+      "utc": "2026-12-08T19:17:45.2761593+00:00",
+      "tick": 6289754151279,
+      "data": {
+        "escapeSource": null,
+        "stopped": true,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "actualApplicationRead": true,
+        "reason": "error",
+        "path": "error",
+        "durationSeconds": 0.0079186,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "kind": "fixture-gate",
+      "utc": "2026-12-08T19:17:47.0932149+00:00",
+      "tick": 6289772321828,
+      "data": {
+        "escapeSource": null,
+        "stopped": true,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "actualApplicationRead": true,
+        "reason": "local-timeout",
+        "path": "local-timeout",
+        "durationSeconds": 1.4268016,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "kind": "fixture-ready",
+      "utc": "2026-12-08T19:17:47.1161017+00:00",
+      "tick": 6289772550639,
+      "data": {
+        "allReleasePaths": true,
+        "stoppedRelease": true,
+        "original": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      }
+    },
+    {
+      "kind": "operator-escape-gate",
+      "utc": "2026-12-08T19:17:57.4501553+00:00",
+      "tick": 6289875891240,
+      "data": {
+        "manualHookEvents": 5,
+        "state": "Stopped",
+        "clip": {
+          "Left": 1552,
+          "Top": 1042,
+          "Right": 1569,
+          "Bottom": 1059
+        }
+      }
+    },
+    {
+      "kind": "start-cue",
+      "utc": "2026-12-08T19:18:03.1715315+00:00",
+      "tick": 6289933104958,
+      "data": {
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "release": "escape",
+        "manualHookEvents": 142,
+        "state": "Stopped"
+      }
+    },
+    {
+      "kind": "start",
+      "utc": "2026-12-08T19:18:05.5748449+00:00",
+      "tick": 6289957138120,
+      "data": {
+        "state": "Running",
+        "upperTick": 6289957092936,
+        "lowerTick": 6289956177194,
+        "armed": true
+      }
+    },
+    {
+      "kind": "clip-applied",
+      "utc": "2026-12-08T19:18:07.6193172+00:00",
+      "tick": 6289977582840,
+      "data": {
+        "phase": "wide",
+        "actual": {
+          "Left": 1252,
+          "Top": 1007,
+          "Right": 1413,
+          "Bottom": 1148
+        },
+        "rect": {
+          "Left": 1252,
+          "Top": 1007,
+          "Right": 1413,
+          "Bottom": 1148
+        },
+        "deadlineMs": 80000
+      }
+    },
+    {
+      "kind": "wide-motion",
+      "utc": "2026-12-08T19:18:35.5543886+00:00",
+      "tick": 6290256933605,
+      "data": {
+        "pulse": 1.0,
+        "after": {
+          "valid": true,
+          "bounds": {
+            "Left": 1252,
+            "Top": 1007,
+            "Right": 1413,
+            "Bottom": 1148
+          },
+          "input": 629012203,
+          "x": 1333,
+          "eventTick": 6290256689828,
+          "manual": 241,
+          "inject": 1,
+          "fg": true,
+          "y": 1077,
+          "tick": 6290256727319,
+          "idle": 0
+        },
+        "before": {
+          "valid": true,
+          "bounds": {
+            "Left": 1252,
+            "Top": 1007,
+            "Right": 1413,
+            "Bottom": 1148
+          },
+          "input": 628984281,
+          "x": 1332,
+          "eventTick": 0,
+          "manual": 241,
+          "inject": 0,
+          "fg": true,
+          "y": 1077,
+          "tick": 6290256272371,
+          "idle": 27875
+        },
+        "dx": 1,
+        "injectionCount": 1,
+        "dy": 0
+      }
+    },
+    {
+      "kind": "clip-released",
+      "utc": "2026-12-08T19:18:35.5566808+00:00",
+      "tick": 6290256956472,
+      "data": {
+        "reason": "wide-observed",
+        "releaseTick": 6290256945945,
+        "phase": "wide",
+        "appliedTick": 6289977575977,
+        "durationSeconds": 27.9369968,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      }
+    },
+    {
+      "kind": "clip-applied",
+      "utc": "2026-12-08T19:18:35.5602261+00:00",
+      "tick": 6290256991965,
+      "data": {
+        "phase": "narrow",
+        "actual": {
+          "Left": 1326,
+          "Top": 1069,
+          "Right": 1341,
+          "Bottom": 1086
+        },
+        "rect": {
+          "Left": 1326,
+          "Top": 1069,
+          "Right": 1341,
+          "Bottom": 1086
+        },
+        "deadlineMs": 80000
+      }
+    },
+    {
+      "kind": "narrow-suppressed",
+      "utc": "2026-12-08T19:19:07.5386567+00:00",
+      "tick": 6290576776192,
+      "data": {
+        "after": {
+          "valid": true,
+          "bounds": {
+            "Left": 1326,
+            "Top": 1069,
+            "Right": 1341,
+            "Bottom": 1086
+          },
+          "input": 629012203,
+          "x": 1333,
+          "eventTick": 6290256689828,
+          "manual": 241,
+          "inject": 1,
+          "fg": true,
+          "y": 1077,
+          "tick": 6290576726230,
+          "idle": 32000
+        },
+        "pulse": 1,
+        "before": {
+          "valid": true,
+          "bounds": {
+            "Left": 1326,
+            "Top": 1069,
+            "Right": 1341,
+            "Bottom": 1086
+          },
+          "input": 629012203,
+          "x": 1333,
+          "eventTick": 6290256689828,
+          "manual": 241,
+          "inject": 1,
+          "fg": true,
+          "y": 1077,
+          "tick": 6290541732672,
+          "idle": 28500
+        },
+        "predicted": 6290556689828,
+        "injected": 0,
+        "geometry": {
+          "left": 1326,
+          "probedX": [
+            1317,
+            1349
+          ],
+          "rightExclusive": 1341
+        }
+      }
+    },
+    {
+      "kind": "abort",
+      "utc": "2026-12-08T19:19:10.0387336+00:00",
+      "tick": 6290601776962,
+      "data": {
+        "phase": "narrow",
+        "reason": "Manual mouse activity interrupted the observation."
+      }
+    },
+    {
+      "kind": "stop-cue",
+      "utc": "2026-12-08T19:19:10.0867231+00:00",
+      "tick": 6290602256910,
+      "data": {
+        "abort": "Manual mouse activity interrupted the observation.",
+        "completed": false
+      }
+    },
+    {
+      "kind": "stopped",
+      "utc": "2026-12-08T19:19:12.7687736+00:00",
+      "tick": 6290629077409,
+      "data": {
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "fullSequence": false,
+        "afterStopCue": true,
+        "activeSeconds": 67.289009
+      }
+    },
+    {
+      "kind": "exit-cue",
+      "utc": "2026-12-08T19:19:44.5762927+00:00",
+      "tick": 6290947152560,
+      "data": {
+        "start": 6290637026869,
+        "samples": 644,
+        "originalClip": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stationarySeconds": 31.0107389,
+        "end": 6290947134258
+      }
+    },
+    {
+      "kind": "exit",
+      "utc": "2026-12-08T19:19:56.8258514+00:00",
+      "tick": 6291069648233,
+      "data": {
+        "campaignSeconds": 133.4395438,
+        "exitCode": 0,
+        "hookErrors": 0,
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        },
+        "fullSequence": false,
+        "afterExitCue": true,
+        "abort": "Manual mouse activity interrupted the observation."
+      }
+    },
+    {
+      "kind": "observer-postflight",
+      "utc": "2026-12-08T19:19:56.8889225+00:00",
+      "tick": 6291070278946,
+      "data": {
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        },
+        "original": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      }
+    }
+  ],
+  "interruption": [
+    {
+      "Utc": "2026-12-08T19:19:10.0024585+00:00",
+      "Tick": "6290601414369",
+      "Message": "201",
+      "X": "1333",
+      "Y": "1077",
+      "Flags": "0"
+    },
+    {
+      "Utc": "2026-12-08T19:19:10.0523691+00:00",
+      "Tick": "6290601913473",
+      "Message": "202",
+      "X": "1333",
+      "Y": "1077",
+      "Flags": "0"
+    }
+  ]
+}
