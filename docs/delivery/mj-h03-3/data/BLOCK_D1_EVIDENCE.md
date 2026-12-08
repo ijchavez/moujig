@@ -1,6 +1,8 @@
 # Block D.1 — same-account single instance and Restore
 
-**`BLOCK_D1_READY_FOR_OWNER_REVIEW`**, December 8, 2026. The run used the isolated x64 Release from `178ae4428d2c3b97acd8d1e16073bcda7491a80e`. All 11 file hashes matched. Every process in the completed series used the same standard account and active physical console session. The runner used ordinary launches, minimize, Settings open and cancel, warning acknowledgement, and close against the scoped processes. [Release hashes](block-d1/release-sha256.txt) · [Event trace](block-d1/session.jsonl)
+**`OWNER_REVIEW_PASS`**, December 8, 2026, at evidence head `0b4aa82699468fa8395896e9ce9c447fc18f590f`. The owner accepted same-account and same-session Restore, ordinary Exit and recovery, including the closing overlap actually observed in rounds 1–3. Rounds 4–6 retain their `INCONCLUSIVE` overlap result and all measurement limits below apply. The push and pull request CI each reported 183 tests passed. [Push CI](https://github.com/ijchavez/moujig/actions/runs/48108039614) · [Pull request CI](https://github.com/ijchavez/moujig/actions/runs/48108054295)
+
+The run was originally submitted as `BLOCK_D1_READY_FOR_OWNER_REVIEW`. It used the isolated x64 Release from `178ae4428d2c3b97acd8d1e16073bcda7491a80e`. All 11 file hashes matched. Every process in the completed series used the same standard account and active physical console session. The runner used ordinary launches, minimize, Settings open and cancel, warning acknowledgement, and close against the scoped processes. [Release hashes](block-d1/release-sha256.txt) · [Event trace](block-d1/session.jsonl)
 
 | Check | Result | Observed behavior |
 | --- | --- | --- |

@@ -1,10 +1,49 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
-**Bloque D.1 · `BLOCK_D1_READY_FOR_OWNER_REVIEW`.** Pasaron la instancia única en la misma cuenta y sesión, Restore legítimo, el resultado acotado durante el cierre, la recuperación posterior y el relanzamiento limpio. D.2 queda preparado mediante consultas de solo lectura. [Evidencia de D.1](data/BLOCK_D1_EVIDENCE.md) · [Preparación de D.2](data/BLOCK_D2_PREPARATION.md)
+**Bloque D.1 · `OWNER_REVIEW_PASS` al 8 de diciembre de 2026.** El propietario aprobó técnicamente el head `0b4aa82699468fa8395896e9ce9c447fc18f590f`. La CI de push y la del PR registraron 183 pruebas aprobadas cada una, con cero fallos y cero omisiones. La aceptación cubre la instancia única, Restore, salida normal y recuperación dentro de la misma cuenta estándar y sesión, y el solapamiento de cierre observado en las rondas 1–3. Las rondas 4–6 siguen `INCONCLUSIVE` para el solapamiento. [Evidencia de D.1](data/BLOCK_D1_EVIDENCE.md) · [CI de push](https://github.com/ijchavez/moujig/actions/runs/48108039614) · [CI de pull request](https://github.com/ijchavez/moujig/actions/runs/48108054295)
 
 **Estado al 8 de diciembre de 2026.** MJ-06 pasó para los puntos autorizados de la topología existente tras la recuperación física. MJ-07 conserva el `PASS` para la configuración evaluada y REV-24 conserva el `OWNER PASS`. KA-09 mantiene su `PASS` y KA-IDLE queda `DEFERRED` por disponibilidad del propietario hasta nueva autorización expresa. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Recuperación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_EVIDENCE.md)
 
 **Estado al 4 de diciembre de 2026** `KA_09_PASS`. El dueño aprobó B.2 como requisito para continuar la validación nativa. El PASS original en AC y el PASS de recuperación en batería cierran KA-09 en el host S3 evaluado. La primera corrida en batería conserva su resultado inconcluso. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Recuperación en batería](data/BLOCK_C_KA09_BATTERY_PASS.md)
+
+## Inventario pendiente para aprobación
+
+### H03.3 en la estación principal
+
+Los seis escenarios siguen `NOT_EXECUTED`. KA-IDLE conserva además el diferimiento del propietario. El orden propuesto concentra la intervención de pantalla en un turno corto, da a KA-IDLE una ventana propia sin uso de la estación y reúne las transiciones de KA-10 al final de una ventana de mantenimiento, con el apagado al cierre.
+
+| Orden | Escenario | Intervención local, cambio temporal e impacto | Evidencia de cierre |
+| --- | --- | --- | --- |
+| 1 | MJ-06 Cursor confinement | Operador en consola física para evidenciar posiciones, aplicar y liberar un clip temporal con un fixture existente. El puntero queda limitado durante la prueba. | Comparar un intervalo elegible y otro con movimiento suprimido. Verificar liberación del clip, movimiento atribuible tras liberarlo y Stop y Exit normales. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#mj-06--cursor-confinement) |
+| 2 | MJ-06 Topology transition | Operador en consola física, un cambio reversible en un monitor secundario y restauración local. Puede interrumpir esa pantalla brevemente y mover ventanas. | Capturar geometría y movimiento antes, durante y después del cambio. Verificar límites con la nueva geometría y restaurar la configuración original. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#mj-06--topology-transition) |
+| 3 | KA-IDLE | En AC, temporizador de suspensión AC temporal de 120 s y hasta dos despertares locales. Reservar 15 min sin uso de la estación, con un máximo propuesto de 210 s activos. | Comparar A en Stopped, B en Running y C tras liberar SYSTEM. Confirmar suspensión S3 automática en A y C, vigilia en B y restauración del plan y los temporizadores verificada por lectura. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-idle--automatic-s3-sleep) |
+| 4 | KA-10 Lock | Bloqueo y desbloqueo por el propietario en consola. El escritorio interactivo queda inaccesible hasta el desbloqueo. El escenario usa la política de energía vigente. | Correlacionar el bloqueo y el desbloqueo con la sesión, el estado y las solicitudes propias. Verificar liberación, Stop y Exit si el proceso sigue activo. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-10--lock) |
+| 5 | KA-10 Explicit Sleep | Sleep desde Windows y despertar local por el propietario. La estación queda indisponible durante la suspensión. El escenario usa la política de energía vigente. | Confirmar suspensión y reanudación asociadas a la orden explícita. Registrar el estado y las solicitudes al regreso y verificar la limpieza del proceso que sobreviva. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-10--explicit-sleep) |
+| 6 | KA-10 Shutdown | Guardar el trabajo, apagar y volver a encender en forma local. La estación y el control remoto quedan indisponibles hasta el arranque y el retorno del propietario. | Guardar evidencia antes del apagado y correlacionar los eventos al volver. Verificar que el proceso anterior terminó y que el inventario posarranque está libre de solicitudes propias. [Procedimiento](../../testing/H03_NATIVE_EXECUTION_PROTOCOL.md#ka-10--shutdown) |
+
+La aprobación solicitada cubre el inventario y el orden propuesto. Antes de ejecutar cada escenario se confirmarán su ventana, el operador local, las activaciones autorizadas, los límites, los cambios temporales y la recuperación que correspondan.
+
+### Campaña D.2 vinculada con H04
+
+Los cinco casos se trasladan a un laboratorio separado antes de aprobar la release 1.0.0. Hoy siguen `BLOCKED` a la espera de un entorno apto y de autorización de ejecución.
+
+| Caso | Requisito pendiente |
+| --- | --- |
+| SEC-01b · Cross-account isolation | Dos identidades estándar de prueba ya disponibles, con perfiles independientes y Restore de control en cada cuenta. |
+| SEC-01b · Cross-session isolation | Dos sesiones interactivas simultáneas bajo la misma identidad de prueba, observables por separado. |
+| SEC-01b · Remote IPC restriction | Dos nodos de laboratorio, transporte existente verificable y un Restore local de control. La evidencia debe alcanzar el límite remoto que se evalúa. |
+| SEC-04a · Offline Release | Entorno Windows aislado con el candidato de H04, el runtime si corresponde y observación atribuible al proceso. |
+| STARTUP · Effective Windows sign-in startup | Identidad persistente de laboratorio con LocalAppData real. Requiere cambio temporal de preferencias y de la entrada propia de HKCU, cierre e inicio de sesión o reinicio, observación del arranque por Explorer y restauración verificada. |
+
+SEC-01b, SEC-04a y STARTUP permanecen abiertos hasta contar con evidencia de ejecución suficiente o una disposición explícita del propietario. Las revisiones estáticas, las pruebas con dobles y el inventario de capacidades conservan su valor como evidencia parcial. El plan usa recursos de laboratorio existentes y preserva las cuentas, servicios y conectividad de la estación principal. La instalación de hipervisores, la creación de cuentas y la contratación de infraestructura quedan fuera del alcance autorizado. [Preparación de D.2](data/BLOCK_D2_PREPARATION.md) · [Roadmap](../../architecture/ROADMAP.md) · [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)
+
+### Campañas de H03.4
+
+H03.4 conserva seis repeticiones válidas de perfilado pendientes, dos de PERF-03, dos de PERF-04 y dos de PERF-06. H03.2c sigue abierto hasta completar la campaña corta o contar con revisión explícita del propietario. Los soak tests de 8 y 24 horas se programan por separado. [Matriz de rendimiento](../../testing/PERFORMANCE_RESOURCE_MATRIX.md) · [Roadmap](../../architecture/ROADMAP.md)
+
+### Verificación local de esta actualización documental
+
+Con el SDK 10.0.404 pasaron restore y build Release con MSBuild en un solo nodo. El build registró cero errores y cero advertencias. En la primera pasada, el entorno restringido registró ocho fallos de IPC y denegó la conexión del verificador de formato a su canalización local. La repetición en la consola estándar de Windows registró 183 pruebas aprobadas, cero fallos, cero omisiones, TRX válido y formato sin cambios. Pasaron la revisión de enlaces locales y `git diff --check`. Se conservaron las trazas históricas y el diff se limita a Markdown. Estas comprobaciones son locales y se registran aparte de ambas CI y de la validación de hardware.
 
 ## Bloque C · MJ-06, MJ-07 y REV-24
 
@@ -46,9 +85,9 @@ El propietario registró revisión técnica favorable de `4d8a38d7288257b057bf97
 
 El Release aislado conservó los 11 hashes y ejecutó todos los procesos de D.1 con el token estándar de la misma cuenta en la consola física. La instancia `23532` comenzó en Stopped, se ocultó a bandeja y dos lanzamientos legítimos restauraron el mismo PID y HWND. Los secundarios devolvieron 0 y las opciones aisladas del primario se conservaron. Settings abrió y cerró correctamente. La salida normal también devolvió 0. Las lecturas válidas de estado mostraron Stopped durante la serie y no se envió ningún comando de activación. [Trazas de D.1](data/BLOCK_D1_EVIDENCE.md)
 
-En seis rondas con 18 lanzamientos secundarios hubo **15 Restore confirmados** y **tres avisos esperados con código 1**. Tres rondas mostraron solapamiento entre el cliente y el cierre del primario. Los avisos aparecieron antes de 440 ms desde el lanzamiento. Las otras tres rondas quedaron inconclusas para el solapamiento porque los secundarios terminaron antes de que el cierre deshabilitara Start. Después de los avisos se abrió el nuevo primario `24356`, se confirmó otro Restore legítimo y todos los procesos salieron. La evidencia de tiempos mide el proceso y la ventana. Los plazos de conexión y respuesta de ADR-010 siguieron activos en el Release. No se confirmó ningún defecto productivo. [Verificación y límites de la medición](data/block-d1/verification.json)
+En seis rondas con 18 lanzamientos secundarios hubo **15 Restore confirmados** y **tres avisos esperados con código 1**. Las rondas 1–3 mostraron solapamiento entre clientes vivos y el cierre observado del primario. Los avisos aparecieron a los **374,3 ms**, **439,1 ms** y **363,9 ms** desde el lanzamiento. Las rondas 4–6 quedaron inconclusas para solapamiento porque sus nueve secundarios terminaron antes de que el cierre deshabilitara Start. Después de los avisos se abrió el nuevo primario `24356`, se confirmó otro Restore legítimo y todos los procesos salieron. La serie terminó sin defectos productivos confirmados. La medición cubre procesos y ventanas, con 15 lecturas de UI vacías, cuatro marcas de salida del sistema operativo ausentes y observaciones monotónicas de salida disponibles. La captura carece de marcas para los mensajes individuales de la canalización. El foco de teclado quedó sujeto a Windows. Los plazos de ADR-010 siguieron activos en el Release. [Verificación y límites de la medición](data/block-d1/verification.json)
 
-El observador inicial requirió corregir la consulta del token, la identificación del botón del aviso y el manejo de lecturas vacías durante Restore. Los intentos parciales se preservaron. Las comprobaciones locales de restore, build Release, formato y las 183 pruebas pasaron, con nombres idénticos a la referencia y freeze R1.1 verificado. D.2 queda a la espera de autorizar un entorno Windows separado, las identidades o sesiones y el transporte de laboratorio que corresponda a cada caso. [Intentos del observador](data/block-d1/observer-attempts.json) · [Alternativas para D.2](data/BLOCK_D2_PREPARATION.md)
+El observador inicial requirió corregir la consulta del token, la identificación del botón del aviso y el manejo de lecturas vacías durante Restore. La lectura nativa de la casilla de minimización tampoco reflejó su estado marcado. La verificación de preferencias se apoyó en los hashes, las selecciones observadas y el comportamiento real de ocultar y restaurar. Los intentos parciales se preservaron. En la entrega original de D.1 pasaron restore, build Release, formato y las 183 pruebas locales, con nombres idénticos a la referencia y freeze R1.1 verificado. [Intentos del observador](data/block-d1/observer-attempts.json) · [Evidencia de D.1](data/BLOCK_D1_EVIDENCE.md)
 
 ## Bloque B.2 · Cierre funcional aprobado
 
