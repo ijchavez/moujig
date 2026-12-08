@@ -1,0 +1,802 @@
+[
+  {
+    "localEvidenceDirectory": "block-d1-20261208",
+    "disposition": "The first child token role query failed. A separate identity-checked read showed the isolated window was Stopped before ordinary close with code 0.",
+    "closeout": [
+      {
+        "scope": "Stopped launch during observer initialization",
+        "pid": 35848,
+        "closed": true,
+        "code": 0,
+        "state": "Stopped"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "preflight",
+        "label": "D.1",
+        "tick": 6187116722214,
+        "utc": "2026-12-08T16:26:41.5332634+00:00",
+        "data": {
+          "consoleSession": 5,
+          "sourceSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+          "clientBudgetMs": 3000,
+          "standardUser": true,
+          "ownPreferencesExist": false,
+          "ownStartupEntryExists": false,
+          "session": 5,
+          "connectionBudgetMs": 2000,
+          "releaseFiles": 11,
+          "timeMap": {
+            "utc": "2026-12-08T16:26:41.4043294+00:00",
+            "frequency": 10000000,
+            "tick": 6187115479665
+          }
+        }
+      }
+    ]
+  },
+  {
+    "localEvidenceDirectory": "block-d1-20261208-recovery",
+    "disposition": "Two ordinary restores succeeded. A close-race client displayed the expected Restore warning, but the observer assumed an English OK caption. Process cleanup was verified before rerunning. The warning client exit code was unavailable in this attempt.",
+    "closeout": [],
+    "evidence": [
+      {
+        "kind": "preflight",
+        "label": "D.1",
+        "tick": 6187742325336,
+        "utc": "2026-12-08T16:27:44.0935765+00:00",
+        "data": {
+          "consoleSession": 5,
+          "clientBudgetMs": 3000,
+          "sourceSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+          "ownPreferencesExist": false,
+          "ownStartupEntryExists": false,
+          "releaseFiles": 11,
+          "connectionBudgetMs": 2000,
+          "timeMap": {
+            "frequency": 10000000,
+            "utc": "2026-12-08T16:27:43.9618344+00:00",
+            "tick": 6187741055440
+          },
+          "standardUser": true,
+          "session": 5
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary",
+        "tick": 6187752834683,
+        "utc": "2026-12-08T16:27:45.1445159+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:27:45.1195723Z",
+          "exitCode": 0,
+          "observedTick": 6187752726438,
+          "pid": 50240
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary",
+        "tick": 6187753038710,
+        "utc": "2026-12-08T16:27:45.1649196+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 22548,
+          "primaryHwnd": 10750564,
+          "secondaryPid": 50240,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323440641616432,
+          "secondaryBirthToExitMs": 266.7584,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary-calibration",
+        "tick": 6187759036296,
+        "utc": "2026-12-08T16:27:45.7646686+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:27:45.7537784Z",
+          "exitCode": 0,
+          "observedTick": 6187759034411,
+          "pid": 38280
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary-calibration",
+        "tick": 6187759074985,
+        "utc": "2026-12-08T16:27:45.7685298+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 22548,
+          "primaryHwnd": 10750564,
+          "secondaryPid": 38280,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323440641616432,
+          "secondaryBirthToExitMs": 260.9279,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "initial-primary",
+        "tick": 6187759110856,
+        "utc": "2026-12-08T16:27:45.7721244+00:00",
+        "data": {
+          "after": 6187759109178,
+          "before": 6187759107968,
+          "command": "WM_CLOSE",
+          "utc": "2026-12-08T16:27:45.7719541+00:00"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-primary",
+        "tick": 6187760228859,
+        "utc": "2026-12-08T16:27:45.8839171+00:00",
+        "data": {
+          "exitUtc": "1601-01-01T00:00:00.0000000Z",
+          "exitCode": 0,
+          "observedTick": 6187760227851,
+          "pid": 22548
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "d1-race-1-primary",
+        "tick": 6187768671954,
+        "utc": "2026-12-08T16:27:46.7282233+00:00",
+        "data": {
+          "after": 6187768668901,
+          "before": 6187768668222,
+          "command": "WM_CLOSE",
+          "utc": "2026-12-08T16:27:46.7279221+00:00"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-primary",
+        "tick": 6187769327725,
+        "utc": "2026-12-08T16:27:46.7938010+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:27:46.7887387Z",
+          "exitCode": 0,
+          "observedTick": 6187769326834,
+          "pid": 16400
+        }
+      },
+      {
+        "kind": "launch-dialog",
+        "label": "d1-race-1-a",
+        "tick": 6187769776262,
+        "utc": "2026-12-08T16:27:46.8386690+00:00",
+        "data": {
+          "warningObservedTick": 6187769659181,
+          "hwnd": 15206690,
+          "expectedRestoreWarning": true,
+          "elapsedFromLaunchMs": 189.382,
+          "pid": 42000
+        }
+      },
+      {
+        "kind": "cleanup-close",
+        "label": "d1-race-1-c",
+        "tick": 6187786645301,
+        "utc": "2026-12-08T16:27:48.5255562+00:00",
+        "data": {
+          "after": 6187786642805,
+          "before": 6187786642368,
+          "command": "WM_CLOSE",
+          "utc": "2026-12-08T16:27:48.5253078+00:00"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-c",
+        "tick": 6187787615114,
+        "utc": "2026-12-08T16:27:48.6225376+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:27:48.6079488Z",
+          "exitCode": 0,
+          "observedTick": 6187787614374,
+          "pid": 43160
+        }
+      }
+    ]
+  },
+  {
+    "localEvidenceDirectory": "block-d1-20261208-final",
+    "disposition": "Two ordinary restores succeeded. The observer withheld one planned close after a transient blank UI text read during restoration. Ordinary cleanup then closed the scoped instance; that scheduled attempt supplies no close-overlap result.",
+    "closeout": [],
+    "evidence": [
+      {
+        "kind": "preflight",
+        "label": "D.1",
+        "tick": 6188338445836,
+        "utc": "2026-12-08T16:28:43.7056245+00:00",
+        "data": {
+          "sourceSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+          "ownPreferencesExist": false,
+          "ownStartupEntryExists": false,
+          "releaseFiles": 11,
+          "standardUser": true,
+          "connectionBudgetMs": 2000,
+          "clientBudgetMs": 3000,
+          "session": 5,
+          "timeMap": {
+            "frequency": 10000000,
+            "tick": 6188337179820,
+            "utc": "2026-12-08T16:28:43.5743586+00:00"
+          },
+          "consoleSession": 5
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary",
+        "tick": 6188348763750,
+        "utc": "2026-12-08T16:28:44.7374245+00:00",
+        "data": {
+          "pid": 27408,
+          "exitCode": 0,
+          "exitUtc": "2026-12-08T16:28:44.6994744Z",
+          "observedTick": 6188348640797
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary",
+        "tick": 6188348966448,
+        "utc": "2026-12-08T16:28:44.7576867+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 7516,
+          "primaryHwnd": 5966614,
+          "secondaryPid": 27408,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323441237710780,
+          "secondaryBirthToExitMs": 251.4107,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary-calibration",
+        "tick": 6188355132898,
+        "utc": "2026-12-08T16:28:45.3743176+00:00",
+        "data": {
+          "pid": 24488,
+          "exitCode": 0,
+          "exitUtc": "2026-12-08T16:28:45.3596800Z",
+          "observedTick": 6188355132166
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary-calibration",
+        "tick": 6188355158930,
+        "utc": "2026-12-08T16:28:45.3769362+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 7516,
+          "primaryHwnd": 5966614,
+          "secondaryPid": 24488,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323441237710780,
+          "secondaryBirthToExitMs": 245.6819,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "initial-primary",
+        "tick": 6188355202299,
+        "utc": "2026-12-08T16:28:45.3812702+00:00",
+        "data": {
+          "after": 6188355200358,
+          "before": 6188355198695,
+          "command": "WM_CLOSE",
+          "utc": "2026-12-08T16:28:45.3810768+00:00"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-primary",
+        "tick": 6188356340939,
+        "utc": "2026-12-08T16:28:45.4951257+00:00",
+        "data": {
+          "pid": 7516,
+          "exitCode": 0,
+          "exitUtc": "2026-12-08T16:28:45.4915621Z",
+          "observedTick": 6188356339887
+        }
+      },
+      {
+        "kind": "cleanup-close",
+        "label": "d1-race-1-primary",
+        "tick": 6188367303049,
+        "utc": "2026-12-08T16:28:46.5913384+00:00",
+        "data": {
+          "after": 6188367299678,
+          "before": 6188367298619,
+          "command": "WM_CLOSE",
+          "utc": "2026-12-08T16:28:46.5910052+00:00"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-primary",
+        "tick": 6188368508516,
+        "utc": "2026-12-08T16:28:46.7118817+00:00",
+        "data": {
+          "pid": 60584,
+          "exitCode": 0,
+          "exitUtc": "2026-12-08T16:28:46.6950152Z",
+          "observedTick": 6188368506896
+        }
+      }
+    ]
+  },
+  {
+    "localEvidenceDirectory": "block-d1-20261208-complete",
+    "disposition": "An expected close-race warning was observed. The dialog exposed its single confirmation button as native ID 2. The observer originally handled only ID 1. After closing the warning through its verified button, the completed run handled both dialog IDs. The separate cleanup did not retain that client exit code.",
+    "closeout": [
+      {
+        "pid": 11768,
+        "expectedWarning": true,
+        "nativeDismissal": true,
+        "exitCode": null
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "preflight",
+        "label": "D.1",
+        "tick": 6188686495739,
+        "utc": "2026-12-08T16:29:18.5106140+00:00",
+        "data": {
+          "timeMap": {
+            "tick": 6188685339131,
+            "frequency": 10000000,
+            "utc": "2026-12-08T16:29:18.3914093+00:00"
+          },
+          "ownPreferencesExist": false,
+          "connectionBudgetMs": 2000,
+          "standardUser": true,
+          "clientBudgetMs": 3000,
+          "consoleSession": 5,
+          "ownStartupEntryExists": false,
+          "session": 5,
+          "releaseFiles": 11,
+          "sourceSha": "178ae4428d2c3b97acd8d1e16073bcda7491a80e"
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary",
+        "tick": 6188696491477,
+        "utc": "2026-12-08T16:29:19.5101882+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:19.4873484Z",
+          "exitCode": 0,
+          "observedTick": 6188696391092,
+          "pid": 6600
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary",
+        "tick": 6188696724462,
+        "utc": "2026-12-08T16:29:19.5334838+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 17388,
+          "primaryHwnd": 2490666,
+          "secondaryPid": 6600,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323441585715944,
+          "secondaryBirthToExitMs": 260.3455,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-secondary-calibration",
+        "tick": 6188702438680,
+        "utc": "2026-12-08T16:29:20.1049027+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:20.0982577Z",
+          "exitCode": 0,
+          "observedTick": 6188702437158,
+          "pid": 12520
+        }
+      },
+      {
+        "kind": "regular-restore",
+        "label": "initial-secondary-calibration",
+        "tick": 6188702523073,
+        "utc": "2026-12-08T16:29:20.1133444+00:00",
+        "data": {
+          "confirmed": true,
+          "primaryPid": 17388,
+          "primaryHwnd": 2490666,
+          "secondaryPid": 12520,
+          "secondaryCode": 0,
+          "sameOriginalWindow": true,
+          "primaryPrefs": [
+            "60 seconds",
+            "3 px",
+            "Mouse Jiggler",
+            "30 minutes"
+          ],
+          "mainVisible": true,
+          "primaryCreationTicks": 639323441585715944,
+          "secondaryBirthToExitMs": 254.1642,
+          "selectedPrimarySettingsRetained": true
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "initial-primary",
+        "tick": 6188702562428,
+        "utc": "2026-12-08T16:29:20.1172720+00:00",
+        "data": {
+          "lastVerifiedStoppedTick": 6188702443579,
+          "command": "WM_CLOSE",
+          "after": 6188702561177,
+          "utc": "2026-12-08T16:29:20.1171530+00:00",
+          "before": 6188702559881
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "initial-primary",
+        "tick": 6188703931450,
+        "utc": "2026-12-08T16:29:20.2541782+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:20.2501523Z",
+          "exitCode": 0,
+          "observedTick": 6188703930372,
+          "pid": 17388
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "d1-race-1-primary",
+        "tick": 6188713148881,
+        "utc": "2026-12-08T16:29:21.1759177+00:00",
+        "data": {
+          "lastVerifiedStoppedTick": 6188711091811,
+          "command": "WM_CLOSE",
+          "after": 6188713145660,
+          "utc": "2026-12-08T16:29:21.1755975+00:00",
+          "before": 6188713145109
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-a",
+        "tick": 6188714676231,
+        "utc": "2026-12-08T16:29:21.3286512+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:21.2612388Z",
+          "exitCode": 0,
+          "observedTick": 6188714675280,
+          "pid": 24060
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-c",
+        "tick": 6188714687429,
+        "utc": "2026-12-08T16:29:21.3297708+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:21.3166121Z",
+          "exitCode": 0,
+          "observedTick": 6188714686623,
+          "pid": 1884
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-primary",
+        "tick": 6188715341311,
+        "utc": "2026-12-08T16:29:21.3951598+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:21.3900425Z",
+          "exitCode": 0,
+          "observedTick": 6188715340204,
+          "pid": 6964
+        }
+      },
+      {
+        "kind": "launch-dialog",
+        "label": "d1-race-1-b",
+        "tick": 6188715768586,
+        "utc": "2026-12-08T16:29:21.4378971+00:00",
+        "data": {
+          "expectedRestoreWarning": true,
+          "elapsedFromLaunchMs": 398.4042,
+          "warningObservedTick": 6188715694162,
+          "hwnd": 9701984,
+          "pid": 48836
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-1-b",
+        "tick": 6188752233412,
+        "utc": "2026-12-08T16:29:25.0843676+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:25.0683977Z",
+          "exitCode": 1,
+          "observedTick": 6188752232032,
+          "pid": 48836
+        }
+      },
+      {
+        "kind": "race-result",
+        "label": "d1-race-1-primary",
+        "tick": 6188752672056,
+        "utc": "2026-12-08T16:29:25.1282367+00:00",
+        "data": {
+          "round": 1,
+          "closeTargetDelayMs": 159.0,
+          "oldPrimary": {
+            "label": "d1-race-1-primary",
+            "pid": 6964,
+            "launchBefore": 6188704653706,
+            "launchReturned": 6188704843378,
+            "createdUtcTicks": 639323441603271372,
+            "code": 0,
+            "exitObserved": 6188715340204,
+            "exitUtc": "2026-12-08T16:29:21.3900425Z",
+            "mainObserved": 6188711068360,
+            "warningObserved": 0,
+            "warningExpected": false,
+            "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+            "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+            "preferencesUnchanged": true,
+            "session": 5,
+            "sameStandardToken": true
+          },
+          "close": {
+            "lastVerifiedStoppedTick": 6188711091811,
+            "command": "WM_CLOSE",
+            "after": 6188713145660,
+            "utc": "2026-12-08T16:29:21.1755975+00:00",
+            "before": 6188713145109
+          },
+          "windowTrace": [
+            {
+              "Tick": 6188711450878,
+              "MainAlive": true,
+              "Visible": false,
+              "StartEnabled": true
+            },
+            {
+              "Tick": 6188712658717,
+              "MainAlive": true,
+              "Visible": true,
+              "StartEnabled": true
+            },
+            {
+              "Tick": 6188714475082,
+              "MainAlive": true,
+              "Visible": true,
+              "StartEnabled": false
+            },
+            {
+              "Tick": 6188714666785,
+              "MainAlive": true,
+              "Visible": false,
+              "StartEnabled": false
+            },
+            {
+              "Tick": 6188715028261,
+              "MainAlive": false,
+              "Visible": false,
+              "StartEnabled": false
+            }
+          ],
+          "oldGate": [
+            {
+              "Tick": 6188714475082,
+              "MainAlive": true,
+              "Visible": true,
+              "StartEnabled": false
+            }
+          ],
+          "firstVisible": [
+            {
+              "Tick": 6188712658717,
+              "MainAlive": true,
+              "Visible": true,
+              "StartEnabled": true
+            }
+          ],
+          "oldWindowDestroyed": [
+            {
+              "Tick": 6188715028261,
+              "MainAlive": false,
+              "Visible": false,
+              "StartEnabled": false
+            }
+          ],
+          "peers": [
+            {
+              "label": "d1-race-1-a",
+              "pid": 24060,
+              "launchBefore": 6188711481560,
+              "launchReturned": 6188711631868,
+              "createdUtcTicks": 639323441610098670,
+              "code": 0,
+              "exitObserved": 6188714675280,
+              "exitUtc": "2026-12-08T16:29:21.2612388Z",
+              "mainObserved": 0,
+              "warningObserved": 0,
+              "warningExpected": false,
+              "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "preferencesUnchanged": true,
+              "session": 5,
+              "sameStandardToken": true,
+              "outcome": "restore-acknowledged",
+              "warningFromLaunchMs": null,
+              "wasLaunchedByCloseDispatch": true,
+              "warningAfterCloseDispatch": false
+            },
+            {
+              "label": "d1-race-1-b",
+              "pid": 48836,
+              "launchBefore": 6188711710120,
+              "launchReturned": 6188711898607,
+              "createdUtcTicks": 639323441610327853,
+              "code": 1,
+              "exitObserved": 6188752232032,
+              "exitUtc": "2026-12-08T16:29:25.0683977Z",
+              "mainObserved": 0,
+              "warningObserved": 6188715694162,
+              "warningExpected": true,
+              "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "preferencesUnchanged": true,
+              "session": 5,
+              "sameStandardToken": true,
+              "outcome": "bounded-restore-warning",
+              "warningFromLaunchMs": 398.4042,
+              "wasLaunchedByCloseDispatch": true,
+              "warningAfterCloseDispatch": true
+            },
+            {
+              "label": "d1-race-1-c",
+              "pid": 1884,
+              "launchBefore": 6188711971450,
+              "launchReturned": 6188712114695,
+              "createdUtcTicks": 639323441610588988,
+              "code": 0,
+              "exitObserved": 6188714686623,
+              "exitUtc": "2026-12-08T16:29:21.3166121Z",
+              "mainObserved": 0,
+              "warningObserved": 0,
+              "warningExpected": false,
+              "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+              "preferencesUnchanged": true,
+              "session": 5,
+              "sameStandardToken": true,
+              "outcome": "restore-acknowledged",
+              "warningFromLaunchMs": null,
+              "wasLaunchedByCloseDispatch": true,
+              "warningAfterCloseDispatch": false
+            }
+          ]
+        }
+      },
+      {
+        "kind": "close-command",
+        "label": "d1-race-2-primary",
+        "tick": 6188761743195,
+        "utc": "2026-12-08T16:29:26.0353449+00:00",
+        "data": {
+          "lastVerifiedStoppedTick": 6188759332550,
+          "command": "WM_CLOSE",
+          "after": 6188761742586,
+          "utc": "2026-12-08T16:29:26.0352878+00:00",
+          "before": 6188761741948
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-2-a",
+        "tick": 6188762825117,
+        "utc": "2026-12-08T16:29:26.1435368+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:26.0814264Z",
+          "exitCode": 0,
+          "observedTick": 6188762824631,
+          "pid": 46368
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-2-c",
+        "tick": 6188762850689,
+        "utc": "2026-12-08T16:29:26.1460949+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:26.1312702Z",
+          "exitCode": 0,
+          "observedTick": 6188762850140,
+          "pid": 15832
+        }
+      },
+      {
+        "kind": "process-exit",
+        "label": "d1-race-2-primary",
+        "tick": 6188763368818,
+        "utc": "2026-12-08T16:29:26.1979082+00:00",
+        "data": {
+          "exitUtc": "2026-12-08T16:29:26.1968205Z",
+          "exitCode": 0,
+          "observedTick": 6188763368061,
+          "pid": 58860
+        }
+      },
+      {
+        "kind": "launch-dialog",
+        "label": "d1-race-2-b",
+        "tick": 6188763732711,
+        "utc": "2026-12-08T16:29:26.2343058+00:00",
+        "data": {
+          "expectedRestoreWarning": true,
+          "elapsedFromLaunchMs": 381.5931,
+          "warningObservedTick": 6188763703119,
+          "hwnd": 1116326,
+          "pid": 11768
+        }
+      }
+    ]
+  }
+]

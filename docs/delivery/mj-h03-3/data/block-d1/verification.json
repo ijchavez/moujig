@@ -1,0 +1,1640 @@
+{
+  "timeMap": {
+    "frequency": 10000000,
+    "utc": "2026-12-08T16:30:31.0075169+00:00",
+    "tick": 6189411510168
+  },
+  "elapsedSeconds": 10.0427772,
+  "standardUser": true,
+  "session": 5,
+  "activeConsole": 5,
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "releaseHashesMatched": 11,
+  "initialRestores": [
+    {
+      "confirmed": true,
+      "primaryPid": 23532,
+      "primaryHwnd": 1117032,
+      "secondaryPid": 38792,
+      "secondaryCode": 0,
+      "sameOriginalWindow": true,
+      "primaryPrefs": [
+        "60 seconds",
+        "3 px",
+        "Mouse Jiggler",
+        "30 minutes"
+      ],
+      "mainVisible": true,
+      "primaryCreationTicks": 639323442312080834,
+      "secondaryBirthToExitMs": 247.4634,
+      "selectedPrimarySettingsRetained": true
+    },
+    {
+      "confirmed": true,
+      "primaryPid": 23532,
+      "primaryHwnd": 1117032,
+      "secondaryPid": 62092,
+      "secondaryCode": 0,
+      "sameOriginalWindow": true,
+      "primaryPrefs": [
+        "60 seconds",
+        "3 px",
+        "Mouse Jiggler",
+        "30 minutes"
+      ],
+      "mainVisible": true,
+      "primaryCreationTicks": 639323442312080834,
+      "secondaryBirthToExitMs": 277.4403,
+      "selectedPrimarySettingsRetained": true
+    }
+  ],
+  "scopedSettings": {
+    "startup": 0,
+    "trayMinimize": 0,
+    "hotkey": 0
+  },
+  "raceRounds": [
+    {
+      "round": 1,
+      "closeTargetDelayMs": 163.0,
+      "oldPrimary": {
+        "label": "d1-race-1-primary",
+        "pid": 18748,
+        "launchBefore": 6189431702335,
+        "launchReturned": 6189431878277,
+        "createdUtcTicks": 639323442330319927,
+        "code": 0,
+        "exitObserved": 6189442074975,
+        "exitUtc": "2026-12-08T16:30:34.0588899Z",
+        "mainObserved": 6189437642232,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:33.8651031+00:00",
+        "after": 6189440040726,
+        "before": 6189440040162,
+        "lastVerifiedStoppedTick": 6189437817729
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189438283048,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189439415431,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189441244814,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189441416302,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189441754218,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189441244814,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189439415431,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189441754218,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-1-a",
+          "pid": 41792,
+          "launchBefore": 6189438291891,
+          "launchReturned": 6189438456067,
+          "createdUtcTicks": 639323442336908679,
+          "code": 0,
+          "exitObserved": 6189441306025,
+          "exitUtc": "2026-12-08T16:30:33.9434570Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-1-b",
+          "pid": 59292,
+          "launchBefore": 6189438545113,
+          "launchReturned": 6189438682054,
+          "createdUtcTicks": 639323442337162242,
+          "code": 0,
+          "exitObserved": 6189441533343,
+          "exitUtc": "2026-12-08T16:30:33.9960502Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-1-c",
+          "pid": 60328,
+          "launchBefore": 6189438745261,
+          "launchReturned": 6189438884218,
+          "createdUtcTicks": 639323442337362306,
+          "code": 1,
+          "exitObserved": 6189442964666,
+          "exitUtc": null,
+          "mainObserved": 0,
+          "warningObserved": 6189442488110,
+          "warningExpected": true,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "bounded-restore-warning",
+          "warningFromLaunchMs": 374.2849,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "closeTargetDelayMs": 199.0,
+      "oldPrimary": {
+        "label": "d1-race-2-primary",
+        "pid": 31376,
+        "launchBefore": 6189443746807,
+        "launchReturned": 6189443944521,
+        "createdUtcTicks": 639323442342364925,
+        "code": 0,
+        "exitObserved": 6189454702732,
+        "exitUtc": null,
+        "mainObserved": 6189450047129,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:35.1288744+00:00",
+        "after": 6189452678408,
+        "before": 6189452668103,
+        "lastVerifiedStoppedTick": 6189450082153
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189450446678,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189452020788,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189453931183,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189454079378,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189454547319,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189453931183,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189452020788,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189454547319,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-2-a",
+          "pid": 12244,
+          "launchBefore": 6189450477452,
+          "launchReturned": 6189450672793,
+          "createdUtcTicks": 639323442349094600,
+          "code": 0,
+          "exitObserved": 6189453985337,
+          "exitUtc": "2026-12-08T16:30:35.2050634Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-2-b",
+          "pid": 44468,
+          "launchBefore": 6189450790619,
+          "launchReturned": 6189450981493,
+          "createdUtcTicks": 639323442349412031,
+          "code": 1,
+          "exitObserved": 6189455718651,
+          "exitUtc": "2026-12-08T16:30:35.4246089Z",
+          "mainObserved": 0,
+          "warningObserved": 6189455181202,
+          "warningExpected": true,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "bounded-restore-warning",
+          "warningFromLaunchMs": 439.0583,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": true
+        },
+        {
+          "label": "d1-race-2-c",
+          "pid": 28328,
+          "launchBefore": 6189451055011,
+          "launchReturned": 6189451236827,
+          "createdUtcTicks": 639323442349674915,
+          "code": 0,
+          "exitObserved": 6189454280457,
+          "exitUtc": "2026-12-08T16:30:35.2661916Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "closeTargetDelayMs": 231.0,
+      "oldPrimary": {
+        "label": "d1-race-3-primary",
+        "pid": 26976,
+        "launchBefore": 6189456109643,
+        "launchReturned": 6189456272558,
+        "createdUtcTicks": 639323442354727347,
+        "code": 0,
+        "exitObserved": 6189466273241,
+        "exitUtc": "2026-12-08T16:30:36.4845248Z",
+        "mainObserved": 6189462114461,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:36.3512225+00:00",
+        "after": 6189464901907,
+        "before": 6189464899182,
+        "lastVerifiedStoppedTick": 6189462157402
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189462427024,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189463649934,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189465476247,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189465655159,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189466112154,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189465476247,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189463649934,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189466112154,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-3-a",
+          "pid": 41268,
+          "launchBefore": 6189462441037,
+          "launchReturned": 6189462597915,
+          "createdUtcTicks": 639323442361057894,
+          "code": 0,
+          "exitObserved": 6189465555510,
+          "exitUtc": "2026-12-08T16:30:36.3624686Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-3-b",
+          "pid": 29324,
+          "launchBefore": 6189462658478,
+          "launchReturned": 6189462834034,
+          "createdUtcTicks": 639323442361275633,
+          "code": 0,
+          "exitObserved": 6189465995516,
+          "exitUtc": "2026-12-08T16:30:36.4239814Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-3-c",
+          "pid": 59300,
+          "launchBefore": 6189462909107,
+          "launchReturned": 6189463063039,
+          "createdUtcTicks": 639323442361526069,
+          "code": 1,
+          "exitObserved": 6189467109981,
+          "exitUtc": "2026-12-08T16:30:36.5632705Z",
+          "mainObserved": 0,
+          "warningObserved": 6189466548156,
+          "warningExpected": true,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "bounded-restore-warning",
+          "warningFromLaunchMs": 363.9049,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "closeTargetDelayMs": 262.0,
+      "oldPrimary": {
+        "label": "d1-race-4-primary",
+        "pid": 17276,
+        "launchBefore": 6189467518730,
+        "launchReturned": 6189467677579,
+        "createdUtcTicks": 639323442366135204,
+        "code": 0,
+        "exitObserved": 6189477991049,
+        "exitUtc": null,
+        "mainObserved": 6189473724050,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:37.5360498+00:00",
+        "after": 6189476750207,
+        "before": 6189476749727,
+        "lastVerifiedStoppedTick": 6189473753908
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189474064760,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189475313045,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189477309012,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189477451633,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189477823279,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189477309012,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189475313045,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189477823279,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-4-a",
+          "pid": 18864,
+          "launchBefore": 6189474099789,
+          "launchReturned": 6189474245173,
+          "createdUtcTicks": 639323442372716202,
+          "code": 0,
+          "exitObserved": 6189477163334,
+          "exitUtc": "2026-12-08T16:30:37.5091605Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-4-b",
+          "pid": 49256,
+          "launchBefore": 6189474313771,
+          "launchReturned": 6189474485415,
+          "createdUtcTicks": 639323442372930790,
+          "code": 0,
+          "exitObserved": 6189477164393,
+          "exitUtc": "2026-12-08T16:30:37.5340125Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-4-c",
+          "pid": 29844,
+          "launchBefore": 6189474543664,
+          "launchReturned": 6189474698324,
+          "createdUtcTicks": 639323442373160787,
+          "code": 0,
+          "exitObserved": 6189477165012,
+          "exitUtc": "2026-12-08T16:30:37.5209484Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "closeTargetDelayMs": 294.0,
+      "oldPrimary": {
+        "label": "d1-race-5-primary",
+        "pid": 8552,
+        "launchBefore": 6189478212791,
+        "launchReturned": 6189478366504,
+        "createdUtcTicks": 639323442376830924,
+        "code": 0,
+        "exitObserved": 6189489252258,
+        "exitUtc": "2026-12-08T16:30:38.7686393Z",
+        "mainObserved": 6189484444486,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:38.6435212+00:00",
+        "after": 6189487824925,
+        "before": 6189487824421,
+        "lastVerifiedStoppedTick": 6189484461525
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189484825897,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189486188312,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189488313686,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189488427701,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189489016685,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189488313686,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189486188312,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189489016685,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-5-a",
+          "pid": 59792,
+          "launchBefore": 6189484837559,
+          "launchReturned": 6189485002168,
+          "createdUtcTicks": 639323442383453972,
+          "code": 0,
+          "exitObserved": 6189488362725,
+          "exitUtc": "2026-12-08T16:30:38.6144505Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-5-b",
+          "pid": 8724,
+          "launchBefore": 6189485065692,
+          "launchReturned": 6189485227367,
+          "createdUtcTicks": 639323442383682976,
+          "code": 0,
+          "exitObserved": 6189488363668,
+          "exitUtc": "2026-12-08T16:30:38.6294133Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-5-c",
+          "pid": 53256,
+          "launchBefore": 6189485290867,
+          "launchReturned": 6189485439446,
+          "createdUtcTicks": 639323442383908098,
+          "code": 0,
+          "exitObserved": 6189488364278,
+          "exitUtc": "2026-12-08T16:30:38.6228735Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "closeTargetDelayMs": 328.0,
+      "oldPrimary": {
+        "label": "d1-race-6-primary",
+        "pid": 36660,
+        "launchBefore": 6189489628489,
+        "launchReturned": 6189489805895,
+        "createdUtcTicks": 639323442388245742,
+        "code": 0,
+        "exitObserved": 6189500810311,
+        "exitUtc": "2026-12-08T16:30:39.9347743Z",
+        "mainObserved": 6189495624981,
+        "warningObserved": 0,
+        "warningExpected": false,
+        "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+        "preferencesUnchanged": true,
+        "session": 5,
+        "sameStandardToken": true
+      },
+      "close": {
+        "command": "WM_CLOSE",
+        "utc": "2026-12-08T16:30:39.8043707+00:00",
+        "after": 6189499433425,
+        "before": 6189499432244,
+        "lastVerifiedStoppedTick": 6189495737846
+      },
+      "windowTrace": [
+        {
+          "Tick": 6189496056226,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189497248049,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        },
+        {
+          "Tick": 6189500060738,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189500183007,
+          "MainAlive": true,
+          "Visible": false,
+          "StartEnabled": false
+        },
+        {
+          "Tick": 6189500495113,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "oldGate": [
+        {
+          "Tick": 6189500060738,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": false
+        }
+      ],
+      "firstVisible": [
+        {
+          "Tick": 6189497248049,
+          "MainAlive": true,
+          "Visible": true,
+          "StartEnabled": true
+        }
+      ],
+      "oldWindowDestroyed": [
+        {
+          "Tick": 6189500495113,
+          "MainAlive": false,
+          "Visible": false,
+          "StartEnabled": false
+        }
+      ],
+      "peers": [
+        {
+          "label": "d1-race-6-a",
+          "pid": 45312,
+          "launchBefore": 6189496069558,
+          "launchReturned": 6189496219396,
+          "createdUtcTicks": 639323442394685863,
+          "code": 0,
+          "exitObserved": 6189500071030,
+          "exitUtc": "2026-12-08T16:30:39.7278926Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-6-b",
+          "pid": 58844,
+          "launchBefore": 6189496281638,
+          "launchReturned": 6189496453301,
+          "createdUtcTicks": 639323442394898032,
+          "code": 0,
+          "exitObserved": 6189500072835,
+          "exitUtc": "2026-12-08T16:30:39.7518555Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        },
+        {
+          "label": "d1-race-6-c",
+          "pid": 59928,
+          "launchBefore": 6189496530856,
+          "launchReturned": 6189496712279,
+          "createdUtcTicks": 639323442395147983,
+          "code": 0,
+          "exitObserved": 6189500074629,
+          "exitUtc": "2026-12-08T16:30:39.7377684Z",
+          "mainObserved": 0,
+          "warningObserved": 0,
+          "warningExpected": false,
+          "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+          "preferencesUnchanged": true,
+          "session": 5,
+          "sameStandardToken": true,
+          "outcome": "restore-acknowledged",
+          "warningFromLaunchMs": null,
+          "wasLaunchedByCloseDispatch": true,
+          "warningAfterCloseDispatch": false
+        }
+      ]
+    }
+  ],
+  "postRaceRestore": {
+    "confirmed": true,
+    "primaryPid": 24356,
+    "primaryHwnd": 21825688,
+    "secondaryPid": 24432,
+    "secondaryCode": 0,
+    "sameOriginalWindow": true,
+    "primaryPrefs": [
+      "60 seconds",
+      "3 px",
+      "Mouse Jiggler",
+      "30 minutes"
+    ],
+    "mainVisible": true,
+    "primaryCreationTicks": 639323442399557579,
+    "secondaryBirthToExitMs": 235.5203,
+    "selectedPrimarySettingsRetained": true
+  },
+  "allProcesses": [
+    {
+      "label": "initial-primary",
+      "pid": 23532,
+      "launchBefore": 6189413453433,
+      "launchReturned": 6189413639290,
+      "createdUtcTicks": 639323442312080834,
+      "code": 0,
+      "exitObserved": 6189431155290,
+      "exitUtc": null,
+      "mainObserved": 6189419658900,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "initial-secondary",
+      "pid": 38792,
+      "launchBefore": 6189420213054,
+      "launchReturned": 6189420367990,
+      "createdUtcTicks": 639323442318831255,
+      "code": 0,
+      "exitObserved": 6189422786512,
+      "exitUtc": "2026-12-08T16:30:32.1305889Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "initial-secondary-calibration",
+      "pid": 62092,
+      "launchBefore": 6189427219063,
+      "launchReturned": 6189427393681,
+      "createdUtcTicks": 639323442325836531,
+      "code": 0,
+      "exitObserved": 6189430092445,
+      "exitUtc": "2026-12-08T16:30:32.8610934Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-1-primary",
+      "pid": 18748,
+      "launchBefore": 6189431702335,
+      "launchReturned": 6189431878277,
+      "createdUtcTicks": 639323442330319927,
+      "code": 0,
+      "exitObserved": 6189442074975,
+      "exitUtc": "2026-12-08T16:30:34.0588899Z",
+      "mainObserved": 6189437642232,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-1-a",
+      "pid": 41792,
+      "launchBefore": 6189438291891,
+      "launchReturned": 6189438456067,
+      "createdUtcTicks": 639323442336908679,
+      "code": 0,
+      "exitObserved": 6189441306025,
+      "exitUtc": "2026-12-08T16:30:33.9434570Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-1-b",
+      "pid": 59292,
+      "launchBefore": 6189438545113,
+      "launchReturned": 6189438682054,
+      "createdUtcTicks": 639323442337162242,
+      "code": 0,
+      "exitObserved": 6189441533343,
+      "exitUtc": "2026-12-08T16:30:33.9960502Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-1-c",
+      "pid": 60328,
+      "launchBefore": 6189438745261,
+      "launchReturned": 6189438884218,
+      "createdUtcTicks": 639323442337362306,
+      "code": 1,
+      "exitObserved": 6189442964666,
+      "exitUtc": null,
+      "mainObserved": 0,
+      "warningObserved": 6189442488110,
+      "warningExpected": true,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-2-primary",
+      "pid": 31376,
+      "launchBefore": 6189443746807,
+      "launchReturned": 6189443944521,
+      "createdUtcTicks": 639323442342364925,
+      "code": 0,
+      "exitObserved": 6189454702732,
+      "exitUtc": null,
+      "mainObserved": 6189450047129,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-2-a",
+      "pid": 12244,
+      "launchBefore": 6189450477452,
+      "launchReturned": 6189450672793,
+      "createdUtcTicks": 639323442349094600,
+      "code": 0,
+      "exitObserved": 6189453985337,
+      "exitUtc": "2026-12-08T16:30:35.2050634Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-2-b",
+      "pid": 44468,
+      "launchBefore": 6189450790619,
+      "launchReturned": 6189450981493,
+      "createdUtcTicks": 639323442349412031,
+      "code": 1,
+      "exitObserved": 6189455718651,
+      "exitUtc": "2026-12-08T16:30:35.4246089Z",
+      "mainObserved": 0,
+      "warningObserved": 6189455181202,
+      "warningExpected": true,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-2-c",
+      "pid": 28328,
+      "launchBefore": 6189451055011,
+      "launchReturned": 6189451236827,
+      "createdUtcTicks": 639323442349674915,
+      "code": 0,
+      "exitObserved": 6189454280457,
+      "exitUtc": "2026-12-08T16:30:35.2661916Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-3-primary",
+      "pid": 26976,
+      "launchBefore": 6189456109643,
+      "launchReturned": 6189456272558,
+      "createdUtcTicks": 639323442354727347,
+      "code": 0,
+      "exitObserved": 6189466273241,
+      "exitUtc": "2026-12-08T16:30:36.4845248Z",
+      "mainObserved": 6189462114461,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-3-a",
+      "pid": 41268,
+      "launchBefore": 6189462441037,
+      "launchReturned": 6189462597915,
+      "createdUtcTicks": 639323442361057894,
+      "code": 0,
+      "exitObserved": 6189465555510,
+      "exitUtc": "2026-12-08T16:30:36.3624686Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-3-b",
+      "pid": 29324,
+      "launchBefore": 6189462658478,
+      "launchReturned": 6189462834034,
+      "createdUtcTicks": 639323442361275633,
+      "code": 0,
+      "exitObserved": 6189465995516,
+      "exitUtc": "2026-12-08T16:30:36.4239814Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-3-c",
+      "pid": 59300,
+      "launchBefore": 6189462909107,
+      "launchReturned": 6189463063039,
+      "createdUtcTicks": 639323442361526069,
+      "code": 1,
+      "exitObserved": 6189467109981,
+      "exitUtc": "2026-12-08T16:30:36.5632705Z",
+      "mainObserved": 0,
+      "warningObserved": 6189466548156,
+      "warningExpected": true,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-4-primary",
+      "pid": 17276,
+      "launchBefore": 6189467518730,
+      "launchReturned": 6189467677579,
+      "createdUtcTicks": 639323442366135204,
+      "code": 0,
+      "exitObserved": 6189477991049,
+      "exitUtc": null,
+      "mainObserved": 6189473724050,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-4-a",
+      "pid": 18864,
+      "launchBefore": 6189474099789,
+      "launchReturned": 6189474245173,
+      "createdUtcTicks": 639323442372716202,
+      "code": 0,
+      "exitObserved": 6189477163334,
+      "exitUtc": "2026-12-08T16:30:37.5091605Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-4-b",
+      "pid": 49256,
+      "launchBefore": 6189474313771,
+      "launchReturned": 6189474485415,
+      "createdUtcTicks": 639323442372930790,
+      "code": 0,
+      "exitObserved": 6189477164393,
+      "exitUtc": "2026-12-08T16:30:37.5340125Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-4-c",
+      "pid": 29844,
+      "launchBefore": 6189474543664,
+      "launchReturned": 6189474698324,
+      "createdUtcTicks": 639323442373160787,
+      "code": 0,
+      "exitObserved": 6189477165012,
+      "exitUtc": "2026-12-08T16:30:37.5209484Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-5-primary",
+      "pid": 8552,
+      "launchBefore": 6189478212791,
+      "launchReturned": 6189478366504,
+      "createdUtcTicks": 639323442376830924,
+      "code": 0,
+      "exitObserved": 6189489252258,
+      "exitUtc": "2026-12-08T16:30:38.7686393Z",
+      "mainObserved": 6189484444486,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-5-a",
+      "pid": 59792,
+      "launchBefore": 6189484837559,
+      "launchReturned": 6189485002168,
+      "createdUtcTicks": 639323442383453972,
+      "code": 0,
+      "exitObserved": 6189488362725,
+      "exitUtc": "2026-12-08T16:30:38.6144505Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-5-b",
+      "pid": 8724,
+      "launchBefore": 6189485065692,
+      "launchReturned": 6189485227367,
+      "createdUtcTicks": 639323442383682976,
+      "code": 0,
+      "exitObserved": 6189488363668,
+      "exitUtc": "2026-12-08T16:30:38.6294133Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-5-c",
+      "pid": 53256,
+      "launchBefore": 6189485290867,
+      "launchReturned": 6189485439446,
+      "createdUtcTicks": 639323442383908098,
+      "code": 0,
+      "exitObserved": 6189488364278,
+      "exitUtc": "2026-12-08T16:30:38.6228735Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-6-primary",
+      "pid": 36660,
+      "launchBefore": 6189489628489,
+      "launchReturned": 6189489805895,
+      "createdUtcTicks": 639323442388245742,
+      "code": 0,
+      "exitObserved": 6189500810311,
+      "exitUtc": "2026-12-08T16:30:39.9347743Z",
+      "mainObserved": 6189495624981,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-6-a",
+      "pid": 45312,
+      "launchBefore": 6189496069558,
+      "launchReturned": 6189496219396,
+      "createdUtcTicks": 639323442394685863,
+      "code": 0,
+      "exitObserved": 6189500071030,
+      "exitUtc": "2026-12-08T16:30:39.7278926Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-6-b",
+      "pid": 58844,
+      "launchBefore": 6189496281638,
+      "launchReturned": 6189496453301,
+      "createdUtcTicks": 639323442394898032,
+      "code": 0,
+      "exitObserved": 6189500072835,
+      "exitUtc": "2026-12-08T16:30:39.7518555Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "d1-race-6-c",
+      "pid": 59928,
+      "launchBefore": 6189496530856,
+      "launchReturned": 6189496712279,
+      "createdUtcTicks": 639323442395147983,
+      "code": 0,
+      "exitObserved": 6189500074629,
+      "exitUtc": "2026-12-08T16:30:39.7377684Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "post-race-primary",
+      "pid": 24356,
+      "launchBefore": 6189500941027,
+      "launchReturned": 6189501092703,
+      "createdUtcTicks": 639323442399557579,
+      "code": 0,
+      "exitObserved": 6189511300790,
+      "exitUtc": "2026-12-08T16:30:40.9818252Z",
+      "mainObserved": 6189507155494,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "profileHashAfter": "B8567234370D4700471D77D1250367EF36EA3BCD82B46F00ADAFE6EA7055805A",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    },
+    {
+      "label": "post-race-secondary",
+      "pid": 24432,
+      "launchBefore": 6189507481288,
+      "launchReturned": 6189507628867,
+      "createdUtcTicks": 639323442406099465,
+      "code": 0,
+      "exitObserved": 6189509965327,
+      "exitUtc": "2026-12-08T16:30:40.8454668Z",
+      "mainObserved": 0,
+      "warningObserved": 0,
+      "warningExpected": false,
+      "profileHashBefore": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "profileHashAfter": "7FAA21992C629D5D820FACB1260D26F79F29F26EFB5236CDEC770C86FDB025A5",
+      "preferencesUnchanged": true,
+      "session": 5,
+      "sameStandardToken": true
+    }
+  ],
+  "noEngineActivationObserved": true,
+  "profilesUnchanged": true,
+  "realSettingsUnchanged": true,
+  "startupRegistryUnchanged": true,
+  "noOwnedResidualProcesses": true,
+  "allNormalPrimaryExits": true,
+  "timingReview": [
+    {
+      "round": 1,
+      "oldPrimaryPid": 18748,
+      "closeStartedAtTick": 6189440040162,
+      "closeGateAtTick": 6189441244814,
+      "oldMainDestroyedAtTick": 6189441754218,
+      "acknowledged": 2,
+      "acknowledgementsWithProcessExitAfterGate": 1,
+      "expectedClosingWarnings": 1,
+      "warnings": [
+        {
+          "pid": 60328,
+          "warningObservedFromOrdinaryLaunchMs": 374.285,
+          "launchedBeforeClose": true,
+          "warningAfterCloseGate": true,
+          "warningAfterWindowDestroyed": true,
+          "exitCode": 1
+        }
+      ],
+      "closingDisposition": "PASS: ordinary secondary overlapped closing and reported the expected bounded Restore warning"
+    },
+    {
+      "round": 2,
+      "oldPrimaryPid": 31376,
+      "closeStartedAtTick": 6189452668103,
+      "closeGateAtTick": 6189453931183,
+      "oldMainDestroyedAtTick": 6189454547319,
+      "acknowledged": 2,
+      "acknowledgementsWithProcessExitAfterGate": 1,
+      "expectedClosingWarnings": 1,
+      "warnings": [
+        {
+          "pid": 44468,
+          "warningObservedFromOrdinaryLaunchMs": 439.058,
+          "launchedBeforeClose": true,
+          "warningAfterCloseGate": true,
+          "warningAfterWindowDestroyed": true,
+          "exitCode": 1
+        }
+      ],
+      "closingDisposition": "PASS: ordinary secondary overlapped closing and reported the expected bounded Restore warning"
+    },
+    {
+      "round": 3,
+      "oldPrimaryPid": 26976,
+      "closeStartedAtTick": 6189464899182,
+      "closeGateAtTick": 6189465476247,
+      "oldMainDestroyedAtTick": 6189466112154,
+      "acknowledged": 2,
+      "acknowledgementsWithProcessExitAfterGate": 1,
+      "expectedClosingWarnings": 1,
+      "warnings": [
+        {
+          "pid": 59300,
+          "warningObservedFromOrdinaryLaunchMs": 363.905,
+          "launchedBeforeClose": true,
+          "warningAfterCloseGate": true,
+          "warningAfterWindowDestroyed": true,
+          "exitCode": 1
+        }
+      ],
+      "closingDisposition": "PASS: ordinary secondary overlapped closing and reported the expected bounded Restore warning"
+    },
+    {
+      "round": 4,
+      "oldPrimaryPid": 17276,
+      "closeStartedAtTick": 6189476749727,
+      "closeGateAtTick": 6189477309012,
+      "oldMainDestroyedAtTick": 6189477823279,
+      "acknowledged": 3,
+      "acknowledgementsWithProcessExitAfterGate": 0,
+      "expectedClosingWarnings": 0,
+      "warnings": [],
+      "closingDisposition": "INCONCLUSIVE for closing overlap: all acknowledgements and process exits preceded the close gate"
+    },
+    {
+      "round": 5,
+      "oldPrimaryPid": 8552,
+      "closeStartedAtTick": 6189487824421,
+      "closeGateAtTick": 6189488313686,
+      "oldMainDestroyedAtTick": 6189489016685,
+      "acknowledged": 3,
+      "acknowledgementsWithProcessExitAfterGate": 0,
+      "expectedClosingWarnings": 0,
+      "warnings": [],
+      "closingDisposition": "INCONCLUSIVE for closing overlap: all acknowledgements and process exits preceded the close gate"
+    },
+    {
+      "round": 6,
+      "oldPrimaryPid": 36660,
+      "closeStartedAtTick": 6189499432244,
+      "closeGateAtTick": 6189500060738,
+      "oldMainDestroyedAtTick": 6189500495113,
+      "acknowledged": 3,
+      "acknowledgementsWithProcessExitAfterGate": 0,
+      "expectedClosingWarnings": 0,
+      "warnings": [],
+      "closingDisposition": "INCONCLUSIVE for closing overlap: all acknowledgements and process exits preceded the close gate"
+    }
+  ],
+  "review": {
+    "state": "BLOCK_D1_READY_FOR_OWNER_REVIEW",
+    "sameAccountAndSession": "PASS",
+    "legitimateRestore": "PASS",
+    "restoreDuringClosing": "PASS for observed bounded warning and shutdown behavior",
+    "recoveryAfterFailedRequests": "PASS with a new primary and legitimate Restore",
+    "cleanRelaunchAfterExit": "PASS",
+    "confirmedProductionDefects": 0,
+    "windowStateReadGaps": 15,
+    "observedProcessExitUtcGaps": 4,
+    "warningCount": 3.0,
+    "settingsReadLimit": "The modal opened and closed normally. The raw native checkbox probe returned 0 for the enabled minimize-to-tray preference, so it was not used to establish checkbox values. Profile bytes and hide/restore behavior supplied preference evidence.",
+    "timingReadLimit": "The recorded times bound launch-to-warning and process/GUI overlap. They do not timestamp pipe frames, internal connection starts, or the two-second server budget.",
+    "foregroundFocusRequired": false
+  }
+}

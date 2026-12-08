@@ -1,5 +1,7 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
+**Bloque D.1 · `BLOCK_D1_READY_FOR_OWNER_REVIEW`.** Pasaron la instancia única en la misma cuenta y sesión, Restore legítimo, el resultado acotado durante el cierre, la recuperación posterior y el relanzamiento limpio. D.2 queda preparado mediante consultas de solo lectura. [Evidencia de D.1](data/BLOCK_D1_EVIDENCE.md) · [Preparación de D.2](data/BLOCK_D2_PREPARATION.md)
+
 **Estado al 8 de diciembre de 2026.** MJ-06 pasó para los puntos autorizados de la topología existente tras la recuperación física. MJ-07 conserva el `PASS` para la configuración evaluada y REV-24 conserva el `OWNER PASS`. KA-09 mantiene su `PASS` y KA-IDLE queda `DEFERRED` por disponibilidad del propietario hasta nueva autorización expresa. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Recuperación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_EVIDENCE.md)
 
 **Estado al 4 de diciembre de 2026** `KA_09_PASS`. El dueño aprobó B.2 como requisito para continuar la validación nativa. El PASS original en AC y el PASS de recuperación en batería cierran KA-09 en el host S3 evaluado. La primera corrida en batería conserva su resultado inconcluso. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Recuperación en batería](data/BLOCK_C_KA09_BATTERY_PASS.md)
@@ -37,6 +39,16 @@ La lectura física confirmó las cinco referencias sobre la topología observada
 | Borde junto al hueco | `(−1, −141)` → `(−2, −141)`, `−1 px` hacia adentro. |
 
 El borde derecho y el borde junto al hueco registraron primero un evento inyectado sin desplazamiento físico. Los cruces durante el ajuste manual en el hueco quedaron fuera de las mediciones válidas. El resultado original de MJ-06 se conserva como `INCONCLUSIVE` histórico. Confinamiento y transición de topología siguen pendientes de autorización. [Trazas y clasificación](data/block-c-mj06-recovery/verification.json)
+
+## Bloque D.1 · Instancia única y Restore
+
+El propietario registró revisión técnica favorable de `4d8a38d7288257b057bf97db63c6cc7c4d17ef14` con 183 pruebas verificadas en ambas CI. Aceptó MJ-06 para la topología y los puntos evaluados, MJ-07 para la configuración actual, REV-24 como `OWNER PASS`, KA-09 como `PASS` y B.2 como `PASS` funcional. KA-IDLE sigue diferido y el confinamiento y los cambios de topología requieren autorización específica. [CI de push](https://github.com/ijchavez/moujig/actions/runs/48103714912) · [CI de pull request](https://github.com/ijchavez/moujig/actions/runs/48103730449)
+
+El Release aislado conservó los 11 hashes y ejecutó todos los procesos de D.1 con el token estándar de la misma cuenta en la consola física. La instancia `23532` comenzó en Stopped, se ocultó a bandeja y dos lanzamientos legítimos restauraron el mismo PID y HWND. Los secundarios devolvieron 0 y las opciones aisladas del primario se conservaron. Settings abrió y cerró correctamente. La salida normal también devolvió 0. Las lecturas válidas de estado mostraron Stopped durante la serie y no se envió ningún comando de activación. [Trazas de D.1](data/BLOCK_D1_EVIDENCE.md)
+
+En seis rondas con 18 lanzamientos secundarios hubo **15 Restore confirmados** y **tres avisos esperados con código 1**. Tres rondas mostraron solapamiento entre el cliente y el cierre del primario. Los avisos aparecieron antes de 440 ms desde el lanzamiento. Las otras tres rondas quedaron inconclusas para el solapamiento porque los secundarios terminaron antes de que el cierre deshabilitara Start. Después de los avisos se abrió el nuevo primario `24356`, se confirmó otro Restore legítimo y todos los procesos salieron. La evidencia de tiempos mide el proceso y la ventana. Los plazos de conexión y respuesta de ADR-010 siguieron activos en el Release. No se confirmó ningún defecto productivo. [Verificación y límites de la medición](data/block-d1/verification.json)
+
+El observador inicial requirió corregir la consulta del token, la identificación del botón del aviso y el manejo de lecturas vacías durante Restore. Los intentos parciales se preservaron. Las comprobaciones locales de restore, build Release, formato y las 183 pruebas pasaron, con nombres idénticos a la referencia y freeze R1.1 verificado. D.2 queda a la espera de autorizar un entorno Windows separado, las identidades o sesiones y el transporte de laboratorio que corresponda a cada caso. [Intentos del observador](data/block-d1/observer-attempts.json) · [Alternativas para D.2](data/BLOCK_D2_PREPARATION.md)
 
 ## Bloque B.2 · Cierre funcional aprobado
 
