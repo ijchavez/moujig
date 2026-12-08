@@ -1,6 +1,6 @@
 # MJ-06 cursor confinement repeat
 
-**December 8, 2026 · `INCONCLUSIVE`.** One separately authorized activation repeated MJ-06 at a 30-second interval and nominal 2 px. The wide clip and the first eligible narrow slot were verified. A left-button click after that slot triggered immediate release and a manual Stop cue. The second narrow slot and motion at the normal cadence after release remain pending in the same-run procedure. [Verification record](block-c-mj06-confinement-repeat/verification.json) · [Initial run](BLOCK_C_MJ06_CONFINEMENT_EVIDENCE.md) · [Hardware matrix](../../../testing/H03_NATIVE_HARDWARE_MATRIX.md)
+**December 8, 2026 · historical `INCONCLUSIVE`.** One separately authorized activation repeated MJ-06 at a 30-second interval and nominal 2 px. The wide clip and the first eligible narrow slot were verified. A left-button click after that slot triggered immediate release and a manual Stop cue. The later closure campaign verified the second narrow slot and post-release cadence in the same activation. [Closure evidence](BLOCK_C_MJ06_CONFINEMENT_PASS.md) · [Verification record](block-c-mj06-confinement-repeat/verification.json) · [Initial run](BLOCK_C_MJ06_CONFINEMENT_EVIDENCE.md)
 
 ## Stopped preflight
 

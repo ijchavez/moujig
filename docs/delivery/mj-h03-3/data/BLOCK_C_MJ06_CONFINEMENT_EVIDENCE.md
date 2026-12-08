@@ -1,6 +1,6 @@
 # MJ-06 cursor confinement evidence
 
-**December 8, 2026 · `INCONCLUSIVE`.** The single authorized activation demonstrated horizontal movement inside the wide clip and supplied evidence of one eligible narrow slot with zero injected mouse movement events. The observer failed while recording that slot and released the clip. The second narrow slot and recovery at a normal post-release pulse remain pending. [Hardware matrix](../../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Verification record](block-c-mj06-confinement/verification.json)
+**December 8, 2026 · historical `INCONCLUSIVE`.** The single authorized activation demonstrated horizontal movement inside the wide clip and supplied evidence of one eligible narrow slot with zero injected mouse movement events. The observer failed while recording that slot and released the clip before the second narrow slot and post-release recovery. The later closure campaign met those criteria. [Closure evidence](BLOCK_C_MJ06_CONFINEMENT_PASS.md) · [Verification record](block-c-mj06-confinement/verification.json)
 
 ## Stopped preflight
 
