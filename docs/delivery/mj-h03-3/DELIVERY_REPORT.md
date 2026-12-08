@@ -1,6 +1,6 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
-**Estado al 8 de diciembre de 2026.** REV-24 quedó aprobado con confirmación del propietario. MJ-07 pasó para los DPI y la configuración del puntero probados. MJ-06 sigue inconcluso para la topología actual. KA-09 conserva su aprobación y KA-IDLE queda diferido por disponibilidad del propietario hasta nueva autorización expresa. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia física](data/BLOCK_C_PHYSICAL_EVIDENCE.md)
+**Estado al 8 de diciembre de 2026.** MJ-06 pasó para los puntos autorizados de la topología existente tras la recuperación física. MJ-07 conserva el `PASS` para la configuración evaluada y REV-24 conserva el `OWNER PASS`. KA-09 mantiene su `PASS` y KA-IDLE queda `DEFERRED` por disponibilidad del propietario hasta nueva autorización expresa. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Recuperación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_EVIDENCE.md)
 
 **Estado al 4 de diciembre de 2026** `KA_09_PASS`. El dueño aprobó B.2 como requisito para continuar la validación nativa. El PASS original en AC y el PASS de recuperación en batería cierran KA-09 en el host S3 evaluado. La primera corrida en batería conserva su resultado inconcluso. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Recuperación en batería](data/BLOCK_C_KA09_BATTERY_PASS.md)
 
@@ -22,7 +22,21 @@ Con el SDK 10.0.404 pasaron restore, build Release con cero advertencias o error
 
 ## Bloque C · Preparación de la recuperación de MJ-06
 
-La lectura física confirmó las cinco referencias sobre la topología observada y los 11 hashes del mismo Release aislado. El observador preparado exige ventanas válidas, entrada en la región objetivo e inactividad antes de medir un pulso. Se verificaron cinco casos de clasificación sin mover el puntero. La recuperación está pendiente de la participación del propietario en la consola física. El reloj de campaña y la activación siguen disponibles. Las 183 pruebas locales, sus nombres de referencia, el build Release, el formato y el freeze R1.1 volvieron a verificarse. [Preparación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_PREFLIGHT.md)
+La lectura física confirmó las cinco referencias sobre la topología observada y los 11 hashes del mismo Release aislado. El observador preparado exige ventanas válidas, entrada en la región objetivo e inactividad antes de medir un pulso. Se verificaron cinco casos de clasificación sin mover el puntero. Cuando se publicó la preparación, la recuperación esperaba la participación del propietario y seguían disponibles el reloj de campaña y la activación. Las 183 pruebas locales, sus nombres de referencia, el build Release, el formato y el freeze R1.1 volvieron a verificarse. [Preparación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_PREFLIGHT.md)
+
+## Bloque C · Resultado de la recuperación de MJ-06
+
+**PASS para la topología existente y los cinco puntos autorizados.** El propietario ejecutó un Start manual desde la ventana principal. El panel esperó la posición y la inactividad antes de observar cada pulso elegible. La única activación duró **366,288 s** conservadores en una campaña de **427,935 s**. Tras Stop manual se confirmaron 393 muestras quietas durante **31,014 s** en Stopped. Exit manual devolvió código 0. Topología, resolución, DPI y puntero coincidieron antes y después. [Evidencia de recuperación](data/BLOCK_C_MJ06_RECOVERY_EVIDENCE.md)
+
+| Punto | Resultado físico |
+| --- | --- |
+| Interior del principal | `(1368, 760)` → `(1369, 760)`, `+1 px` horizontal. |
+| Borde derecho del principal | `(2559, 725)` → `(2557, 725)`, `−2 px` hacia adentro. |
+| Unión vertical | `(1, 404)` → `(2, 404)`, `+1 px`, del lado del principal. |
+| Unión horizontal izquierda | `(−1035, 798)` → `(−1036, 798)`, `−1 px`, del lado del monitor inferior izquierdo. |
+| Borde junto al hueco | `(−1, −141)` → `(−2, −141)`, `−1 px` hacia adentro. |
+
+El borde derecho y el borde junto al hueco registraron primero un evento inyectado sin desplazamiento físico. Los cruces durante el ajuste manual en el hueco quedaron fuera de las mediciones válidas. El resultado original de MJ-06 se conserva como `INCONCLUSIVE` histórico. Confinamiento y transición de topología siguen pendientes de autorización. [Trazas y clasificación](data/block-c-mj06-recovery/verification.json)
 
 ## Bloque B.2 · Cierre funcional aprobado
 

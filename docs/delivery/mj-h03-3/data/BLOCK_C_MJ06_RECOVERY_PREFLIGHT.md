@@ -1,5 +1,7 @@
 # MJ-06 existing topology recovery preflight
 
+This record describes the preparation before the owner joined the physical run. [Completed recovery](BLOCK_C_MJ06_RECOVERY_EVIDENCE.md)
+
 The owner accepted the technical review of `0c1cedfa9ae85ff427a2db4e63715d4ad7226c9d` and authorized one additional Mouse Jiggler activation for the five pending MJ-06 points. The accepted results remain MJ-06 `INCONCLUSIVE` with partial coverage, MJ-07 `PASS` for the evaluated configuration, REV-24 `OWNER PASS`, KA-09 `PASS`, and KA-IDLE `DEFERRED`. [Prior physical evidence](BLOCK_C_PHYSICAL_EVIDENCE.md)
 
 The read-only check at 16:04 UTC on December 8, 2026 found the same three displays and their original physical rectangles, DPI and pointer policy. All 11 files of the isolated Release from `178ae4428d2c3b97acd8d1e16073bcda7491a80e` matched the verified hashes. The geometry check confirmed the proposed references, including the exposed right edge of the upper-left display next to the gap at negative Y. [Previously verified Release hashes](block-c-physical-run/release-sha256.txt)

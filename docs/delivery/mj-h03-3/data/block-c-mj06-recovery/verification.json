@@ -1,0 +1,1403 @@
+{
+  "lifecycleMouseClicks": {
+    "start": [
+      {
+        "utc": "2026-12-08T16:06:52.1594720+00:00",
+        "tick": 6175222984533,
+        "message": "201",
+        "point": [
+          1452,
+          1025
+        ],
+        "flags": 0,
+        "mainWindowForeground": true
+      },
+      {
+        "utc": "2026-12-08T16:06:52.2380688+00:00",
+        "tick": 6175223770485,
+        "message": "202",
+        "point": [
+          1452,
+          1025
+        ],
+        "flags": 0,
+        "mainWindowForeground": true
+      }
+    ],
+    "stop": [
+      {
+        "utc": "2026-12-08T16:12:58.3513775+00:00",
+        "tick": 6178884903592,
+        "message": "201",
+        "point": [
+          1513,
+          1016
+        ],
+        "flags": 0,
+        "mainWindowForeground": false
+      },
+      {
+        "utc": "2026-12-08T16:12:58.4178194+00:00",
+        "tick": 6178885567982,
+        "message": "202",
+        "point": [
+          1513,
+          1016
+        ],
+        "flags": 0,
+        "mainWindowForeground": true
+      }
+    ],
+    "exit": [
+      {
+        "utc": "2026-12-08T16:13:33.3462393+00:00",
+        "tick": 6179234852181,
+        "message": "201",
+        "point": [
+          1779,
+          511
+        ],
+        "flags": 0,
+        "mainWindowForeground": true
+      },
+      {
+        "utc": "2026-12-08T16:13:33.4500559+00:00",
+        "tick": 6179235890355,
+        "message": "202",
+        "point": [
+          1779,
+          511
+        ],
+        "flags": 0,
+        "mainWindowForeground": true
+      }
+    ]
+  },
+  "mj06ExistingTopology": "PASS",
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "frequency": 10000000,
+  "campaignStartTick": 6174957524251,
+  "physicalSession": 5,
+  "standardUser": true,
+  "preflight": {
+    "displays": [
+      {
+        "Left": -1920,
+        "Top": -285,
+        "Right": 0,
+        "Bottom": 795,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": -1920,
+        "Top": 795,
+        "Right": 0,
+        "Bottom": 1875,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": 0,
+        "Top": 0,
+        "Right": 2560,
+        "Bottom": 1600,
+        "DpiX": 120,
+        "DpiY": 120,
+        "Primary": true,
+        "DpiResult": 0
+      }
+    ],
+    "pointer": {
+      "speed": 10,
+      "threshold1": 6,
+      "threshold2": 10,
+      "acceleration": 1
+    },
+    "clipRead": true,
+    "clip": {
+      "Left": -1920,
+      "Top": -285,
+      "Right": 2560,
+      "Bottom": 1875
+    }
+  },
+  "isolatedPid": 29172,
+  "mode": "Mouse Jiggler",
+  "requestedIntervalSeconds": 30,
+  "nominalDisplacementPx": 2,
+  "activationCount": 1,
+  "ready": {
+    "utc": "2026-12-08T16:06:29.0876724+00:00",
+    "tick": 6174992266880,
+    "data": {
+      "observer": 10024,
+      "state": "Stopped",
+      "action": "Start session",
+      "physicalRead": true,
+      "campaign": 3.4731712,
+      "manualEvents": 3,
+      "fixture": 4983546
+    }
+  },
+  "start": {
+    "utc": "2026-12-08T16:06:52.3531532+00:00",
+    "tick": 6175224921712,
+    "data": {
+      "mainVisible": true,
+      "lowerTick": 6175223303092,
+      "detectedState": "Running",
+      "campaign": 26.7310377,
+      "armed": true
+    }
+  },
+  "stopCue": {
+    "utc": "2026-12-08T16:12:53.9282590+00:00",
+    "tick": 6178840672762,
+    "data": {
+      "pointsProcessed": 5,
+      "earlyStart": false,
+      "state": "Running",
+      "age": 361.735495,
+      "deviation": false,
+      "campaign": 388.3130193
+    }
+  },
+  "stopped": {
+    "utc": "2026-12-08T16:12:58.4813430+00:00",
+    "tick": 6178886203871,
+    "data": {
+      "startAvailable": true,
+      "mainVisible": true,
+      "state": "Stopped",
+      "activeSeconds": 366.288384
+    }
+  },
+  "quiet": {
+    "samples": 393,
+    "sampledSeconds": 31.014238,
+    "first": {
+      "utc": "2026-12-08T16:12:58.4797154+00:00",
+      "tick": 6178886186932,
+      "point": [
+        1513,
+        1016
+      ],
+      "state": "Stopped",
+      "testPanelForeground": false,
+      "foregroundReady": false,
+      "buttonMask": 0,
+      "idleMs": 63,
+      "physicalRead": true
+    },
+    "last": {
+      "utc": "2026-12-08T16:13:29.4939528+00:00",
+      "tick": 6179196329315,
+      "point": [
+        1513,
+        1016
+      ],
+      "state": "Stopped",
+      "testPanelForeground": false,
+      "foregroundReady": false,
+      "buttonMask": 0,
+      "idleMs": 31078,
+      "physicalRead": true
+    },
+    "maxGapSeconds": 0.100877,
+    "allPhysicallyReadAndStopped": true,
+    "uniquePositions": 1,
+    "mouseEvents": 0
+  },
+  "exitCue": {
+    "utc": "2026-12-08T16:13:29.4950411+00:00",
+    "tick": 6179196340543,
+    "data": {
+      "x": 1513,
+      "firstQuietTick": 6178886186932,
+      "y": 1016,
+      "quietSeconds": 31.0142383,
+      "lastQuietTick": 6179196329315
+    }
+  },
+  "exited": {
+    "utc": "2026-12-08T16:13:33.5505971+00:00",
+    "tick": 6179236895881,
+    "data": {
+      "snapshot": {
+        "displays": [
+          {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 0,
+            "Bottom": 795,
+            "DpiX": 96,
+            "DpiY": 96,
+            "Primary": false,
+            "DpiResult": 0
+          },
+          {
+            "Left": -1920,
+            "Top": 795,
+            "Right": 0,
+            "Bottom": 1875,
+            "DpiX": 96,
+            "DpiY": 96,
+            "Primary": false,
+            "DpiResult": 0
+          },
+          {
+            "Left": 0,
+            "Top": 0,
+            "Right": 2560,
+            "Bottom": 1600,
+            "DpiX": 120,
+            "DpiY": 120,
+            "Primary": true,
+            "DpiResult": 0
+          }
+        ],
+        "pointer": {
+          "speed": 10,
+          "threshold1": 6,
+          "threshold2": 10,
+          "acceleration": 1
+        },
+        "clipRead": true,
+        "clip": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      },
+      "hookEvents": 7376,
+      "pointsProcessed": 5,
+      "hookErrors": 0,
+      "exitCode": 0,
+      "afterExitCue": true,
+      "elapsedSeconds": 427.9350038
+    }
+  },
+  "snapshotMatch": true,
+  "observerError": false,
+  "pointResults": {
+    "primary-interior": {
+      "status": "PASS",
+      "declaredRegion": {
+        "left": 1130,
+        "id": "primary-interior",
+        "bottom": 925,
+        "top": 675,
+        "y": 800,
+        "x": 1280,
+        "right": 1430
+      },
+      "observations": [
+        {
+          "id": "primary-interior",
+          "after": {
+            "tick": 6176139730813,
+            "manual": 1980,
+            "injectTick": 6176124217700,
+            "y": 760,
+            "hookY": 760,
+            "injected": 1,
+            "x": 1369,
+            "hookX": 1369,
+            "hookErrors": 0
+          },
+          "result": "physical",
+          "slot": 3,
+          "before": {
+            "tick": 6176115738552,
+            "invalid": false,
+            "inputTick": "617564250",
+            "hookErrors": 0,
+            "y": 760,
+            "idleMs": 33859,
+            "x": 1368,
+            "manual": 1980,
+            "injected": 0
+          },
+          "pulseTick": 6176123303092,
+          "expectedSecondsAfterStart": 90.0,
+          "originMonitor": "primary",
+          "endMonitor": "primary",
+          "dx": 1,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6176124214842,
+            "hookFlags": 1,
+            "hookPoint": [
+              1369,
+              760
+            ],
+            "secondsAfterStart": 90.091175,
+            "before": {
+              "utc": "2026-12-08T16:08:22.2321980+00:00",
+              "tick": 6176123711760,
+              "point": [
+                1368,
+                760
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 34656,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:08:22.3096180+00:00",
+              "tick": 6176124485959,
+              "point": [
+                1369,
+                760
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 31,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              1,
+              0
+            ],
+            "intersampleSeconds": 0.07742
+          },
+          "reviewedResult": "physical"
+        }
+      ],
+      "regionEntries": [
+        {
+          "kind": "region-entered",
+          "tick": 6175763683967,
+          "utc": "2026-12-08T16:07:46.2293843+00:00",
+          "data": {
+            "id": "primary-interior",
+            "y": 739,
+            "foregroundReady": true,
+            "x": 1166,
+            "tick": 6175763662881,
+            "idleMs": 16
+          }
+        }
+      ],
+      "regionExits": [],
+      "pendingSlots": [
+        {
+          "kind": "slot-pending",
+          "tick": 6175539982823,
+          "utc": "2026-12-08T16:07:23.8592292+00:00",
+          "data": {
+            "pulseTick": 6175523303092,
+            "inRegion": false,
+            "idleMs": 10735,
+            "id": "primary-interior",
+            "y": 362,
+            "foregroundReady": false,
+            "x": 750,
+            "slot": 1,
+            "nonInjectedMouseEventsInWindow": 0,
+            "injectedMouseMovesInWindow": 0,
+            "firstPhysicalSample": {
+              "utc": "2026-12-08T16:07:21.3941007+00:00",
+              "tick": 6175515330790,
+              "point": [
+                750,
+                362
+              ],
+              "state": "Running",
+              "testPanelForeground": false,
+              "foregroundReady": false,
+              "buttonMask": 0,
+              "idleMs": 8266,
+              "physicalRead": true
+            },
+            "lastPhysicalSample": {
+              "utc": "2026-12-08T16:07:23.8570511+00:00",
+              "tick": 6175539960286,
+              "point": [
+                750,
+                362
+              ],
+              "state": "Running",
+              "testPanelForeground": false,
+              "foregroundReady": false,
+              "buttonMask": 0,
+              "idleMs": 10735,
+              "physicalRead": true
+            }
+          }
+        },
+        {
+          "kind": "slot-pending",
+          "tick": 6175839842438,
+          "utc": "2026-12-08T16:07:53.8452092+00:00",
+          "data": {
+            "pulseTick": 6175823303092,
+            "inRegion": true,
+            "idleMs": 6265,
+            "id": "primary-interior",
+            "y": 760,
+            "foregroundReady": true,
+            "x": 1368,
+            "slot": 2,
+            "nonInjectedMouseEventsInWindow": 0,
+            "injectedMouseMovesInWindow": 0,
+            "firstPhysicalSample": {
+              "utc": "2026-12-08T16:07:51.3924785+00:00",
+              "tick": 6175815314569,
+              "point": [
+                1368,
+                760
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 3812,
+              "physicalRead": true
+            },
+            "lastPhysicalSample": {
+              "utc": "2026-12-08T16:07:53.8441568+00:00",
+              "tick": 6175839831354,
+              "point": [
+                1368,
+                760
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 6265,
+              "physicalRead": true
+            }
+          }
+        }
+      ]
+    },
+    "right-edge": {
+      "status": "PASS",
+      "declaredRegion": {
+        "left": 2559,
+        "id": "right-edge",
+        "bottom": 925,
+        "top": 675,
+        "y": 800,
+        "x": 2559,
+        "right": 2559
+      },
+      "observations": [
+        {
+          "id": "right-edge",
+          "after": {
+            "tick": 6176439493017,
+            "manual": 2427,
+            "injectTick": 6176424273992,
+            "y": 725,
+            "hookY": 725,
+            "injected": 2,
+            "x": 2559,
+            "hookX": 2559,
+            "hookErrors": 0
+          },
+          "result": "injected-without-displacement",
+          "slot": 4,
+          "before": {
+            "tick": 6176415994316,
+            "invalid": false,
+            "inputTick": "617610750",
+            "hookErrors": 0,
+            "y": 725,
+            "idleMs": 17390,
+            "x": 2559,
+            "manual": 2427,
+            "injected": 1
+          },
+          "pulseTick": 6176423303092,
+          "expectedSecondsAfterStart": 120.0,
+          "originMonitor": "primary",
+          "endMonitor": "primary",
+          "dx": 0,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6176424273458,
+            "hookFlags": 1,
+            "hookPoint": [
+              2559,
+              725
+            ],
+            "secondsAfterStart": 120.097037,
+            "before": {
+              "utc": "2026-12-08T16:08:52.2330760+00:00",
+              "tick": 6176423720542,
+              "point": [
+                2559,
+                725
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 18156,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:08:52.3176846+00:00",
+              "tick": 6176424566633,
+              "point": [
+                2559,
+                725
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 31,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              0,
+              0
+            ],
+            "intersampleSeconds": 0.084609
+          },
+          "reviewedResult": "injected-without-displacement"
+        },
+        {
+          "id": "right-edge",
+          "after": {
+            "tick": 6176739477011,
+            "manual": 2427,
+            "injectTick": 6176724342361,
+            "y": 725,
+            "hookY": 725,
+            "injected": 3,
+            "x": 2557,
+            "hookX": 2557,
+            "hookErrors": 0
+          },
+          "result": "physical",
+          "slot": 5,
+          "before": {
+            "tick": 6176715594454,
+            "invalid": false,
+            "inputTick": "617628953",
+            "hookErrors": 0,
+            "y": 725,
+            "idleMs": 29140,
+            "x": 2559,
+            "manual": 2427,
+            "injected": 2
+          },
+          "pulseTick": 6176723303092,
+          "expectedSecondsAfterStart": 150.0,
+          "originMonitor": "primary",
+          "endMonitor": "primary",
+          "dx": -2,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6176724341883,
+            "hookFlags": 1,
+            "hookPoint": [
+              2557,
+              725
+            ],
+            "secondsAfterStart": 150.103879,
+            "before": {
+              "utc": "2026-12-08T16:09:22.2935206+00:00",
+              "tick": 6176724324995,
+              "point": [
+                2559,
+                725
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 30015,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:09:22.3826354+00:00",
+              "tick": 6176725216136,
+              "point": [
+                2557,
+                725
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 94,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              -2,
+              0
+            ],
+            "intersampleSeconds": 0.089114
+          },
+          "reviewedResult": "physical"
+        }
+      ],
+      "regionEntries": [
+        {
+          "kind": "region-entered",
+          "tick": 6176228534238,
+          "utc": "2026-12-08T16:08:32.7143978+00:00",
+          "data": {
+            "id": "right-edge",
+            "y": 719,
+            "foregroundReady": true,
+            "x": 2559,
+            "tick": 6176228523980,
+            "idleMs": 15
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6176240508456,
+          "utc": "2026-12-08T16:08:33.9118304+00:00",
+          "data": {
+            "id": "right-edge",
+            "y": 724,
+            "foregroundReady": true,
+            "x": 2559,
+            "tick": 6176240499774,
+            "idleMs": 0
+          }
+        }
+      ],
+      "regionExits": [
+        {
+          "kind": "region-left",
+          "tick": 6176233216553,
+          "utc": "2026-12-08T16:08:33.1826539+00:00",
+          "data": {
+            "tick": 6176233212096,
+            "id": "right-edge",
+            "y": 723,
+            "x": 2555,
+            "nearbyNonInjectedEvents": 7,
+            "nearbyInjectedEvents": 0
+          }
+        },
+        {
+          "kind": "region-left",
+          "tick": 6176725224579,
+          "utc": "2026-12-08T16:09:22.3834449+00:00",
+          "data": {
+            "tick": 6176725216136,
+            "id": "right-edge",
+            "y": 725,
+            "x": 2557,
+            "nearbyNonInjectedEvents": 0,
+            "nearbyInjectedEvents": 1
+          }
+        }
+      ],
+      "pendingSlots": []
+    },
+    "vertical-seam": {
+      "status": "PASS",
+      "declaredRegion": {
+        "left": -8,
+        "id": "vertical-seam",
+        "bottom": 490,
+        "top": 310,
+        "y": 400,
+        "x": 0,
+        "right": 8
+      },
+      "observations": [
+        {
+          "id": "vertical-seam",
+          "after": {
+            "tick": 6177040026859,
+            "manual": 3318,
+            "injectTick": 6177024414776,
+            "y": 404,
+            "hookY": 404,
+            "injected": 4,
+            "x": 2,
+            "hookX": 2,
+            "hookErrors": 0
+          },
+          "result": "physical",
+          "slot": 6,
+          "before": {
+            "tick": 6177015370631,
+            "invalid": false,
+            "inputTick": "617675921",
+            "hookErrors": 0,
+            "y": 404,
+            "idleMs": 12157,
+            "x": 1,
+            "manual": 3318,
+            "injected": 3
+          },
+          "pulseTick": 6177023303092,
+          "expectedSecondsAfterStart": 180.0,
+          "originMonitor": "primary",
+          "endMonitor": "primary",
+          "dx": 1,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6177024414205,
+            "hookFlags": 1,
+            "hookPoint": [
+              2,
+              404
+            ],
+            "secondsAfterStart": 180.111111,
+            "before": {
+              "utc": "2026-12-08T16:09:52.2833363+00:00",
+              "tick": 6177024223148,
+              "point": [
+                1,
+                404
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 13032,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:09:52.3655991+00:00",
+              "tick": 6177025045777,
+              "point": [
+                2,
+                404
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 63,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              1,
+              0
+            ],
+            "intersampleSeconds": 0.082263
+          },
+          "reviewedResult": "physical"
+        }
+      ],
+      "regionEntries": [
+        {
+          "kind": "region-entered",
+          "tick": 6176882103976,
+          "utc": "2026-12-08T16:09:38.0713761+00:00",
+          "data": {
+            "id": "vertical-seam",
+            "y": 405,
+            "foregroundReady": true,
+            "x": 8,
+            "tick": 6176882094710,
+            "idleMs": 63
+          }
+        }
+      ],
+      "regionExits": [],
+      "pendingSlots": []
+    },
+    "horizontal-seam": {
+      "status": "PASS",
+      "declaredRegion": {
+        "left": -1080,
+        "id": "horizontal-seam",
+        "bottom": 800,
+        "top": 790,
+        "y": 795,
+        "x": -960,
+        "right": -840
+      },
+      "observations": [
+        {
+          "id": "horizontal-seam",
+          "after": {
+            "tick": 6177339988540,
+            "manual": 3674,
+            "injectTick": 6177324517764,
+            "y": 798,
+            "hookY": 798,
+            "injected": 5,
+            "x": -1036,
+            "hookX": -1036,
+            "hookErrors": 0
+          },
+          "result": "physical",
+          "slot": 7,
+          "before": {
+            "tick": 6177315373422,
+            "invalid": false,
+            "inputTick": "617696562",
+            "hookErrors": 0,
+            "y": 798,
+            "idleMs": 21516,
+            "x": -1035,
+            "manual": 3674,
+            "injected": 4
+          },
+          "pulseTick": 6177323303092,
+          "expectedSecondsAfterStart": 210.0,
+          "originMonitor": "lower-left",
+          "endMonitor": "lower-left",
+          "dx": -1,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6177324517160,
+            "hookFlags": 1,
+            "hookPoint": [
+              -1036,
+              798
+            ],
+            "secondsAfterStart": 210.121407,
+            "before": {
+              "utc": "2026-12-08T16:10:22.2625552+00:00",
+              "tick": 6177324015341,
+              "point": [
+                -1035,
+                798
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 22375,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:10:22.3478626+00:00",
+              "tick": 6177324868406,
+              "point": [
+                -1036,
+                798
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 31,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              -1,
+              0
+            ],
+            "intersampleSeconds": 0.085306
+          },
+          "reviewedResult": "physical"
+        }
+      ],
+      "regionEntries": [
+        {
+          "kind": "region-entered",
+          "tick": 6177085990923,
+          "utc": "2026-12-08T16:09:58.4600897+00:00",
+          "data": {
+            "id": "horizontal-seam",
+            "y": 794,
+            "foregroundReady": true,
+            "x": -909,
+            "tick": 6177085986046,
+            "idleMs": 32
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6177098468687,
+          "utc": "2026-12-08T16:09:59.7078674+00:00",
+          "data": {
+            "id": "horizontal-seam",
+            "y": 790,
+            "foregroundReady": true,
+            "x": -1032,
+            "tick": 6177098463750,
+            "idleMs": 16
+          }
+        }
+      ],
+      "regionExits": [
+        {
+          "kind": "region-left",
+          "tick": 6177088312853,
+          "utc": "2026-12-08T16:09:58.6922755+00:00",
+          "data": {
+            "tick": 6177088307676,
+            "id": "horizontal-seam",
+            "y": 751,
+            "x": -971,
+            "nearbyNonInjectedEvents": 38,
+            "nearbyInjectedEvents": 0
+          }
+        }
+      ],
+      "pendingSlots": []
+    },
+    "gap-edge": {
+      "status": "PASS",
+      "declaredRegion": {
+        "left": -1,
+        "id": "gap-edge",
+        "bottom": -65,
+        "top": -215,
+        "y": -140,
+        "x": -1,
+        "right": -1
+      },
+      "observations": [
+        {
+          "id": "gap-edge",
+          "after": {
+            "tick": 6178539317022,
+            "manual": 7084,
+            "injectTick": 6178525019004,
+            "y": -141,
+            "hookY": -141,
+            "injected": 6,
+            "x": -1,
+            "hookX": -1,
+            "hookErrors": 0
+          },
+          "result": "injected-without-displacement",
+          "slot": 11,
+          "before": {
+            "tick": 6178515498223,
+            "invalid": false,
+            "inputTick": "617818203",
+            "hookErrors": 0,
+            "y": -141,
+            "idleMs": 19875,
+            "x": -1,
+            "manual": 7084,
+            "injected": 5
+          },
+          "pulseTick": 6178523303092,
+          "expectedSecondsAfterStart": 330.0,
+          "originMonitor": "upper-left",
+          "endMonitor": "upper-left",
+          "dx": 0,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6178525018263,
+            "hookFlags": 1,
+            "hookPoint": [
+              -1,
+              -141
+            ],
+            "secondsAfterStart": 330.171517,
+            "before": {
+              "utc": "2026-12-08T16:12:22.2772703+00:00",
+              "tick": 6178524162488,
+              "point": [
+                -1,
+                -141
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 20750,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:12:22.3633671+00:00",
+              "tick": 6178525023448,
+              "point": [
+                -1,
+                -141
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 20828,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              0,
+              0
+            ],
+            "intersampleSeconds": 0.086096
+          },
+          "reviewedResult": "injected-without-displacement"
+        },
+        {
+          "id": "gap-edge",
+          "after": {
+            "tick": 6178839781532,
+            "manual": 7084,
+            "injectTick": 6178825352495,
+            "y": -141,
+            "hookY": -141,
+            "injected": 7,
+            "x": -2,
+            "hookX": -2,
+            "hookErrors": 0
+          },
+          "result": "physical",
+          "slot": 12,
+          "before": {
+            "tick": 6178815347483,
+            "invalid": false,
+            "inputTick": "617839031",
+            "hookErrors": 0,
+            "y": -141,
+            "idleMs": 29031,
+            "x": -1,
+            "manual": 7084,
+            "injected": 6
+          },
+          "pulseTick": 6178823303092,
+          "expectedSecondsAfterStart": 360.0,
+          "originMonitor": "upper-left",
+          "endMonitor": "upper-left",
+          "dx": -1,
+          "dy": 0,
+          "nonInjectedMouseEventsInWindow": 0,
+          "injectedMouseMovesInWindow": 1,
+          "physicalPair": {
+            "hookTick": 6178825352134,
+            "hookFlags": 1,
+            "hookPoint": [
+              -2,
+              -141
+            ],
+            "secondsAfterStart": 360.204904,
+            "before": {
+              "utc": "2026-12-08T16:12:52.3368942+00:00",
+              "tick": 6178824758717,
+              "point": [
+                -1,
+                -141
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 29984,
+              "physicalRead": true
+            },
+            "after": {
+              "utc": "2026-12-08T16:12:52.4146074+00:00",
+              "tick": 6178825535850,
+              "point": [
+                -2,
+                -141
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 31,
+              "physicalRead": true
+            },
+            "signedPhysicalDelta": [
+              -1,
+              0
+            ],
+            "intersampleSeconds": 0.077713
+          },
+          "reviewedResult": "physical"
+        }
+      ],
+      "regionEntries": [
+        {
+          "kind": "region-entered",
+          "tick": 6177591002735,
+          "utc": "2026-12-08T16:10:48.9612428+00:00",
+          "data": {
+            "id": "gap-edge",
+            "y": -132,
+            "foregroundReady": true,
+            "x": -1,
+            "tick": 6177590991395,
+            "idleMs": 32
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6177608852693,
+          "utc": "2026-12-08T16:10:50.7462707+00:00",
+          "data": {
+            "id": "gap-edge",
+            "y": -132,
+            "foregroundReady": true,
+            "x": -1,
+            "tick": 6177608847768,
+            "idleMs": 31
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6177910092926,
+          "utc": "2026-12-08T16:11:20.8698787+00:00",
+          "data": {
+            "id": "gap-edge",
+            "y": -140,
+            "foregroundReady": true,
+            "x": -1,
+            "tick": 6177910079607,
+            "idleMs": 62
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6178053155766,
+          "utc": "2026-12-08T16:11:35.1765666+00:00",
+          "data": {
+            "id": "gap-edge",
+            "y": -140,
+            "foregroundReady": true,
+            "x": -1,
+            "tick": 6178053147207,
+            "idleMs": 0
+          }
+        },
+        {
+          "kind": "region-entered",
+          "tick": 6178308970616,
+          "utc": "2026-12-08T16:12:00.7580620+00:00",
+          "data": {
+            "id": "gap-edge",
+            "y": -143,
+            "foregroundReady": true,
+            "x": -1,
+            "tick": 6178308965514,
+            "idleMs": 16
+          }
+        }
+      ],
+      "regionExits": [
+        {
+          "kind": "region-left",
+          "tick": 6177594825030,
+          "utc": "2026-12-08T16:10:49.3434866+00:00",
+          "data": {
+            "tick": 6177594816326,
+            "id": "gap-edge",
+            "y": -132,
+            "x": -2,
+            "nearbyNonInjectedEvents": 3,
+            "nearbyInjectedEvents": 0
+          }
+        },
+        {
+          "kind": "region-left",
+          "tick": 6177609654184,
+          "utc": "2026-12-08T16:10:50.8264071+00:00",
+          "data": {
+            "tick": 6177609645146,
+            "id": "gap-edge",
+            "y": 71,
+            "x": 0,
+            "nearbyNonInjectedEvents": 7,
+            "nearbyInjectedEvents": 0
+          }
+        },
+        {
+          "kind": "region-left",
+          "tick": 6177914886414,
+          "utc": "2026-12-08T16:11:21.3496018+00:00",
+          "data": {
+            "tick": 6177914875704,
+            "id": "gap-edge",
+            "y": -151,
+            "x": -2,
+            "nearbyNonInjectedEvents": 5,
+            "nearbyInjectedEvents": 0
+          }
+        },
+        {
+          "kind": "region-left",
+          "tick": 6178065026567,
+          "utc": "2026-12-08T16:11:36.3636360+00:00",
+          "data": {
+            "tick": 6178065018179,
+            "id": "gap-edge",
+            "y": 64,
+            "x": 5,
+            "nearbyNonInjectedEvents": 7,
+            "nearbyInjectedEvents": 0
+          }
+        },
+        {
+          "kind": "region-left",
+          "tick": 6178825540690,
+          "utc": "2026-12-08T16:12:52.4150734+00:00",
+          "data": {
+            "tick": 6178825535850,
+            "id": "gap-edge",
+            "y": -141,
+            "x": -2,
+            "nearbyNonInjectedEvents": 0,
+            "nearbyInjectedEvents": 1
+          }
+        }
+      ],
+      "pendingSlots": [
+        {
+          "kind": "slot-pending",
+          "tick": 6177639381415,
+          "utc": "2026-12-08T16:10:53.7991402+00:00",
+          "data": {
+            "pulseTick": 6177623303092,
+            "inRegion": false,
+            "idleMs": 1484,
+            "id": "gap-edge",
+            "y": 71,
+            "foregroundReady": true,
+            "x": -1,
+            "slot": 8,
+            "nonInjectedMouseEventsInWindow": 8,
+            "injectedMouseMovesInWindow": 0,
+            "firstPhysicalSample": {
+              "utc": "2026-12-08T16:10:51.4525887+00:00",
+              "tick": 6177615915661,
+              "point": [
+                -4,
+                71
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 47,
+              "physicalRead": true
+            },
+            "lastPhysicalSample": {
+              "utc": "2026-12-08T16:10:53.7986758+00:00",
+              "tick": 6177639376538,
+              "point": [
+                -1,
+                71
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 1484,
+              "physicalRead": true
+            }
+          }
+        },
+        {
+          "kind": "slot-pending",
+          "tick": 6177939950701,
+          "utc": "2026-12-08T16:11:23.8560124+00:00",
+          "data": {
+            "pulseTick": 6177923303092,
+            "inRegion": false,
+            "idleMs": 375,
+            "id": "gap-edge",
+            "y": 78,
+            "foregroundReady": true,
+            "x": 6,
+            "slot": 9,
+            "nonInjectedMouseEventsInWindow": 24,
+            "injectedMouseMovesInWindow": 0,
+            "firstPhysicalSample": {
+              "utc": "2026-12-08T16:11:21.4256700+00:00",
+              "tick": 6177915646492,
+              "point": [
+                -2,
+                -151
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 93,
+              "physicalRead": true
+            },
+            "lastPhysicalSample": {
+              "utc": "2026-12-08T16:11:23.8548854+00:00",
+              "tick": 6177939938650,
+              "point": [
+                6,
+                78
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 375,
+              "physicalRead": true
+            }
+          }
+        },
+        {
+          "kind": "slot-pending",
+          "tick": 6178239575756,
+          "utc": "2026-12-08T16:11:53.8185667+00:00",
+          "data": {
+            "pulseTick": 6178223303092,
+            "inRegion": false,
+            "idleMs": 0,
+            "id": "gap-edge",
+            "y": -156,
+            "foregroundReady": true,
+            "x": -24,
+            "slot": 10,
+            "nonInjectedMouseEventsInWindow": 52,
+            "injectedMouseMovesInWindow": 0,
+            "firstPhysicalSample": {
+              "utc": "2026-12-08T16:11:51.4142620+00:00",
+              "tick": 6178215532414,
+              "point": [
+                -43,
+                -145
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 15,
+              "physicalRead": true
+            },
+            "lastPhysicalSample": {
+              "utc": "2026-12-08T16:11:53.8177454+00:00",
+              "tick": 6178239567239,
+              "point": [
+                -24,
+                -156
+              ],
+              "state": "Running",
+              "testPanelForeground": true,
+              "foregroundReady": true,
+              "buttonMask": 0,
+              "idleMs": 0,
+              "physicalRead": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}
