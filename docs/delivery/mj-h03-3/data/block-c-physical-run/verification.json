@@ -1,0 +1,1190 @@
+{
+  "start": {
+    "utc": "2026-12-08T15:13:33.8366472+00:00",
+    "tick": 6143239756972,
+    "data": {
+      "mainVisible": false,
+      "campaign": 204.1085982,
+      "lowerTick": 6143238160080,
+      "detectedState": "Running"
+    }
+  },
+  "running": {
+    "utc": "2026-12-08T15:13:33.8436783+00:00",
+    "tick": 6143239826986,
+    "data": {
+      "mainVisible": false,
+      "campaign": 204.1085982,
+      "action": "Stop session"
+    }
+  },
+  "stopped": {
+    "utc": "2026-12-08T15:19:47.0034347+00:00",
+    "tick": 6146971424692,
+    "data": {
+      "mainVisible": false,
+      "startAvailable": true,
+      "state": "Stopped",
+      "activeSeconds": 373.3231096
+    }
+  },
+  "injected": [
+    {
+      "utc": "2026-12-08T15:14:33.8028830+00:00",
+      "tick": 6143839418621,
+      "secondsAfterStart": 60.125854,
+      "win32Flags": 1,
+      "physicalPointFromMouseHook": [
+        -1302,
+        1155
+      ],
+      "before": {
+        "utc": "2026-12-08T15:14:33.7952987+00:00",
+        "tick": 6143839342768,
+        "secondsAfterStart": 60.118269,
+        "point": [
+          -1304,
+          1155
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:14:33.8729915+00:00",
+        "tick": 6143840119696,
+        "secondsAfterStart": 60.195962,
+        "point": [
+          -1302,
+          1155
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "dx": 2,
+      "dy": 0,
+      "manualInPhysicalSampleBracket": false,
+      "secondsSinceLastNonInjectedMouseEvent": 19.315177,
+      "bracketSeconds": 0.077693
+    },
+    {
+      "utc": "2026-12-08T15:15:33.8285791+00:00",
+      "tick": 6144439675585,
+      "secondsAfterStart": 120.15155,
+      "win32Flags": 1,
+      "physicalPointFromMouseHook": [
+        -963,
+        479
+      ],
+      "before": {
+        "utc": "2026-12-08T15:15:33.7644252+00:00",
+        "tick": 6144439034041,
+        "secondsAfterStart": 120.087396,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:15:33.8416077+00:00",
+        "tick": 6144439805860,
+        "secondsAfterStart": 120.164578,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "dx": 0,
+      "dy": 0,
+      "manualInPhysicalSampleBracket": false,
+      "secondsSinceLastNonInjectedMouseEvent": 33.263072,
+      "bracketSeconds": 0.077182
+    },
+    {
+      "utc": "2026-12-08T15:16:33.8543727+00:00",
+      "tick": 6145039933509,
+      "secondsAfterStart": 180.177343,
+      "win32Flags": 1,
+      "physicalPointFromMouseHook": [
+        -963,
+        1335
+      ],
+      "before": {
+        "utc": "2026-12-08T15:16:33.8532247+00:00",
+        "tick": 6145039922031,
+        "secondsAfterStart": 180.176195,
+        "point": [
+          -963,
+          1335
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:16:33.9447568+00:00",
+        "tick": 6145040837341,
+        "secondsAfterStart": 180.267726,
+        "point": [
+          -963,
+          1335
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "dx": 0,
+      "dy": 0,
+      "manualInPhysicalSampleBracket": false,
+      "secondsSinceLastNonInjectedMouseEvent": 23.868871,
+      "bracketSeconds": 0.091531
+    },
+    {
+      "utc": "2026-12-08T15:17:33.8720711+00:00",
+      "tick": 6145640110512,
+      "secondsAfterStart": 240.195043,
+      "win32Flags": 1,
+      "physicalPointFromMouseHook": [
+        2558,
+        0
+      ],
+      "before": {
+        "utc": "2026-12-08T15:17:33.8379553+00:00",
+        "tick": 6145639769348,
+        "secondsAfterStart": 240.160927,
+        "point": [
+          2559,
+          0
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:17:33.9158796+00:00",
+        "tick": 6145640548578,
+        "secondsAfterStart": 240.23885,
+        "point": [
+          2558,
+          0
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "dx": -1,
+      "dy": 0,
+      "manualInPhysicalSampleBracket": false,
+      "secondsSinceLastNonInjectedMouseEvent": 13.971352,
+      "bracketSeconds": 0.077923
+    },
+    {
+      "utc": "2026-12-08T15:19:03.9239194+00:00",
+      "tick": 6146540628984,
+      "secondsAfterStart": 330.24689,
+      "win32Flags": 1,
+      "physicalPointFromMouseHook": [
+        -986,
+        254
+      ],
+      "before": {
+        "utc": "2026-12-08T15:19:03.8958276+00:00",
+        "tick": 6146540348060,
+        "secondsAfterStart": 330.218798,
+        "point": [
+          -987,
+          254
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:19:03.9751034+00:00",
+        "tick": 6146541140821,
+        "secondsAfterStart": 330.298074,
+        "point": [
+          -986,
+          254
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "dx": 1,
+      "dy": 0,
+      "manualInPhysicalSampleBracket": false,
+      "secondsSinceLastNonInjectedMouseEvent": 11.128059,
+      "bracketSeconds": 0.079276
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "expectedSecondsAfterStart": 30,
+      "before": {
+        "utc": "2026-12-08T15:14:01.7585179+00:00",
+        "tick": 6143518974968,
+        "secondsAfterStart": 28.081489,
+        "point": [
+          1501,
+          670
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:14:05.6115325+00:00",
+        "tick": 6143557505105,
+        "secondsAfterStart": 31.934503,
+        "point": [
+          1501,
+          670
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 9.195903,
+      "physicalReads": 50,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 2,
+      "expectedSecondsAfterStart": 60,
+      "before": {
+        "utc": "2026-12-08T15:14:31.7578498+00:00",
+        "tick": 6143818968283,
+        "secondsAfterStart": 58.08082,
+        "point": [
+          -1304,
+          1155
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:14:35.6767439+00:00",
+        "tick": 6143858157217,
+        "secondsAfterStart": 61.999714,
+        "point": [
+          -1302,
+          1155
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 19.189323,
+      "physicalReads": 51,
+      "uniquePoints": 2,
+      "mouseInjectionTicks": [
+        6143839418621
+      ]
+    },
+    {
+      "slot": 3,
+      "expectedSecondsAfterStart": 90,
+      "before": {
+        "utc": "2026-12-08T15:15:01.6808718+00:00",
+        "tick": 6144118198504,
+        "secondsAfterStart": 88.003842,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:15:05.6186279+00:00",
+        "tick": 6144157576066,
+        "secondsAfterStart": 91.941599,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 3.111522,
+      "physicalReads": 51,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 4,
+      "expectedSecondsAfterStart": 120,
+      "before": {
+        "utc": "2026-12-08T15:15:31.7307948+00:00",
+        "tick": 6144418697730,
+        "secondsAfterStart": 118.053765,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:15:35.6388825+00:00",
+        "tick": 6144457778603,
+        "secondsAfterStart": 121.961852,
+        "point": [
+          -963,
+          479
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 33.111522,
+      "physicalReads": 51,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": [
+        6144439675585
+      ]
+    },
+    {
+      "slot": 5,
+      "expectedSecondsAfterStart": 150,
+      "before": {
+        "utc": "2026-12-08T15:16:01.6798879+00:00",
+        "tick": 6144718188652,
+        "secondsAfterStart": 148.002857,
+        "point": [
+          -959,
+          1137
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:16:05.6638660+00:00",
+        "tick": 6144758028432,
+        "secondsAfterStart": 151.986835,
+        "point": [
+          -969,
+          1330
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 0.006598,
+      "physicalReads": 52,
+      "uniquePoints": 33,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 6,
+      "expectedSecondsAfterStart": 180,
+      "before": {
+        "utc": "2026-12-08T15:16:31.7416534+00:00",
+        "tick": 6145018806312,
+        "secondsAfterStart": 178.064623,
+        "point": [
+          -963,
+          1335
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:16:35.6702485+00:00",
+        "tick": 6145058092268,
+        "secondsAfterStart": 181.993219,
+        "point": [
+          -963,
+          1335
+        ],
+        "display": "lower-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 23.691528,
+      "physicalReads": 51,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": [
+        6145039933509
+      ]
+    },
+    {
+      "slot": 7,
+      "expectedSecondsAfterStart": 210,
+      "before": {
+        "utc": "2026-12-08T15:17:01.7194938+00:00",
+        "tick": 6145318584724,
+        "secondsAfterStart": 208.042464,
+        "point": [
+          2259,
+          502
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:17:05.6480255+00:00",
+        "tick": 6145357870036,
+        "secondsAfterStart": 211.970996,
+        "point": [
+          2259,
+          502
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 4.123524,
+      "physicalReads": 51,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 8,
+      "expectedSecondsAfterStart": 240,
+      "before": {
+        "utc": "2026-12-08T15:17:31.7155966+00:00",
+        "tick": 6145618545748,
+        "secondsAfterStart": 238.038567,
+        "point": [
+          2559,
+          0
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:17:35.6423898+00:00",
+        "tick": 6145657813681,
+        "secondsAfterStart": 241.96536,
+        "point": [
+          2558,
+          0
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 13.776309,
+      "physicalReads": 51,
+      "uniquePoints": 2,
+      "mouseInjectionTicks": [
+        6145640110512
+      ]
+    },
+    {
+      "slot": 9,
+      "expectedSecondsAfterStart": 270,
+      "before": {
+        "utc": "2026-12-08T15:18:01.7026959+00:00",
+        "tick": 6145918416728,
+        "secondsAfterStart": 268.025665,
+        "point": [
+          1,
+          245
+        ],
+        "display": "primary",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:18:05.6280421+00:00",
+        "tick": 6145957670198,
+        "secondsAfterStart": 271.951012,
+        "point": [
+          -21,
+          451
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 0.081051,
+      "physicalReads": 51,
+      "uniquePoints": 36,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 10,
+      "expectedSecondsAfterStart": 300,
+      "before": {
+        "utc": "2026-12-08T15:18:31.6940931+00:00",
+        "tick": 6146218330711,
+        "secondsAfterStart": 298.017063,
+        "point": [
+          -26,
+          -258
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:18:35.6688175+00:00",
+        "tick": 6146258077958,
+        "secondsAfterStart": 301.991788,
+        "point": [
+          -18,
+          -242
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 0.089149,
+      "physicalReads": 52,
+      "uniquePoints": 33,
+      "mouseInjectionTicks": []
+    },
+    {
+      "slot": 11,
+      "expectedSecondsAfterStart": 330,
+      "before": {
+        "utc": "2026-12-08T15:19:01.6950538+00:00",
+        "tick": 6146518340321,
+        "secondsAfterStart": 328.018024,
+        "point": [
+          -987,
+          254
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:19:05.6122065+00:00",
+        "tick": 6146557511848,
+        "secondsAfterStart": 331.935177,
+        "point": [
+          -986,
+          254
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 10.881169,
+      "physicalReads": 51,
+      "uniquePoints": 2,
+      "mouseInjectionTicks": [
+        6146540628984
+      ]
+    },
+    {
+      "slot": 12,
+      "expectedSecondsAfterStart": 360,
+      "before": {
+        "utc": "2026-12-08T15:19:31.7308652+00:00",
+        "tick": 6146818698435,
+        "secondsAfterStart": 358.053835,
+        "point": [
+          -999,
+          732
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "after": {
+        "utc": "2026-12-08T15:19:35.5959922+00:00",
+        "tick": 6146857349701,
+        "secondsAfterStart": 361.918962,
+        "point": [
+          -999,
+          732
+        ],
+        "display": "upper-left",
+        "fixtureForeground": true,
+        "state": "Running",
+        "physicalReadSucceeded": true,
+        "noMouseButtons": true
+      },
+      "secondsSinceLastNonInjectedMouseEventAtExpectedPulse": 7.048645,
+      "physicalReads": 50,
+      "uniquePoints": 1,
+      "mouseInjectionTicks": []
+    }
+  ],
+  "postStop": {
+    "first": {
+      "utc": "2026-12-08T15:19:47.0788863+00:00",
+      "tick": 6146972178644,
+      "secondsAfterStart": 373.401856,
+      "point": [
+        1998,
+        1296
+      ],
+      "display": "primary",
+      "fixtureForeground": false,
+      "state": "Stopped",
+      "physicalReadSucceeded": true,
+      "noMouseButtons": true
+    },
+    "last": {
+      "utc": "2026-12-08T15:20:18.0714989+00:00",
+      "tick": 6147282104772,
+      "secondsAfterStart": 404.394469,
+      "point": [
+        1998,
+        1296
+      ],
+      "display": "primary",
+      "fixtureForeground": false,
+      "state": "Stopped",
+      "physicalReadSucceeded": true,
+      "noMouseButtons": true
+    },
+    "count": 397,
+    "sampledSeconds": 30.992613,
+    "maxSampleGapSeconds": 0.093757,
+    "allReadAndStoppedAndButtonsReleased": true,
+    "uniquePoints": 1,
+    "injectedMouseEvents": 0,
+    "nonInjectedMouseEvents": 0
+  },
+  "startMouseClicks": [
+    {
+      "utc": "2026-12-08T15:13:29.9991285+00:00",
+      "tick": 6143201381081,
+      "message": "201",
+      "point": [
+        2226,
+        1571
+      ],
+      "flags": 0,
+      "foreground": "other"
+    },
+    {
+      "utc": "2026-12-08T15:13:30.1309981+00:00",
+      "tick": 6143202699774,
+      "message": "202",
+      "point": [
+        2226,
+        1571
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:13:32.0428183+00:00",
+      "tick": 6143221817987,
+      "message": "204",
+      "point": [
+        2124,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:13:32.1330467+00:00",
+      "tick": 6143222720275,
+      "message": "205",
+      "point": [
+        2124,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:13:33.5967853+00:00",
+      "tick": 6143237357651,
+      "message": "201",
+      "point": [
+        2031,
+        1299
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:13:33.7363377+00:00",
+      "tick": 6143238753195,
+      "message": "202",
+      "point": [
+        2031,
+        1299
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "startStateTransitions": [
+    {
+      "utc": "2026-12-08T15:13:28.7375520+00:00",
+      "tick": 6143188765295,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "other"
+    },
+    {
+      "utc": "2026-12-08T15:13:30.0559909+00:00",
+      "tick": 6143201949706,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:13:32.1747443+00:00",
+      "tick": 6143223137234,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:13:33.8086218+00:00",
+      "tick": 6143239476004,
+      "state": "",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:13:33.8314040+00:00",
+      "tick": 6143239703819,
+      "state": "Running",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "stopMouseClicks": [
+    {
+      "utc": "2026-12-08T15:19:44.2771084+00:00",
+      "tick": 6146944160865,
+      "message": "201",
+      "point": [
+        2234,
+        1568
+      ],
+      "flags": 0,
+      "foreground": "test panel"
+    },
+    {
+      "utc": "2026-12-08T15:19:44.4047368+00:00",
+      "tick": 6146945437161,
+      "message": "202",
+      "point": [
+        2234,
+        1568
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:19:45.3113477+00:00",
+      "tick": 6146954503266,
+      "message": "204",
+      "point": [
+        2136,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:19:45.4312519+00:00",
+      "tick": 6146955702306,
+      "message": "205",
+      "point": [
+        2136,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:19:46.8045426+00:00",
+      "tick": 6146969435229,
+      "message": "201",
+      "point": [
+        1998,
+        1296
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:19:46.9164596+00:00",
+      "tick": 6146970554394,
+      "message": "202",
+      "point": [
+        1998,
+        1296
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "stopStateTransitions": [
+    {
+      "utc": "2026-12-08T15:19:42.0060898+00:00",
+      "tick": 6146921450678,
+      "state": "Running",
+      "mainVisible": false,
+      "foreground": "test panel"
+    },
+    {
+      "utc": "2026-12-08T15:19:44.3454206+00:00",
+      "tick": 6146944843989,
+      "state": "Running",
+      "mainVisible": false,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:19:45.4562802+00:00",
+      "tick": 6146955952585,
+      "state": "Running",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:19:46.9594465+00:00",
+      "tick": 6146970984245,
+      "state": "",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:19:47.0010065+00:00",
+      "tick": 6146971399853,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "exitMouseClicks": [
+    {
+      "utc": "2026-12-08T15:20:38.2989791+00:00",
+      "tick": 6147484379582,
+      "message": "201",
+      "point": [
+        2208,
+        1561
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:20:38.3672532+00:00",
+      "tick": 6147485062332,
+      "message": "202",
+      "point": [
+        2208,
+        1561
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:38.5767056+00:00",
+      "tick": 6147487156838,
+      "message": "201",
+      "point": [
+        2225,
+        1563
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:38.6447039+00:00",
+      "tick": 6147487836824,
+      "message": "202",
+      "point": [
+        2226,
+        1563
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:39.4467016+00:00",
+      "tick": 6147495856790,
+      "message": "204",
+      "point": [
+        2122,
+        1401
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:39.5148863+00:00",
+      "tick": 6147496538645,
+      "message": "205",
+      "point": [
+        2122,
+        1400
+      ],
+      "flags": 0,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:40.0395011+00:00",
+      "tick": 6147501784814,
+      "message": "201",
+      "point": [
+        2051,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:20:40.1446675+00:00",
+      "tick": 6147502836469,
+      "message": "202",
+      "point": [
+        2051,
+        1394
+      ],
+      "flags": 0,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "exitStateTransitions": [
+    {
+      "utc": "2026-12-08T15:20:34.3441345+00:00",
+      "tick": 6147444831123,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:20:38.3208665+00:00",
+      "tick": 6147484598443,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "Explorer"
+    },
+    {
+      "utc": "2026-12-08T15:20:39.5819039+00:00",
+      "tick": 6147497208819,
+      "state": "Stopped",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    },
+    {
+      "utc": "2026-12-08T15:20:40.1991258+00:00",
+      "tick": 6147503381028,
+      "state": "",
+      "mainVisible": false,
+      "foreground": "MouJig popup"
+    }
+  ],
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "clockFrequency": 10000000,
+  "localConsoleSession": 5,
+  "standardUser": true,
+  "configuration": {
+    "mode": "Mouse Jiggler",
+    "intervalSeconds": 30,
+    "nominalDisplacementPx": 2,
+    "freshProfile": true
+  },
+  "preflightSnapshot": {
+    "displays": [
+      {
+        "Left": -1920,
+        "Top": 795,
+        "Right": 0,
+        "Bottom": 1875,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": 0,
+        "Top": 0,
+        "Right": 2560,
+        "Bottom": 1600,
+        "DpiX": 120,
+        "DpiY": 120,
+        "Primary": true,
+        "DpiResult": 0
+      },
+      {
+        "Left": -1920,
+        "Top": -285,
+        "Right": 0,
+        "Bottom": 795,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      }
+    ],
+    "pointer": {
+      "speed": 10,
+      "threshold1": 6,
+      "threshold2": 10,
+      "acceleration": 1
+    },
+    "clipRead": true,
+    "clip": {
+      "Left": -1920,
+      "Top": -285,
+      "Right": 2560,
+      "Bottom": 1875
+    }
+  },
+  "exitSnapshot": {
+    "displays": [
+      {
+        "Left": -1920,
+        "Top": 795,
+        "Right": 0,
+        "Bottom": 1875,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": 0,
+        "Top": 0,
+        "Right": 2560,
+        "Bottom": 1600,
+        "DpiX": 120,
+        "DpiY": 120,
+        "Primary": true,
+        "DpiResult": 0
+      },
+      {
+        "Left": -1920,
+        "Top": -285,
+        "Right": 0,
+        "Bottom": 795,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      }
+    ],
+    "pointer": {
+      "speed": 10,
+      "threshold1": 6,
+      "threshold2": 10,
+      "acceleration": 1
+    },
+    "clipRead": true,
+    "clip": {
+      "Left": -1920,
+      "Top": -285,
+      "Right": 2560,
+      "Bottom": 1875
+    }
+  },
+  "matchBeforeAndAfter": true,
+  "firstSetup": {
+    "result": "The first observer accepted a zero window handle before MouJig had a main window. The owner confirmed Stopped and used normal window close. The corrected observer and a fresh Stopped process reused the original campaign clock.",
+    "activations": 0,
+    "firstExitCode": 0,
+    "firstExitCampaignSeconds": 170.8364018,
+    "observerReadyCampaignSeconds": 172.7700719
+  },
+  "campaign": {
+    "startTick": 6141198607648,
+    "elapsedSeconds": 630.555201,
+    "activationCount": 1,
+    "conservativeActiveSeconds": 373.3231096,
+    "activeBudgetSeconds": 480,
+    "campaignBudgetSeconds": 720,
+    "observerExitCode": 0,
+    "productExitCode": 0,
+    "productExitAfterCue": true,
+    "mouseHookEvents": 11869,
+    "mouseHookWriteErrors": 0
+  },
+  "ownerConfirmedTrayStart": true,
+  "results": {
+    "MJ-06 existing topology": "INCONCLUSIVE",
+    "MJ-07 current DPI and pointer policy": "PASS",
+    "REV-24 tray start": "OWNER PASS"
+  }
+}

@@ -1,6 +1,22 @@
 # MJ-H03.3 | Validación nativa de Windows y hardware
 
+**Estado al 8 de diciembre de 2026.** REV-24 quedó aprobado con confirmación del propietario. MJ-07 pasó para los DPI y la configuración del puntero probados. MJ-06 sigue inconcluso para la topología actual. KA-09 conserva su aprobación y KA-IDLE queda diferido por disponibilidad del propietario hasta nueva autorización expresa. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia física](data/BLOCK_C_PHYSICAL_EVIDENCE.md)
+
 **Estado al 4 de diciembre de 2026** `KA_09_PASS`. El dueño aprobó B.2 como requisito para continuar la validación nativa. El PASS original en AC y el PASS de recuperación en batería cierran KA-09 en el host S3 evaluado. La primera corrida en batería conserva su resultado inconcluso. H03.2c y los demás escenarios del Bloque C siguen pendientes. [Matriz de escenarios](../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Evidencia de B.2](data/BLOCK_B2_EVIDENCE.md) · [Recuperación en batería](data/BLOCK_C_KA09_BATTERY_PASS.md)
+
+## Bloque C · MJ-06, MJ-07 y REV-24
+
+El propietario adelantó la prueba física y difirió KA-IDLE. Se cotejaron los 11 hashes del Release aislado y se usó un perfil nuevo en la consola física como usuario estándar. En la primera preparación el observador aceptó un identificador de ventana vacío. El propietario cerró ese proceso en Stopped y se corrigió la lectura para la segunda preparación, conservando el reloj original. Se consumió **una activación**, a 30 s y 2 px nominales. La campaña duró **630,555 s** y la actividad conservadora fue de **373,323 s**. La topología, las resoluciones, los DPI efectivos y la configuración del puntero coincidieron antes y después. [Resumen y trazas](data/BLOCK_C_PHYSICAL_EVIDENCE.md)
+
+| Escenario | Resultado | Alcance observado |
+| --- | --- | --- |
+| MJ-06 · Multimonitor | INCONCLUSIVE | Desplazamiento horizontal dentro de ambos monitores izquierdos con X negativa y hacia el interior desde la esquina superior derecha del principal. Quedaron pendientes el interior del principal, el borde exterior fuera de la esquina, ambos límites compartidos y el borde junto al hueco. |
+| MJ-07 · DPI y puntero | PASS acotado | A 96 DPI se midieron deltas físicos horizontales de `+2`, `0`, `0` y `+1 px`. A 120 DPI se midió `−1 px` en la esquina. El delta vertical fue cero. Las posiciones y direcciones difirieron, por lo que la comparación no aísla el efecto del DPI. |
+| REV-24 · Start desde la bandeja | OWNER PASS | El propietario confirmó el comando **Start session** del menú de la bandeja. La traza correlacionó el clic manual con un menú del mismo proceso, la ventana principal oculta y `+2 px` físicos en un interior. Tras Stop manual hubo 397 muestras quietas en Stopped durante **30,993 s**. Exit manual devolvió código 0. |
+
+La cadencia de las indicaciones dejó poco tiempo para fijar el puntero en varios límites. Se conservaron las lecturas y los eventos de entrada por separado para distinguir desplazamiento físico, intentos inyectados sin desplazamiento y reposicionamiento manual. La campaña terminó con un solo Start. Confinamiento y cambios de topología, DPI o puntero quedan fuera del resultado. [Datos verificables](data/block-c-physical-run/verification.json) · [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)
+
+Con el SDK 10.0.404 pasaron restore, build Release con cero advertencias o errores, y las 183 pruebas con cero fallos u omisiones. Pasaron el validador TRX, la comparación exacta de los 183 nombres con H03.2, el control de formato y la revisión del diff. El código de producto, las pruebas, el workflow y los documentos del freeze R1.1 coinciden con el baseline verificado. La evidencia de hardware y las ejecuciones de CI tienen sus propios registros. [Draft PR #14](https://github.com/ijchavez/moujig/pull/14)
 
 ## Bloque B.2 · Cierre funcional aprobado
 
