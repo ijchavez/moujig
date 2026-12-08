@@ -6,6 +6,8 @@
 
 ## Bloque C · MJ-06, MJ-07 y REV-24
 
+El propietario registró una revisión técnica favorable de `0c1cedfa9ae85ff427a2db4e63715d4ad7226c9d` y verificó las 183 pruebas de ambas CI. Ratificó MJ-07 como `PASS` para la configuración evaluada, REV-24 como `OWNER PASS`, MJ-06 como `INCONCLUSIVE` con cobertura física parcial, KA-09 como `PASS` y KA-IDLE como `DEFERRED`. La autorización siguiente se limita a los puntos pendientes de MJ-06 sobre la topología existente. [CI de push](https://github.com/ijchavez/moujig/actions/runs/48093233631) · [CI de pull request](https://github.com/ijchavez/moujig/actions/runs/48093244335)
+
 El propietario adelantó la prueba física y difirió KA-IDLE. Se cotejaron los 11 hashes del Release aislado y se usó un perfil nuevo en la consola física como usuario estándar. En la primera preparación el observador aceptó un identificador de ventana vacío. El propietario cerró ese proceso en Stopped y se corrigió la lectura para la segunda preparación, conservando el reloj original. Se consumió **una activación**, a 30 s y 2 px nominales. La campaña duró **630,555 s** y la actividad conservadora fue de **373,323 s**. La topología, las resoluciones, los DPI efectivos y la configuración del puntero coincidieron antes y después. [Resumen y trazas](data/BLOCK_C_PHYSICAL_EVIDENCE.md)
 
 | Escenario | Resultado | Alcance observado |
@@ -17,6 +19,10 @@ El propietario adelantó la prueba física y difirió KA-IDLE. Se cotejaron los 
 La cadencia de las indicaciones dejó poco tiempo para fijar el puntero en varios límites. Se conservaron las lecturas y los eventos de entrada por separado para distinguir desplazamiento físico, intentos inyectados sin desplazamiento y reposicionamiento manual. La campaña terminó con un solo Start. Confinamiento y cambios de topología, DPI o puntero quedan fuera del resultado. [Datos verificables](data/block-c-physical-run/verification.json) · [Registro de riesgos](../../testing/H03_RISK_REGISTER.md)
 
 Con el SDK 10.0.404 pasaron restore, build Release con cero advertencias o errores, y las 183 pruebas con cero fallos u omisiones. Pasaron el validador TRX, la comparación exacta de los 183 nombres con H03.2, el control de formato y la revisión del diff. El código de producto, las pruebas, el workflow y los documentos del freeze R1.1 coinciden con el baseline verificado. La evidencia de hardware y las ejecuciones de CI tienen sus propios registros. [Draft PR #14](https://github.com/ijchavez/moujig/pull/14)
+
+## Bloque C · Preparación de la recuperación de MJ-06
+
+La lectura física confirmó las cinco referencias sobre la topología observada y los 11 hashes del mismo Release aislado. El observador preparado exige ventanas válidas, entrada en la región objetivo e inactividad antes de medir un pulso. Se verificaron cinco casos de clasificación sin mover el puntero. La recuperación está pendiente de la participación del propietario en la consola física. El reloj de campaña y la activación siguen disponibles. Las 183 pruebas locales, sus nombres de referencia, el build Release, el formato y el freeze R1.1 volvieron a verificarse. [Preparación de MJ-06](data/BLOCK_C_MJ06_RECOVERY_PREFLIGHT.md)
 
 ## Bloque B.2 · Cierre funcional aprobado
 
