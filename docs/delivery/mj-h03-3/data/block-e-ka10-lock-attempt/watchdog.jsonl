@@ -1,0 +1,3 @@
+{"data":{"exactPath":true,"creationTicks":639324468391033586,"pid":22576,"session":8},"kind":"identity-verified","tick":7215522374362,"utc":"2026-12-09T21:00:39.6922178+00:00"}
+{"data":{"known":false,"pid":22576,"end":7215523272768,"start":7215523248823,"state":"Unavailable"},"kind":"possible-activity","tick":7215523327574,"utc":"2026-12-09T21:00:39.7875239+00:00"}
+{"data":{"pid":22576,"exitCode":0},"kind":"exited","tick":7215845549480,"utc":"2026-12-09T21:01:12.0097095+00:00"}
