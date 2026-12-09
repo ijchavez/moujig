@@ -1,0 +1,4 @@
+{"kind":"identity-verified","tick":7220865729425,"data":{"creationTicks":639324473739246015,"exactPath":true,"pid":49112,"session":8},"utc":"2026-12-09T21:09:34.0278582+00:00"}
+{"kind":"possible-activity","tick":7220923001322,"data":{"running":false,"start":7220922353475,"pid":49112,"known":false,"state":"","end":7220922967923,"action":"","stopped":false,"enabled":true},"utc":"2026-12-09T21:09:39.7548909+00:00"}
+{"kind":"possible-activity","tick":7221940495130,"data":{"running":false,"start":7221940073374,"pid":49112,"known":true,"state":"Stopped","end":7221940494226,"action":"Start session","stopped":false,"enabled":false},"utc":"2026-12-09T21:11:21.5042667+00:00"}
+{"kind":"exited","tick":7221941486104,"data":{"pid":49112,"exitCode":0},"utc":"2026-12-09T21:11:21.6033703+00:00"}

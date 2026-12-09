@@ -2,7 +2,7 @@
 
 **Owner authorization · December 9, 2026.** The owner authorized one Keep Awake activation and one manual Windows lock and unlock of the same interactive console session. Use the existing Windows power and audit settings and the verified isolated Release as a standard user. Before launch, verify the observers and obtain the owner's confirmation that work is saved and local unlock is available.
 
-The authorized attempt ended `INCONCLUSIVE` at the isolated window lookup before the Start cue. The watchdog verified Exit 0 and the subsequent postflight verified zero residual processes and own requests. A new campaign requires an owner decision. [Attempt and recovery evidence](BLOCK_E_KA10_LOCK_ATTEMPT.md)
+The first attempt ended `INCONCLUSIVE` at the isolated window lookup before the Start cue. The separately authorized repeat passed the Lock procedure and is ready for owner review. [First attempt and recovery](BLOCK_E_KA10_LOCK_ATTEMPT.md) · [Repeat evidence](BLOCK_E_KA10_LOCK_REPEAT.md)
 
 ## Authorized budget
 
