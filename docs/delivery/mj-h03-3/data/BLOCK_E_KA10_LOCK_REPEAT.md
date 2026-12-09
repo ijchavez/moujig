@@ -1,6 +1,8 @@
 # KA-10 Lock repeat
 
-**December 9, 2026 · `PASS` · `KA10_LOCK_READY_FOR_OWNER_REVIEW`.** The owner separately authorized one repeat after the observer correction. The historical first attempt remains `INCONCLUSIVE` before Start. This run covers one manual Lock and Unlock of the same physical Windows console session with Keep Awake active and display retention off. [First attempt](BLOCK_E_KA10_LOCK_ATTEMPT.md) · [Authorized procedure](BLOCK_E_KA10_LOCK_PLAN.md)
+**December 9, 2026 · `PASS` · `KA10_LOCK_READY_FOR_OWNER_REVIEW` at delivery.** The owner separately authorized one repeat after the observer correction. The historical first attempt remains `INCONCLUSIVE` before Start. This run covers one manual Lock and Unlock of the same physical Windows console session with Keep Awake active and display retention off. [First attempt](BLOCK_E_KA10_LOCK_ATTEMPT.md) · [Authorized procedure](BLOCK_E_KA10_LOCK_PLAN.md)
+
+**Owner acceptance · `KA10_LOCK_OWNER_REVIEW_PASS`.** On December 9, 2026, the owner approved `290a29cb6f79e9db7b17616da6c7676eecb747b2` after independently verifying the original traces, all 39 complete queries during Lock, all 42 post-Stop queries and both CI runs with 183 tests passed each. This closes KA-10 Lock for the observed scope. [Original traces and verification](block-e-ka10-lock-repeat/verification.json)
 
 ## Same-session transition
 

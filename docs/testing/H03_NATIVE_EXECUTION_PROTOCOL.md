@@ -123,7 +123,7 @@ Verify the observers before opening MouJig. For the authorized Lock campaign, th
 
 ### KA-10 — Explicit Sleep
 
-Use the Windows Sleep command with Keep Awake Running. The station is unavailable until the owner wakes it locally. Confirm a Windows suspend/resume pair correlated with the commanded action. On resume, capture process and request state before intervening, then verify ordinary cleanup for a surviving process. Any sampling gap during sleep remains an observation limit. An automatic idle transition belongs to KA-IDLE.
+After specific owner authorization, verify the observers and every HWND in Stopped. Save durable local evidence of Keep Awake Running with own SYSTEM and display retention off before the owner selects Sleep from the Windows Start menu. The owner wakes locally using the independent recovery procedure. Correlate the menu action and wake with a Windows suspend/resume pair. Capture the same PID and power requests immediately after resume, then verify manual Stop if Running, 30 seconds of live-PID release in Stopped, and ordinary Exit. Budget the observer phases by awake time and use a separate local stopwatch for the wake and wall-time limits. An automatic idle transition belongs to KA-IDLE. [Explicit Sleep procedure, budget and recovery](../delivery/mj-h03-3/data/BLOCK_E_KA10_EXPLICIT_SLEEP_PLAN.md)
 
 ### KA-10 — Shutdown
 
