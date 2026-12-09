@@ -119,7 +119,7 @@ Obtain separate approval and a fresh Keep Awake run for each action. Confirm sav
 
 ### KA-10 — Lock
 
-Lock the interactive desktop and let the local operator unlock it. Mark both transitions, retain passive request observations through lock where available, and compare the same interactive session, lifecycle and requests after unlock. Verify ordinary Stop and Exit if the process survives. The interactive desktop is unavailable while locked. Windows policy and observed request state determine the reported result. The proposed Lock-only budget and local recovery are prepared for separate owner approval. [KA-10 Lock plan](../delivery/mj-h03-3/data/BLOCK_E_KA10_LOCK_PLAN.md)
+Verify the observers before opening MouJig. For the authorized Lock campaign, the owner confirms saved work and ability to unlock at the console, then performs Start, Lock, Unlock, Stop and Exit manually. Record own SYSTEM with DISPLAY absent before Lock. Correlate WTS Lock and Unlock for the same session, retain passive power queries where available, and capture the same PID's state and request read immediately after Unlock before the next command. Verify at least 30 s in Stopped with zero own requests, ordinary Exit and postflight. [KA-10 Lock plan](../delivery/mj-h03-3/data/BLOCK_E_KA10_LOCK_PLAN.md)
 
 ### KA-10 — Explicit Sleep
 

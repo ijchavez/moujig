@@ -1,6 +1,6 @@
 # MJ-06 topology transition repeat
 
-**December 9, 2026 · functional `PASS`, favorable preliminary owner review.** One separately authorized activation verified same-display horizontal motion before and after the temporary translation of the lower Innoview (`DISPLAY5`). The original layout was restored through the contingency before manual Stop and Exit. The initial attempt retains its historical `INCONCLUSIVE` result. [Verification record](block-c-mj06-topology-transition-repeat/verification.json) · [Initial attempt](BLOCK_C_MJ06_TOPOLOGY_TRANSITION_ATTEMPT.md)
+**December 9, 2026 · `MJ06_TOPOLOGY_TRANSITION_OWNER_REVIEW_PASS`.** The owner approved the observed functional scope at `0e92d263137ade5c721a1e7b0790e22f4367feef` after independently checking all 19 archive entries against the SHA-256 manifest and original traces. Both CI runs passed all 183 tests. One separately authorized activation verified same-display horizontal motion before and after the temporary translation of the lower Innoview (`DISPLAY5`). The original layout was restored through the contingency before manual Stop and Exit. The initial attempt retains its historical `INCONCLUSIVE` result. [Verification record](block-c-mj06-topology-transition-repeat/verification.json) · [Initial attempt](BLOCK_C_MJ06_TOPOLOGY_TRANSITION_ATTEMPT.md) · [Push CI](https://github.com/ijchavez/moujig/actions/runs/48367445319) · [Pull request CI](https://github.com/ijchavez/moujig/actions/runs/48367458915)
 
 ## Physical observations
 
