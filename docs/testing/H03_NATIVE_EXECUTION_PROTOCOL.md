@@ -119,7 +119,7 @@ Obtain separate approval and a fresh Keep Awake run for each action. Confirm sav
 
 ### KA-10 — Lock
 
-Lock the interactive desktop and let the local operator unlock it. Mark both transitions, retain passive request observations through lock where available, and compare the same interactive session, lifecycle and requests after unlock. Verify ordinary Stop and Exit if the process survives. The interactive desktop is unavailable while locked. Windows policy and observed request state determine the reported result.
+Lock the interactive desktop and let the local operator unlock it. Mark both transitions, retain passive request observations through lock where available, and compare the same interactive session, lifecycle and requests after unlock. Verify ordinary Stop and Exit if the process survives. The interactive desktop is unavailable while locked. Windows policy and observed request state determine the reported result. The proposed Lock-only budget and local recovery are prepared for separate owner approval. [KA-10 Lock plan](../delivery/mj-h03-3/data/BLOCK_E_KA10_LOCK_PLAN.md)
 
 ### KA-10 — Explicit Sleep
 

@@ -1,0 +1,138 @@
+{
+  "snapshot": {
+    "displays": [
+      {
+        "Left": -1920,
+        "Top": -285,
+        "Right": 0,
+        "Bottom": 795,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": -1920,
+        "Top": 795,
+        "Right": 0,
+        "Bottom": 1875,
+        "DpiX": 96,
+        "DpiY": 96,
+        "Primary": false,
+        "DpiResult": 0
+      },
+      {
+        "Left": 0,
+        "Top": 0,
+        "Right": 2560,
+        "Bottom": 1600,
+        "DpiX": 120,
+        "DpiY": 120,
+        "Primary": true,
+        "DpiResult": 0
+      }
+    ],
+    "pointer": {
+      "speed": 10,
+      "threshold1": 6,
+      "threshold2": 10,
+      "acceleration": 1
+    },
+    "clipRead": true,
+    "clip": {
+      "Left": -1920,
+      "Top": -285,
+      "Right": 2560,
+      "Bottom": 1875
+    }
+  },
+  "releaseHashes": 11,
+  "validation": {
+    "Current": [
+      {
+        "SourceName": "\\\\.\\DISPLAY5",
+        "Monitor": "Innoview",
+        "SourceId": 0,
+        "TargetId": 4356,
+        "X": -1920,
+        "Y": 795,
+        "Width": 1920,
+        "Height": 1080,
+        "RefreshNumerator": 60,
+        "RefreshDenominator": 1,
+        "Rotation": 1
+      },
+      {
+        "SourceName": "\\\\.\\DISPLAY1",
+        "Monitor": "",
+        "SourceId": 0,
+        "TargetId": 8388688,
+        "X": 0,
+        "Y": 0,
+        "Width": 2560,
+        "Height": 1600,
+        "RefreshNumerator": 77751000,
+        "RefreshDenominator": 471104,
+        "Rotation": 1
+      },
+      {
+        "SourceName": "\\\\.\\DISPLAY15",
+        "Monitor": "Innoview",
+        "SourceId": 0,
+        "TargetId": 256,
+        "X": -1920,
+        "Y": -285,
+        "Width": 1920,
+        "Height": 1080,
+        "RefreshNumerator": 60,
+        "RefreshDenominator": 1,
+        "Rotation": 3
+      }
+    ],
+    "Proposed": [
+      {
+        "SourceName": "\\\\.\\DISPLAY5",
+        "Monitor": "Innoview",
+        "SourceId": 0,
+        "TargetId": 4356,
+        "X": -2240,
+        "Y": 795,
+        "Width": 1920,
+        "Height": 1080,
+        "RefreshNumerator": 60,
+        "RefreshDenominator": 1,
+        "Rotation": 1
+      },
+      {
+        "SourceName": "\\\\.\\DISPLAY1",
+        "Monitor": "",
+        "SourceId": 0,
+        "TargetId": 8388688,
+        "X": 0,
+        "Y": 0,
+        "Width": 2560,
+        "Height": 1600,
+        "RefreshNumerator": 77751000,
+        "RefreshDenominator": 471104,
+        "Rotation": 1
+      },
+      {
+        "SourceName": "\\\\.\\DISPLAY15",
+        "Monitor": "Innoview",
+        "SourceId": 0,
+        "TargetId": 256,
+        "X": -1920,
+        "Y": -285,
+        "Width": 1920,
+        "Height": 1080,
+        "RefreshNumerator": 60,
+        "RefreshDenominator": 1,
+        "Rotation": 3
+      }
+    ],
+    "RestoreValidation": 0,
+    "MoveValidation": 0,
+    "ActiveSnapshotUnchanged": true,
+    "OnlyOnePositionChanged": true
+  }
+}

@@ -1,0 +1,25 @@
+# KA-10 Lock procedure and proposed budget
+
+**Preparation only · `NOT_EXECUTED`.** The owner must separately approve one Keep Awake activation, one manual Windows lock and unlock, the local operator, and the recovery budget. The plan uses the existing Windows power and audit settings and the verified isolated Release as a standard user. Scope is one lock of the existing interactive console session.
+
+## Proposed budget
+
+| Item | Proposed limit or duration |
+| --- | --- |
+| Activations and mode | One manual Keep Awake activation, with **Keep display on** off. |
+| Locked interval | About 20–30 s. Plan to unlock locally within 45 s. |
+| Engine active time | About 60–75 s. Cue Stop by 90 s and enforce a 120 s maximum from Start with a local watchdog. |
+| Stopped observation | At least 30 s with the same live PID and complete power-request reads. |
+| Campaign | Reserve up to five minutes from the isolated launch to closing the reader and verifying postflight. Stage any approved diagnostic access before the launch. |
+
+## Manual steps and observation
+
+1. After specific authorization, the owner saves work, remains at the physical console and confirms they can unlock the existing session locally. Stage a fresh isolated profile, verify the Release manifest and confirm the process identity by path, PID, creation time and console session. Record AC or battery status and the current power plan and timeouts by reading them. Start the passive observer and the bounded local watchdog. In Stopped, verify **Keep Awake**, **Keep display on** off, a working session-notification listener and at least one complete read with zero own requests. The existing `powercfg /requests` reader uses a separate diagnostic elevation when required. The Release remains a standard-user process. [Read-only power reader](../../../../tools/native-evidence/Observe-PowerRequests.ps1) · [Prior monitor and cleanup control](BLOCK_B2_EVIDENCE.md)
+2. The owner selects **Start session** once. Wait for Running and complete reads showing the isolated executable's `SYSTEM` request with the expected reason and no own `DISPLAY` request. Record the evidence to local storage. The owner presses **Win+L** at the Lock cue and unlocks the same session locally after roughly 20–30 s using the ordinary Windows screen. Keep the session observer and request reader passive while locked. Use `WTS_SESSION_LOCK` and `WTS_SESSION_UNLOCK` notifications for the same session with UTC and monotonic timestamps. Security log events 4800/4801 are optional corroboration when already available. The observer does not capture credentials or the lock screen. [Windows session notifications](https://learn.microsoft.com/en-us/windows/win32/termserv/wm-wtssession-change) · [Security audit events](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-other-logonlogoff-events)
+3. After unlock, correlate the original session and PID and record the observed lifecycle and the first complete `SYSTEM` and `DISPLAY` read before any further command. The owner selects **Stop session** manually for a surviving Running process. Verify the same live PID in Stopped for at least 30 s with zero own requests in complete reads begun after confirmed Stopped. The owner then closes MouJig normally. Record Exit code 0, a complete post-exit zero-own-request read and absence of the isolated process. Verify the original power plan and timeouts by readback and close the diagnostic reader.
+
+## Criteria and local recovery
+
+- **PASS** requires the same-session Lock and Unlock markers after the manual command and a verified pre-lock Running control with own `SYSTEM` and no own `DISPLAY`. Record the observed request state during lock and immediately after unlock. Require the surviving process to complete the manual Stop, live Stopped release observation and normal Exit. A sampling gap during Lock limits the statement about the request during that gap. Any request outcome after Unlock is interpreted against the recorded Windows policy and lifecycle.
+- **FAIL** requires evidence of product interference with the requested Lock, a confirmed own request retained after verified completed Stop, or an unexpected own `DISPLAY` request attributable to the isolated process with display retention off. Missing transition or attribution evidence, unexpected process or power state, and emergency cleanup leave the corresponding functional result `INCONCLUSIVE`.
+- If the observer fails before Lock, keep the desktop unlocked and close the isolated app with the owner. If remote observation drops while Windows is locked, the owner unlocks locally, then uses ordinary Stop and Exit. The watchdog runs locally through an interruption and tracks the exact isolated process. Reserve a grace period for ordinary close before the hard cutoff. At the cutoff, end only that confirmed isolated process if it is still active. Record emergency dispatch separately and re-read own requests after local recovery. The watchdog sends neither a Lock or Unlock action nor a Start/Stop toggle.

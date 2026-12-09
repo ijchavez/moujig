@@ -1,6 +1,6 @@
 # MJ-06 cursor confinement closure
 
-**December 8, 2026 · `PASS` · `MJ06_CURSOR_CONFINEMENT_READY_FOR_OWNER_REVIEW`.** A single separately authorized activation with the updated operator panel met all confinement criteria. The initial run and the first repeat retain their historical `INCONCLUSIVE` results. [Hardware matrix](../../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Initial run](BLOCK_C_MJ06_CONFINEMENT_EVIDENCE.md) · [First repeat](BLOCK_C_MJ06_CONFINEMENT_REPEAT_EVIDENCE.md)
+**December 8, 2026 · `MJ06_CURSOR_CONFINEMENT_OWNER_REVIEW_PASS`.** The owner accepted the functional `PASS` recorded at `0f15b5727dba6abd842d142d8e0081178e4e6b48`, with 183 tests passed in each CI run. A single separately authorized activation with the updated operator panel met all confinement criteria. The initial run and the first repeat retain their historical `INCONCLUSIVE` results. [Hardware matrix](../../../testing/H03_NATIVE_HARDWARE_MATRIX.md) · [Initial run](BLOCK_C_MJ06_CONFINEMENT_EVIDENCE.md) · [First repeat](BLOCK_C_MJ06_CONFINEMENT_REPEAT_EVIDENCE.md) · [Push CI](https://github.com/ijchavez/moujig/actions/runs/48143909381) · [Pull request CI](https://github.com/ijchavez/moujig/actions/runs/48143920996)
 
 ## Stopped preflight
 
