@@ -1,0 +1,472 @@
+{
+  "result": "INCONCLUSIVE",
+  "activationCount": 1,
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "cadenceSeconds": null,
+  "transition": {},
+  "verificationGaps": [
+    "The authorized operation must be requested exactly once while Running.",
+    "Windows must accept the apply call.",
+    "The stabilized active paths must match the authorized proposal.",
+    "The observer recorded an early abort or unattributed injection.",
+    "Manual Stop after both affected-display pulses must be observed within budget.",
+    "Both geometries need positive motion controls.",
+    "An extra or unattributed injection was recorded in the campaign."
+  ],
+  "topologyApplyAttempts": 0,
+  "unqualifiedMotion": [
+    {
+      "delta": [
+        2,
+        0
+      ],
+      "foregroundWasIsolatedMouJig": true,
+      "panelFocusCriterion": false,
+      "injectedMoveEvents": 1,
+      "idleMsBefore": 14359,
+      "manualEventsChanged": false
+    }
+  ],
+  "activeSeconds": 36.4873654,
+  "campaignSeconds": 141.8471442,
+  "stoppedSeconds": 31.0301782,
+  "stoppedSamples": 661,
+  "exitCode": 0,
+  "sourceHashes": {
+    "DisplayLayoutPreflight.cs": "19d4979753de80445eb498db085d6468401a8e3b889252ad3fd36cdee69b3a15",
+    "Observe-Topology.ps1": "cebee0ab539cfe3c7916590a837d2f3b096247ccda17e05232ee59a978ae79bb",
+    "Run-Topology.ps1": "06824592f7f3c3d4962d9b39533c9f7e41640497667adfce8d551cd52aecae3d",
+    "Watch-Topology.ps1": "24d19fd9be6d064c7e0778a60dab093861ff724ecb6d321f05b9e7940a8a9e4c"
+  },
+  "watchdog": [
+    {
+      "tick": 7085508935913,
+      "kind": "ready",
+      "data": {
+        "originalMatches": true,
+        "restoreValidation": 0
+      }
+    },
+    {
+      "tick": 7086286921694,
+      "kind": "no-apply-attempt",
+      "data": {
+        "originalMatches": true
+      }
+    },
+    {
+      "tick": 7086286989098,
+      "kind": "restoration-verified",
+      "data": {
+        "exactActivePathsAndModes": true,
+        "displays": [
+          {
+            "SourceName": "\\\\.\\DISPLAY1",
+            "Monitor": "",
+            "SourceId": 0,
+            "TargetId": 8388688,
+            "X": 0,
+            "Y": 0,
+            "Width": 2560,
+            "Height": 1600,
+            "RefreshNumerator": 77751000,
+            "RefreshDenominator": 471104,
+            "Rotation": 1
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY21",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 256,
+            "X": -1920,
+            "Y": -285,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 3
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY5",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 4356,
+            "X": -1920,
+            "Y": 795,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 1
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "data": {
+        "session": 8,
+        "frequency": 10000000,
+        "proposed": [
+          {
+            "SourceName": "\\\\.\\DISPLAY1",
+            "Monitor": "",
+            "SourceId": 0,
+            "TargetId": 8388688,
+            "X": 0,
+            "Y": 0,
+            "Width": 2560,
+            "Height": 1600,
+            "RefreshNumerator": 77751000,
+            "RefreshDenominator": 471104,
+            "Rotation": 1
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY21",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 256,
+            "X": -1920,
+            "Y": -285,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 3
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY5",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 4356,
+            "X": -2240,
+            "Y": 795,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 1
+          }
+        ],
+        "snapshot": {
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ],
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          }
+        },
+        "standardUser": true,
+        "current": [
+          {
+            "SourceName": "\\\\.\\DISPLAY1",
+            "Monitor": "",
+            "SourceId": 0,
+            "TargetId": 8388688,
+            "X": 0,
+            "Y": 0,
+            "Width": 2560,
+            "Height": 1600,
+            "RefreshNumerator": 77751000,
+            "RefreshDenominator": 471104,
+            "Rotation": 1
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY21",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 256,
+            "X": -1920,
+            "Y": -285,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 3
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY5",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 4356,
+            "X": -1920,
+            "Y": 795,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 1
+          }
+        ]
+      },
+      "utc": "2026-12-09T17:23:57.2079765+00:00",
+      "tick": 7085497530674,
+      "kind": "baseline"
+    },
+    {
+      "data": {
+        "pid": 56144,
+        "originalVerified": true
+      },
+      "utc": "2026-12-09T17:23:58.4238552+00:00",
+      "tick": 7085509690801,
+      "kind": "watchdog-ready"
+    },
+    {
+      "data": {
+        "nominal": 2,
+        "watchdogReady": true,
+        "pid": 48716,
+        "interval": 30
+      },
+      "utc": "2026-12-09T17:23:59.0171457+00:00",
+      "tick": 7085515623805,
+      "kind": "isolated-stopped"
+    },
+    {
+      "data": {
+        "condition": "Stopped; original geometry; watchdog verified"
+      },
+      "utc": "2026-12-09T17:23:59.4585082+00:00",
+      "tick": 7085520037302,
+      "kind": "start-cue"
+    },
+    {
+      "data": {
+        "armed": true,
+        "upper": 7085986584739,
+        "lower": 7085985672706
+      },
+      "utc": "2026-12-09T17:24:46.1163959+00:00",
+      "tick": 7085986616366,
+      "kind": "start"
+    },
+    {
+      "data": {
+        "slot": 1,
+        "phase": "original",
+        "after": {
+          "geometry": "original",
+          "eventTick": 7086286201906,
+          "valid": true,
+          "inject": 1,
+          "manual": 1958,
+          "idle": 15,
+          "fg": false,
+          "y": 803,
+          "inputTick": 708612750,
+          "x": 1284,
+          "tick": 7086286387794
+        },
+        "before": {
+          "geometry": "original",
+          "eventTick": 0,
+          "valid": true,
+          "inject": 0,
+          "manual": 1958,
+          "idle": 14359,
+          "fg": false,
+          "y": 803,
+          "inputTick": 708598359,
+          "x": 1282,
+          "tick": 7086285931846
+        }
+      },
+      "utc": "2026-12-09T17:25:16.1143462+00:00",
+      "tick": 7086286595837,
+      "kind": "unattributed-injection"
+    },
+    {
+      "data": {
+        "phase": "original",
+        "reason": "An unexpected or unattributed injected move was observed."
+      },
+      "utc": "2026-12-09T17:25:16.1169839+00:00",
+      "tick": 7086286622278,
+      "kind": "abort"
+    },
+    {
+      "data": {
+        "abort": "An unexpected or unattributed injected move was observed.",
+        "acceptedNewPulses": 0
+      },
+      "utc": "2026-12-09T17:25:16.1441734+00:00",
+      "tick": 7086286894083,
+      "kind": "stop-cue"
+    },
+    {
+      "data": {
+        "activeSeconds": 36.4873654,
+        "acceptedNewPulses": 0,
+        "tick": 7086350546360,
+        "afterStopCue": true
+      },
+      "utc": "2026-12-09T17:25:22.5105668+00:00",
+      "tick": 7086350558037,
+      "kind": "stopped"
+    },
+    {
+      "data": {
+        "seconds": 31.0301782,
+        "samples": 661,
+        "start": 7086350546360,
+        "end": 7086660848142
+      },
+      "utc": "2026-12-09T17:25:53.5413819+00:00",
+      "tick": 7086660866179,
+      "kind": "exit-cue"
+    },
+    {
+      "data": {
+        "code": 0,
+        "campaignSeconds": 141.8471442,
+        "afterExitCue": true
+      },
+      "utc": "2026-12-09T17:26:19.0730671+00:00",
+      "tick": 7086916183105,
+      "kind": "manual-exit-observed"
+    },
+    {
+      "data": {
+        "acceptedNewPulses": 0,
+        "messageCount": 0,
+        "maxSampleGapMs": 91.2033,
+        "restored": true,
+        "campaignSeconds": 141.8471442,
+        "exactCcd": true,
+        "watchdogVerified": true,
+        "result": "An unexpected or unattributed injected move was observed.",
+        "views": [
+          {
+            "SourceName": "\\\\.\\DISPLAY1",
+            "Monitor": "",
+            "SourceId": 0,
+            "TargetId": 8388688,
+            "X": 0,
+            "Y": 0,
+            "Width": 2560,
+            "Height": 1600,
+            "RefreshNumerator": 77751000,
+            "RefreshDenominator": 471104,
+            "Rotation": 1
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY21",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 256,
+            "X": -1920,
+            "Y": -285,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 3
+          },
+          {
+            "SourceName": "\\\\.\\DISPLAY5",
+            "Monitor": "Innoview",
+            "SourceId": 0,
+            "TargetId": 4356,
+            "X": -1920,
+            "Y": 795,
+            "Width": 1920,
+            "Height": 1080,
+            "RefreshNumerator": 60,
+            "RefreshDenominator": 1,
+            "Rotation": 1
+          }
+        ],
+        "snapshot": {
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ],
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          }
+        },
+        "hookErrors": 0
+      },
+      "utc": "2026-12-09T17:26:19.0819344+00:00",
+      "tick": 7086916271755,
+      "kind": "postflight"
+    }
+  ]
+}

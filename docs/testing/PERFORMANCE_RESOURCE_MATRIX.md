@@ -51,6 +51,21 @@ Each scenario supplied 96 valid rows across three fresh diagnostic processes. Th
 
 The post-Stop snapshot includes restored controls and first-use runtime or UI work. It therefore captures a different presentation state from hidden Running. Source review and the short follow-up distinguish resource ownership from process memory caching. The owner deferred Running measurements of the real engines in the production Release.
 
+## H03.3 production Running
+
+Block B profiled the production x64 framework-dependent Release from `178ae4428d2c3b97acd8d1e16073bcda7491a80e`, at 120 DPI in the physical session. Twelve fresh processes used the 10-second warm-up and 65-second measurement plan. Seven valid windows met their visibility criteria. Six of those also confirmed Stopped, recovered controls and the required cleanup before Exit. The summary uses those six windows. [H03.3 hardware matrix](H03_NATIVE_HARDWARE_MATRIX.md) · [Raw samples and calculations](../delivery/mj-h03-3/data/BLOCK_B_EVIDENCE.md)
+
+| Scenario | Complete trials | One logical core, average / P95 | Machine CPU average | Working set MB min–max | Private MB min–max | Handles / threads / GDI / USER |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| PERF-03 Mouse visible | 1 | 1.635% / 6.277% | 0.0511% | 90.17–96.82 | 32.45–38.47 | 417–443 / 15–21 / 54 / 71–72 |
+| PERF-04 Mouse hidden | 1 | 0.962% / 3.190% | 0.0301% | 90.38–96.12 | 32.10–37.38 | 419–443 / 13–20 / 49 / 73–75 |
+| PERF-05 Keep Awake visible | 3 | 1.611% / 4.710% | 0.0503% | 88.44–93.32 | 30.22–34.56 | 427–433 / 13–20 / 53 / 63 |
+| PERF-06 Keep Awake hidden | 1 | 0.817% / 3.131% | 0.0255% | 89.35–92.86 | 30.65–33.76 | 427–433 / 13–18 / 49 / 65 |
+
+Machine load P95 ranged from 10.86% to 14.57%. Sampler per-sample P95 ranged from 10.81 to 11.47 ms. The sampler used 1.14–1.34 CPU seconds per included window. The managed workloads reported above ran at 96 DPI for 30-second windows with a different process composition and system load. The results provide measurements for each workload and leave the cause of the differences unresolved. The sample does not close H03.2c for PERF-03, PERF-04 or PERF-06. RNF-02 remains aspirational and dialog GDI retention keeps its separate follow-up.
+
+Block B.1 used the two authorized PERF-06 attempts. Both failed visibility and normal cleanup. The original aggregate remains authoritative. The first recovery attempt's 67 sample rows are retained, including 55 visibility mismatches. The second ended before a usable measurement window. The approved B.2 functional result supersedes the former B.1 gate for native validation and is recorded in the native matrix. PERF-06-2 retains its historical `FAIL` and unconfirmed cause. H03.2c remains open until completion or explicit review of two valid repetitions each for PERF-03, PERF-04 and PERF-06. H03.4 owns this short campaign separately from its 8- and 24-hour soaks. Block C owns independent physical evidence for REV-24. [Recovery evidence](../delivery/mj-h03-3/data/BLOCK_B1_EVIDENCE.md#december-4-resumption) · [Native matrix](H03_NATIVE_HARDWARE_MATRIX.md)
+
 ## Managed lifecycle and responsiveness
 
 | Workload | Observed result |

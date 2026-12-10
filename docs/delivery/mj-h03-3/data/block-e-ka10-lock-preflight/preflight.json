@@ -1,0 +1,83 @@
+{
+  "frequency": 10000000,
+  "baseline": {
+    "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "planSha256": "2EC9905E4BBD0273FCCBB1B3F70E2B98667DA6709507F97C714FD857421177AE",
+    "timers": {
+      "STANDBYIDLE": {
+        "dcSeconds": 600,
+        "acSeconds": 0
+      },
+      "VIDEOIDLE": {
+        "dcSeconds": 180,
+        "acSeconds": 0
+      }
+    },
+    "originalSettingsSha256": null,
+    "startupPresent": false,
+    "startupSha256": null,
+    "powerSource": "Online"
+  },
+  "watchdog": {
+    "frequency": 10000000,
+    "session": 8,
+    "pid": 28924,
+    "tick": 7128740413200
+  },
+  "session": 8,
+  "power": {
+    "utc": "2026-12-09T15:36:01.0993252-03:00",
+    "completedUtc": "2026-12-09T15:36:01.133748-03:00",
+    "startTick": 7128736445941,
+    "endTick": 7128736789989,
+    "observerPid": 49672,
+    "session": 8,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "standardUser": true,
+  "launchAllowed": false,
+  "wtsRegistered": true,
+  "result": "NOT_EXECUTED",
+  "releaseHashesVerified": 11,
+  "activations": 0,
+  "appLaunches": 0,
+  "manualLocks": 0,
+  "manualUnlocks": 0,
+  "watchdogFixture": [
+    {
+      "tick": 7126557385413,
+      "data": {
+        "pid": 29356,
+        "session": 8,
+        "creationTicks": 639324379430414858,
+        "exactPath": true
+      },
+      "utc": "2026-12-09T18:32:23.1938189+00:00",
+      "kind": "identity-verified"
+    },
+    {
+      "tick": 7126603155279,
+      "data": {
+        "exitCode": 0,
+        "pid": 29356
+      },
+      "utc": "2026-12-09T18:32:27.7702974+00:00",
+      "kind": "exited"
+    }
+  ],
+  "pending": "Owner confirmation of saved work and local unlock",
+  "localVerification": {
+    "passed": 183,
+    "releaseErrors": 0,
+    "failed": 0,
+    "sameTestNames": true,
+    "format": "pass",
+    "r11Freeze": "matches",
+    "sdk": "10.0.404",
+    "restore": "local package cache",
+    "releaseWarnings": 0,
+    "skipped": 0
+  }
+}

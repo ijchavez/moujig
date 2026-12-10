@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T15:24:32.5779903-03:00",
+  "completedUtc": "2026-12-04T15:24:32.6292651-03:00",
+  "startTick": 2801737268926,
+  "endTick": 2801737779109,
+  "observerPid": 45916,
+  "session": 4,
+  "exitCode": 0,
+  "parsed": true,
+  "requests": []
+}

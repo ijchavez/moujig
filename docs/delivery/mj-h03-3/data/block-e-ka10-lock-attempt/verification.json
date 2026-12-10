@@ -1,0 +1,53 @@
+{
+  "approvedPreflightCommit": "8809748edadfcc82e4ade9f17ada096d4b1b42fe",
+  "result": "INCONCLUSIVE",
+  "phase": "Before Start",
+  "appLaunches": 1,
+  "startCues": 0,
+  "observedActivations": 0,
+  "lockCues": 0,
+  "recordedLockNotifications": 0,
+  "recordedUnlockNotifications": 0,
+  "pid": 22576,
+  "session": 8,
+  "creationTicks": 639324468391033586,
+  "isolatedPathVerified": true,
+  "launchTick": 7215516477119,
+  "frequency": 10000000,
+  "failureSecondsAfterLaunch": 0.705322,
+  "exitSecondsAfterLaunch": 32.907236,
+  "exitCode": 0,
+  "forcedTermination": false,
+  "diagnosticReadersClosedUtc": [
+    "2026-12-09T21:00:52.0263286+00:00",
+    "2026-12-09T21:01:57.6826039+00:00"
+  ],
+  "secondsFromLaunchRecordToReaderClosure": 78.022045,
+  "firstReader": {
+    "queryCount": 38,
+    "startedAtOrAfterAppLaunch": 17,
+    "queriesWithOwnRequests": 0,
+    "lastQueryEndToExitSeconds": 20.695547
+  },
+  "postExitQuery": {
+    "utc": "2026-12-09T21:01:56.9138694+00:00",
+    "completedUtc": "2026-12-09T21:01:56.9383902+00:00",
+    "startTick": 7216294615699,
+    "endTick": 7216294836261,
+    "observerPid": 12432,
+    "session": 8,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "postExitMouJigProcesses": [],
+  "originalSettingsMatch": true,
+  "offlineObserverCheck": {
+    "cause": "PowerShell treated an IntPtr.Zero value as true during the initial handle lookup.",
+    "rejectedZeroWindow": true,
+    "rejectedMissingControls": true,
+    "rejectedWrongProcess": true,
+    "acceptedFixtureOwnedHandles": true,
+    "productionRerunPerformed": false
+  }
+}

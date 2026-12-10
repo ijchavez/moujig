@@ -1,0 +1,124 @@
+{
+  "authorizedAnchor": "c8e3f02e27e9114866fc8c3b482f2fec739bdf92",
+  "releaseSource": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "cutoffFixture": [
+    {
+      "utc": "2026-12-03T20:32:48.2551662+00:00",
+      "session": 3,
+      "pid": 14468,
+      "creationTicks": 639319267672342387,
+      "fixture": true,
+      "probePid": 57160,
+      "executable": "pwsh.exe",
+      "tick": 2014659283010
+    },
+    {
+      "tick": 2014659605684,
+      "probePid": 57160,
+      "utc": "2026-12-03T20:32:48.2912788+00:00",
+      "observedAction": "Stop session",
+      "conservativeStartTick": 2014659165527
+    },
+    {
+      "tick": 2014659658153,
+      "probePid": 57160,
+      "utc": "2026-12-03T20:32:48.2965308+00:00",
+      "frequency": 10000000,
+      "conservativeStartTick": 2014659165527
+    },
+    {
+      "utc": "2026-12-03T20:32:49.2711814+00:00",
+      "tick": 2014669405111,
+      "fixture": true,
+      "probePid": 57160,
+      "ageSeconds": 1.0236665,
+      "commandPosted": false
+    },
+    {
+      "tick": 2014679352567,
+      "ageSeconds": 2.0183178,
+      "fixture": true,
+      "utc": "2026-12-03T20:32:50.2658585+00:00",
+      "probePid": 57160
+    },
+    {
+      "utc": "2026-12-03T20:32:51.2682548+00:00",
+      "creationVerified": true,
+      "fixture": true,
+      "sessionVerified": true,
+      "probePid": 57160,
+      "pathVerified": true,
+      "ageSeconds": 3.0145561,
+      "tick": 2014689375384
+    },
+    {
+      "utc": "2026-12-03T20:32:51.2932445+00:00",
+      "fixture": true,
+      "probePid": 57160,
+      "exitCode": -1,
+      "activeSeconds": 3.0448654,
+      "tick": 2014689625378
+    }
+  ],
+  "segments": [
+    {
+      "startedTick": 2018608656256,
+      "finishedTick": 2019027050797,
+      "frequency": 10000000,
+      "finishedUtc": "2026-12-03T20:40:05.0358629+00:00",
+      "elapsedSeconds": 41.8394949,
+      "activeSeconds": 12.8927713,
+      "trials": 2,
+      "error": "Unexpected existing MouJig process"
+    },
+    {
+      "startedTick": 2018608656256,
+      "finishedTick": 2029108913097,
+      "frequency": 10000000,
+      "finishedUtc": "2026-12-03T20:56:53.2221043+00:00",
+      "elapsedSeconds": 1050.0257375,
+      "activeSeconds": 724.9249458999999,
+      "trials": 10,
+      "error": "Normal Stop could not be verified"
+    }
+  ],
+  "limits": {
+    "repetitions": 12,
+    "stopDispatchS": 80,
+    "perTrialActiveS": 90,
+    "cumulativeActiveS": 1080,
+    "campaignS": 1500
+  },
+  "recordedTrials": 12,
+  "conservativeCumulativeActiveSeconds": 811.3910847,
+  "maximumConservativeActiveSeconds": 86.4661388,
+  "latestFallbackStopSeconds": 79.0415683,
+  "postflightPowerRead": {
+    "utc": "2026-12-03T20:57:35.2377102+00:00",
+    "completedUtc": "2026-12-03T20:57:35.2633653+00:00",
+    "exitCode": 0,
+    "ownRequestFound": false
+  },
+  "samplingRows": 804,
+  "powerObserverRows": 747,
+  "toolHashes": {
+    "block-b": {
+      "Collect-Trial.ps1": "6b1d5e0deaf6c5cbdaf01ea7a3201cb282e701205b9300781644231439280c1d",
+      "Observe-Cursor.ps1": "4a1906f9399e21da73f14dd33d7a9f99c2b056d8151d2126ae3a23981e8bcbc4",
+      "Observe-PowerRequests.ps1": "5f2282bf70f922ed7c55d13cabd95e82c5424ffb50292ccca4539b57849c39a4",
+      "ProfileProbe.cs": "1f8021e167a4f6341cfc4c07b15b9d7e8292dbbf97beee5cd7fd26d326f36b54",
+      "Run-NativeCampaign.ps1": "3b55cb35ae827b48717fc8e40cafc9a0e176cea4dbcc0878ee9738f72728953b",
+      "summarize.py": "a54913d7ba3cf239bbfbd90f9fdf523a2fb22cd0db4393472906737b4bfb5722",
+      "Watch-Trial.ps1": "8678abc0ea05b60cc29d4832a7f5ed85c5bc0ae0408460d3acd0a6e1cf96d00b"
+    },
+    "block-b-continued": {
+      "Collect-Trial.ps1": "6b1d5e0deaf6c5cbdaf01ea7a3201cb282e701205b9300781644231439280c1d",
+      "Observe-Cursor.ps1": "4a1906f9399e21da73f14dd33d7a9f99c2b056d8151d2126ae3a23981e8bcbc4",
+      "Observe-PowerRequests.ps1": "5f2282bf70f922ed7c55d13cabd95e82c5424ffb50292ccca4539b57849c39a4",
+      "ProfileProbe.cs": "1f8021e167a4f6341cfc4c07b15b9d7e8292dbbf97beee5cd7fd26d326f36b54",
+      "Run-NativeCampaign.ps1": "f413eba178012c69cd84bdb75354c701231b1116f122701a9a14f933e00081f1",
+      "summarize.py": "a54913d7ba3cf239bbfbd90f9fdf523a2fb22cd0db4393472906737b4bfb5722",
+      "Watch-Trial.ps1": "8678abc0ea05b60cc29d4832a7f5ed85c5bc0ae0408460d3acd0a6e1cf96d00b"
+    }
+  }
+}

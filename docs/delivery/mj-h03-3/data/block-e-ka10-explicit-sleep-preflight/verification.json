@@ -1,0 +1,30 @@
+{
+  "result": "BLOCKED_BEFORE_LAUNCH",
+  "scenarioStatus": "NOT_EXECUTED",
+  "observedUtc": "2026-12-09T22:03:24.2852489Z",
+  "consoleSession": 8,
+  "releaseSource": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "matchingReleaseFiles": 11,
+  "fixture": {
+    "observedUtc": "2026-12-09T22:00:32.0389843Z",
+    "awakeClock": "QueryUnbiasedInterruptTime",
+    "registeredSuspendResumeNotifications": true,
+    "validWindowHierarchyAccepted": true,
+    "zeroDuplicateDestroyedAndMismatchedOwnerRejected": true,
+    "requestClassificationVerified": true,
+    "durableCheckpointReadbackVerified": true
+  },
+  "diagnosticElevation": {
+    "consentProcessObserved": true,
+    "windowsError": "El usuario ha cancelado la operación.",
+    "readerReady": false,
+    "consentProcessRemaining": false
+  },
+  "isolatedLaunches": 0,
+  "startCues": 0,
+  "activations": 0,
+  "sleepCues": 0,
+  "sleepActions": 0,
+  "wakeActions": 0,
+  "remainingMouJigProcesses": []
+}

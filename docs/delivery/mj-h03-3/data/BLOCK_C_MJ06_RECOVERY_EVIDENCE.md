@@ -1,0 +1,19 @@
+# MJ-06 existing topology recovery result
+
+**PASS for the existing topology and the five authorized points.** On December 8, 2026, the owner operated one additional Mouse Jiggler session on the verified isolated Release from `178ae4428d2c3b97acd8d1e16073bcda7491a80e`. All 11 Release file hashes matched. MouJig ran as a standard user in the physical console with a fresh profile, a 30-second interval and a nominal 2 px displacement. [Preparation and point regions](BLOCK_C_MJ06_RECOVERY_PREFLIGHT.md) · [Release hashes](block-c-mj06-recovery/release-sha256.txt)
+
+The observer verified the isolated process, nonzero main window and control handles, Stopped, and live physical-coordinate and mouse-event reads before the owner used the main window's Start command. The panel held each point until the cursor reached the verified region and stayed idle for at least ten seconds before an eligible pulse. An elapsed slot during repositioning left the same point pending. The right edge and gap each needed a second eligible pulse after an injected event without physical travel. [Observer and review hashes](block-c-mj06-recovery/observer-sha256.txt)
+
+| Point | Physical coordinates before → after | Signed physical delta | Result |
+| --- | --- | --- | --- |
+| Primary interior | `(1368, 760)` → `(1369, 760)` | `+1, 0` | PASS, same display |
+| Primary right edge | `(2559, 725)` → `(2557, 725)` | `−2, 0` | PASS, inward |
+| Shared vertical seam | `(1, 404)` → `(2, 404)` | `+1, 0` | PASS, stayed on the primary side |
+| Shared horizontal seam | `(−1035, 798)` → `(−1036, 798)` | `−1, 0` | PASS, stayed on the lower-left side |
+| Upper-left edge beside the gap | `(−1, −141)` → `(−2, −141)` | `−1, 0` | PASS, inward and remained at negative X and Y |
+
+The passive trace paired physical-coordinate samples within 0.090 s around each qualifying injected event. Attribution also used the 30-second cadence, Running on the isolated PID, the harmless foreground panel, and the lack of manual mouse events in each accepted window. The injection flag identifies event type and does not report the source PID. The earlier right-edge sample at `(2559, 725)` and gap-edge sample at `(−1, −141)` each held the same physical coordinate across an injected event. During three earlier gap slots, the observer recorded manual repositioning and no injected movement in the sampled pulse window. Two manual departures near the gap crossed onto the primary display while non-injected mouse events were present. Those departures were excluded from the product result. No eligible silent slot was used to claim geometry-specific suppression. [Physical samples](block-c-mj06-recovery/physical-samples.csv) · [Reviewed pulse and input trace](block-c-mj06-recovery/verification.json)
+
+The owner manually chose Stop. From the last verified Stopped sample before Start through confirmed Stopped, conservative active time was **366.288 s** within the **427.935 s** campaign. The same live process then showed Stopped for **393 stationary samples spanning 31.014 s**. There were zero mouse events in that interval. The owner manually closed MouJig after the Exit cue and the process returned code 0. Physical monitor rectangles, resolutions, DPI, mouse settings, and the virtual-desktop clipping bounds matched the preflight reads. The observer exited normally. [Lifecycle and postflight evidence](block-c-mj06-recovery/verification.json)
+
+The original combined run retains its historical MJ-06 `INCONCLUSIVE`. This recovery covers the five specified regions on the existing layout, including the observed side of each seam. Confinement and topology transitions retain their separate pending cases. The prior MJ-07 and REV-24 results apply to their original campaign. [Historical Block C result](BLOCK_C_PHYSICAL_EVIDENCE.md) · [Current matrix](../../../testing/H03_NATIVE_HARDWARE_MATRIX.md)

@@ -1,0 +1,167 @@
+{
+  "boundsContext": "WinForms Screen bounds from the controller DPI context. Block A reports physical per-monitor bounds.",
+  "block-b": {
+    "before": {
+      "utc": "2026-12-03T20:39:23.2223925+00:00",
+      "session": 3,
+      "consoleSession": 3,
+      "tokenElevated": false,
+      "line": "Online",
+      "batteryPercent": 79.0,
+      "powerPlan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+      "sleep": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x00000258"
+      ],
+      "display": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x000000b4"
+      ],
+      "screens": [
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=795,Width=1920,Height=1080}"
+        },
+        {
+          "primary": true,
+          "bounds": "{X=0,Y=0,Width=2048,Height=1280}"
+        },
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=-285,Width=1920,Height=1080}"
+        }
+      ],
+      "pointer": [
+        "10",
+        "1",
+        "6",
+        "10"
+      ],
+      "preferences": "absent",
+      "startupPresent": false,
+      "ownProcesses": []
+    },
+    "after": {
+      "utc": "2026-12-03T20:40:04.9168226+00:00",
+      "session": 3,
+      "consoleSession": 3,
+      "tokenElevated": false,
+      "line": "Online",
+      "batteryPercent": 79.0,
+      "powerPlan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+      "sleep": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x00000258"
+      ],
+      "display": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x000000b4"
+      ],
+      "screens": [
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=795,Width=1920,Height=1080}"
+        },
+        {
+          "primary": true,
+          "bounds": "{X=0,Y=0,Width=2048,Height=1280}"
+        },
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=-285,Width=1920,Height=1080}"
+        }
+      ],
+      "pointer": [
+        "10",
+        "1",
+        "6",
+        "10"
+      ],
+      "preferences": "absent",
+      "startupPresent": false,
+      "ownProcesses": []
+    }
+  },
+  "block-b-continued": {
+    "before": {
+      "utc": "2026-12-03T20:41:25.9841612+00:00",
+      "session": 3,
+      "consoleSession": 3,
+      "tokenElevated": false,
+      "line": "Online",
+      "batteryPercent": 79.0,
+      "powerPlan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+      "sleep": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x00000258"
+      ],
+      "display": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x000000b4"
+      ],
+      "screens": [
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=795,Width=1920,Height=1080}"
+        },
+        {
+          "primary": true,
+          "bounds": "{X=0,Y=0,Width=2048,Height=1280}"
+        },
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=-285,Width=1920,Height=1080}"
+        }
+      ],
+      "pointer": [
+        "10",
+        "1",
+        "6",
+        "10"
+      ],
+      "preferences": "absent",
+      "startupPresent": false,
+      "ownProcesses": []
+    },
+    "after": {
+      "utc": "2026-12-03T20:56:52.9618775+00:00",
+      "session": 3,
+      "consoleSession": 3,
+      "tokenElevated": false,
+      "line": "Online",
+      "batteryPercent": 79.0,
+      "powerPlan": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)",
+      "sleep": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x00000258"
+      ],
+      "display": [
+        "    Índice de configuración de corriente alterna actual: 0x00000000",
+        "    Índice de configuración de corriente continua actual: 0x000000b4"
+      ],
+      "screens": [
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=795,Width=1920,Height=1080}"
+        },
+        {
+          "primary": true,
+          "bounds": "{X=0,Y=0,Width=2048,Height=1280}"
+        },
+        {
+          "primary": false,
+          "bounds": "{X=-1920,Y=-285,Width=1920,Height=1080}"
+        }
+      ],
+      "pointer": [
+        "10",
+        "1",
+        "6",
+        "10"
+      ],
+      "preferences": "absent",
+      "startupPresent": false,
+      "ownProcesses": []
+    }
+  }
+}

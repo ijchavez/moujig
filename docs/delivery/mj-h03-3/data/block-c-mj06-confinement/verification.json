@@ -1,0 +1,729 @@
+{
+  "result": "INCONCLUSIVE",
+  "sourceRelease": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "activations": 1,
+  "wide": {
+    "dx": 1,
+    "dy": 0,
+    "injected": 1,
+    "durationSeconds": 39.9172122
+  },
+  "narrow": {
+    "eligibleSlotsWithNoInjectedMoves": 1,
+    "predictedTick": 6267885086682,
+    "position": [
+      1474,
+      1094
+    ],
+    "probedX": [
+      1458,
+      1490
+    ],
+    "sampleCount": 71,
+    "windowFirstTick": 6267870450139,
+    "windowLastTick": 6267905042735,
+    "firstIdleMs": 28532,
+    "firstRestoredSampleTick": 6267905970978,
+    "maxSecondsAppliedToFirstRestoredSample": 32.0029055
+  },
+  "released": {
+    "originalBoundsConfirmed": true,
+    "eligibleMotionSlotsObserved": 0,
+    "firstRestoredSampleUtc": "2026-12-08T18:41:20.4581190+00:00"
+  },
+  "activeSeconds": 95.5804707,
+  "campaignSeconds": 165.8696043,
+  "postStopSeconds": 31.0179874,
+  "postStopSamples": 645,
+  "exitCode": 0,
+  "fixtureSources": {
+    "ClipFixture.cs": "cab254b0ae6b88b6811d1c46f31814d8b87b70ec9603f3897fdf91e8cd0643da",
+    "Observe-Confinement.ps1": "551e58621b03703da547dca807735fa5e9efaced6454d0045839d98d4acee809",
+    "Run-Confinement.ps1": "52c503d07b2cd762aebf7511cee8a3f629ce861212ff63647d4ab458802ba7b3",
+    "Watch-Confinement.ps1": "d58c37a6f1143e10ba7534e2965e4e4b3300808f96e6ac1363e7e160871576a7"
+  },
+  "earlierObserverStartup": {
+    "status": "aborted before activation or clip application",
+    "events": [
+      {
+        "tick": 6266432999096,
+        "utc": "2026-12-08T18:38:53.1616106+00:00",
+        "kind": "baseline",
+        "data": {
+          "standardUser": true,
+          "frequency": 10000000,
+          "releaseFiles": 11,
+          "snapshot": {
+            "clip": {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 2560,
+              "Bottom": 1875
+            },
+            "displays": [
+              {
+                "Left": -1920,
+                "Top": -285,
+                "Right": 0,
+                "Bottom": 795,
+                "DpiX": 96,
+                "DpiY": 96,
+                "Primary": false,
+                "DpiResult": 0
+              },
+              {
+                "Left": -1920,
+                "Top": 795,
+                "Right": 0,
+                "Bottom": 1875,
+                "DpiX": 96,
+                "DpiY": 96,
+                "Primary": false,
+                "DpiResult": 0
+              },
+              {
+                "Left": 0,
+                "Top": 0,
+                "Right": 2560,
+                "Bottom": 1600,
+                "DpiX": 120,
+                "DpiY": 120,
+                "Primary": true,
+                "DpiResult": 0
+              }
+            ],
+            "pointer": [
+              10,
+              6,
+              10,
+              1
+            ]
+          },
+          "session": 5
+        }
+      },
+      {
+        "tick": 6266447495143,
+        "utc": "2026-12-08T18:38:54.6105595+00:00",
+        "kind": "observer-error",
+        "data": "The isolated standard-user Stopped window could not be verified."
+      },
+      {
+        "tick": 6266447553276,
+        "utc": "2026-12-08T18:38:54.6163634+00:00",
+        "kind": "observer-postflight",
+        "data": {
+          "snapshot": {
+            "clip": {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 2560,
+              "Bottom": 1875
+            },
+            "displays": [
+              {
+                "Left": -1920,
+                "Top": -285,
+                "Right": 0,
+                "Bottom": 795,
+                "DpiX": 96,
+                "DpiY": 96,
+                "Primary": false,
+                "DpiResult": 0
+              },
+              {
+                "Left": -1920,
+                "Top": 795,
+                "Right": 0,
+                "Bottom": 1875,
+                "DpiX": 96,
+                "DpiY": 96,
+                "Primary": false,
+                "DpiResult": 0
+              },
+              {
+                "Left": 0,
+                "Top": 0,
+                "Right": 2560,
+                "Bottom": 1600,
+                "DpiX": 120,
+                "DpiY": 120,
+                "Primary": true,
+                "DpiResult": 0
+              }
+            ],
+            "pointer": [
+              10,
+              6,
+              10,
+              1
+            ]
+          },
+          "original": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          }
+        }
+      }
+    ],
+    "guard": [
+      {
+        "tick": 6266440692932,
+        "message": "Local watchdog verified observer session and original clip.",
+        "kind": "ready"
+      },
+      {
+        "tick": 6266450293443,
+        "message": "Stopped isolated process 59760 after deadline or observer exit.",
+        "kind": "emergency-exit"
+      },
+      {
+        "tick": 6266450505326,
+        "message": "Original cursor bounds verified.",
+        "kind": "done"
+      }
+    ]
+  },
+  "guard": [
+    {
+      "kind": "ready",
+      "message": "Local watchdog verified observer session and original clip.",
+      "tick": 6266773299913
+    },
+    {
+      "kind": "done",
+      "message": "Original cursor bounds verified.",
+      "tick": 6268422316059
+    }
+  ],
+  "events": [
+    {
+      "tick": 6266762432292,
+      "utc": "2026-12-08T18:39:26.1050442+00:00",
+      "kind": "baseline",
+      "data": {
+        "releaseFiles": 11,
+        "standardUser": true,
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        },
+        "session": 5,
+        "frequency": 10000000
+      }
+    },
+    {
+      "tick": 6266779364716,
+      "utc": "2026-12-08T18:39:27.7975213+00:00",
+      "kind": "isolated-stopped",
+      "data": {
+        "pid": 33424,
+        "mode": "Mouse Jiggler",
+        "nominalPixels": 2,
+        "intervalSeconds": 30
+      }
+    },
+    {
+      "tick": 6266781904598,
+      "utc": "2026-12-08T18:39:28.0514974+00:00",
+      "kind": "fixture-gate",
+      "data": {
+        "reason": "escape",
+        "actualApplicationRead": true,
+        "path": "escape",
+        "durationSeconds": 0.0241605,
+        "escapeSource": "WM_KEYDOWN to fixture window",
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stopped": true,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "tick": 6266782737612,
+      "utc": "2026-12-08T18:39:28.1347997+00:00",
+      "kind": "fixture-gate",
+      "data": {
+        "reason": "lost-focus",
+        "actualApplicationRead": true,
+        "path": "lost-focus",
+        "durationSeconds": 0.0103721,
+        "escapeSource": null,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stopped": true,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "tick": 6266783422389,
+      "utc": "2026-12-08T18:39:28.2032761+00:00",
+      "kind": "fixture-gate",
+      "data": {
+        "reason": "close",
+        "actualApplicationRead": true,
+        "path": "close",
+        "durationSeconds": 0.0051868,
+        "escapeSource": null,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stopped": true,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "tick": 6266783713160,
+      "utc": "2026-12-08T18:39:28.2323466+00:00",
+      "kind": "fixture-gate",
+      "data": {
+        "reason": "error",
+        "actualApplicationRead": true,
+        "path": "error",
+        "durationSeconds": 0.0065787,
+        "escapeSource": null,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stopped": true,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "tick": 6266801767060,
+      "utc": "2026-12-08T18:39:30.0377374+00:00",
+      "kind": "fixture-gate",
+      "data": {
+        "reason": "local-timeout",
+        "actualApplicationRead": true,
+        "path": "local-timeout",
+        "durationSeconds": 1.4180168,
+        "escapeSource": null,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "stopped": true,
+        "requested": {
+          "Left": 1272,
+          "Top": 772,
+          "Right": 1289,
+          "Bottom": 789
+        }
+      }
+    },
+    {
+      "tick": 6266801909149,
+      "utc": "2026-12-08T18:39:30.0519767+00:00",
+      "kind": "fixture-ready",
+      "data": {
+        "allReleasePaths": true,
+        "stoppedRelease": true,
+        "original": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      }
+    },
+    {
+      "tick": 6266824001416,
+      "utc": "2026-12-08T18:39:32.2611749+00:00",
+      "kind": "operator-escape-gate",
+      "data": {
+        "clip": {
+          "Left": 1552,
+          "Top": 1042,
+          "Right": 1569,
+          "Bottom": 1059
+        },
+        "manualHookEvents": 2,
+        "state": "Stopped"
+      }
+    },
+    {
+      "tick": 6266922801838,
+      "utc": "2026-12-08T18:39:42.1412213+00:00",
+      "kind": "start-cue",
+      "data": {
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "manualHookEvents": 75,
+        "release": "escape",
+        "state": "Stopped"
+      }
+    },
+    {
+      "tick": 6266985498903,
+      "utc": "2026-12-08T18:39:48.4109230+00:00",
+      "kind": "start",
+      "data": {
+        "lowerTick": 6266984680632,
+        "upperTick": 6266985463605,
+        "armed": true,
+        "state": "Running"
+      }
+    },
+    {
+      "tick": 6267186751385,
+      "utc": "2026-12-08T18:40:08.5361722+00:00",
+      "kind": "clip-applied",
+      "data": {
+        "actual": {
+          "Left": 1393,
+          "Top": 1024,
+          "Right": 1554,
+          "Bottom": 1165
+        },
+        "rect": {
+          "Left": 1393,
+          "Top": 1024,
+          "Right": 1554,
+          "Bottom": 1165
+        },
+        "deadlineMs": 80000,
+        "phase": "wide"
+      }
+    },
+    {
+      "tick": 6267585904270,
+      "utc": "2026-12-08T18:40:48.4514549+00:00",
+      "kind": "wide-motion",
+      "data": {
+        "injectionCount": 1,
+        "after": {
+          "manual": 414,
+          "inject": 1,
+          "input": 626745046,
+          "idle": 47,
+          "eventTick": 6267585086682,
+          "y": 1094,
+          "tick": 6267585670084,
+          "bounds": {
+            "Left": 1393,
+            "Top": 1024,
+            "Right": 1554,
+            "Bottom": 1165
+          },
+          "fg": true,
+          "valid": true,
+          "x": 1474
+        },
+        "before": {
+          "manual": 414,
+          "inject": 0,
+          "input": 626705187,
+          "idle": 39844,
+          "eventTick": 0,
+          "y": 1094,
+          "tick": 6267584957920,
+          "bounds": {
+            "Left": 1393,
+            "Top": 1024,
+            "Right": 1554,
+            "Bottom": 1165
+          },
+          "fg": true,
+          "valid": true,
+          "x": 1473
+        },
+        "pulse": 2.0,
+        "dx": 1,
+        "dy": 0
+      }
+    },
+    {
+      "tick": 6267585926850,
+      "utc": "2026-12-08T18:40:48.4537141+00:00",
+      "kind": "clip-released",
+      "data": {
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "durationSeconds": 39.9172122,
+        "appliedTick": 6267186744513,
+        "releaseTick": 6267585916635,
+        "phase": "wide",
+        "reason": "wide-observed"
+      }
+    },
+    {
+      "tick": 6267585941923,
+      "utc": "2026-12-08T18:40:48.4552184+00:00",
+      "kind": "clip-applied",
+      "data": {
+        "actual": {
+          "Left": 1466,
+          "Top": 1086,
+          "Right": 1483,
+          "Bottom": 1103
+        },
+        "rect": {
+          "Left": 1466,
+          "Top": 1086,
+          "Right": 1483,
+          "Bottom": 1103
+        },
+        "deadlineMs": 80000,
+        "phase": "narrow"
+      }
+    },
+    {
+      "tick": 6267905549711,
+      "utc": "2026-12-08T18:41:20.4160071+00:00",
+      "kind": "abort",
+      "data": {
+        "phase": "narrow",
+        "reason": "Method invocation failed because [System.Object[]] does not contain a method named 'op_Subtraction'."
+      }
+    },
+    {
+      "tick": 6267906003066,
+      "utc": "2026-12-08T18:41:20.4613428+00:00",
+      "kind": "stop-cue",
+      "data": {
+        "abort": "Method invocation failed because [System.Object[]] does not contain a method named 'op_Subtraction'.",
+        "completed": false
+      }
+    },
+    {
+      "tick": 6267940496354,
+      "utc": "2026-12-08T18:41:23.9106681+00:00",
+      "kind": "stopped",
+      "data": {
+        "activeSeconds": 95.5804707,
+        "restored": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "fullSequence": false,
+        "afterStopCue": true
+      }
+    },
+    {
+      "tick": 6268253030835,
+      "utc": "2026-12-08T18:41:55.1641188+00:00",
+      "kind": "exit-cue",
+      "data": {
+        "stationarySeconds": 31.0179874,
+        "start": 6267942832673,
+        "end": 6268253012547,
+        "samples": 645,
+        "originalClip": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        }
+      }
+    },
+    {
+      "tick": 6268421362868,
+      "utc": "2026-12-08T18:42:11.9973156+00:00",
+      "kind": "exit",
+      "data": {
+        "hookErrors": 0,
+        "afterExitCue": true,
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        },
+        "abort": "Method invocation failed because [System.Object[]] does not contain a method named 'op_Subtraction'.",
+        "fullSequence": false,
+        "campaignSeconds": 165.8696043,
+        "exitCode": 0
+      }
+    },
+    {
+      "tick": 6268421799092,
+      "utc": "2026-12-08T18:42:12.0409369+00:00",
+      "kind": "observer-postflight",
+      "data": {
+        "original": {
+          "Left": -1920,
+          "Top": -285,
+          "Right": 2560,
+          "Bottom": 1875
+        },
+        "snapshot": {
+          "clip": {
+            "Left": -1920,
+            "Top": -285,
+            "Right": 2560,
+            "Bottom": 1875
+          },
+          "displays": [
+            {
+              "Left": -1920,
+              "Top": -285,
+              "Right": 0,
+              "Bottom": 795,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": -1920,
+              "Top": 795,
+              "Right": 0,
+              "Bottom": 1875,
+              "DpiX": 96,
+              "DpiY": 96,
+              "Primary": false,
+              "DpiResult": 0
+            },
+            {
+              "Left": 0,
+              "Top": 0,
+              "Right": 2560,
+              "Bottom": 1600,
+              "DpiX": 120,
+              "DpiY": 120,
+              "Primary": true,
+              "DpiResult": 0
+            }
+          ],
+          "pointer": [
+            10,
+            6,
+            10,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

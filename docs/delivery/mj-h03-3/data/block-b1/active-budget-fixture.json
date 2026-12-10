@@ -1,0 +1,98 @@
+{
+  "fixture": "synthetic watchdog state traces",
+  "frequency": 1000,
+  "results": [
+    {
+      "case": "Unarmed Stopped smoke",
+      "activeSeconds": 0,
+      "intervals": []
+    },
+    {
+      "case": "Armed and remained Stopped",
+      "activeSeconds": 0,
+      "intervals": []
+    },
+    {
+      "case": "Confirmed Stop followed by PID-alive observations",
+      "activeSeconds": 1.18,
+      "intervals": [
+        {
+          "startTick": 1030,
+          "endTick": 2210,
+          "ending": "Stopped"
+        }
+      ]
+    },
+    {
+      "case": "Startup observed, Running absent, then process exit",
+      "activeSeconds": 2.09,
+      "intervals": [
+        {
+          "startTick": 1010,
+          "endTick": 3100,
+          "ending": "Process exit"
+        }
+      ]
+    },
+    {
+      "case": "Running observed, cleanup inconclusive until exit",
+      "activeSeconds": 4.03,
+      "intervals": [
+        {
+          "startTick": 1020,
+          "endTick": 5050,
+          "ending": "Process exit"
+        }
+      ]
+    },
+    {
+      "case": "Observer lost after arming",
+      "activeSeconds": 2.1,
+      "intervals": [
+        {
+          "startTick": 1000,
+          "endTick": 3100,
+          "ending": "Process exit"
+        }
+      ]
+    },
+    {
+      "case": "Two admissions in one PID",
+      "activeSeconds": 1.65,
+      "intervals": [
+        {
+          "startTick": 1010,
+          "endTick": 1260,
+          "ending": "Stopped"
+        },
+        {
+          "startTick": 1500,
+          "endTick": 2900,
+          "ending": "Process exit"
+        }
+      ]
+    },
+    {
+      "case": "Gap between Stopped observations",
+      "activeSeconds": 0.8,
+      "intervals": [
+        {
+          "startTick": 1010,
+          "endTick": 1810,
+          "ending": "Stopped"
+        }
+      ]
+    },
+    {
+      "case": "Process still alive with no confirmed Stop",
+      "activeSeconds": 1.49,
+      "intervals": [
+        {
+          "startTick": 1010,
+          "endTick": 2500,
+          "ending": "Open at observation limit"
+        }
+      ]
+    }
+  ]
+}

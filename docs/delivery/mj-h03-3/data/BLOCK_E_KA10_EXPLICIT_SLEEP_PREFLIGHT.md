@@ -1,0 +1,7 @@
+# KA-10 Explicit Sleep preflight
+
+**December 9, 2026 · `BLOCKED` before isolated launch.** The owner authorized one activation and one Windows Sleep followed by manual wake. The local fixture verified suspend/resume registration, an advancing `QueryUnbiasedInterruptTime` clock, HWND ownership and hierarchy, rejection of zero, duplicate and destroyed handles and of a mismatched owner, zero-request and SYSTEM-only classification, and a durable checkpoint readback. All 11 files staged outside the synced workspace matched the approved Lock Release manifest. [Authorized procedure](BLOCK_E_KA10_EXPLICIT_SLEEP_PLAN.md) · [Release manifest](block-e-ka10-lock-repeat/release-sha256.txt)
+
+The diagnostic launch reached Windows UAC in the physical console session. Windows returned `El usuario ha cancelado la operación` for the read-only reader elevation. There was no ready signal or complete request read on the staged path, so the isolated application launch was withheld. The normal closeout prerequisites for a live run were never reached. The process inventory was empty after UAC closed. [Preflight checks](block-e-ka10-explicit-sleep-preflight/verification.json)
+
+The authorized scenario was `NOT_EXECUTED` at this preflight boundary. This preflight consumed zero MouJig launches, activations, Sleep commands and wake actions. The owner later confirmed a fresh elevation prompt. The later attempt and repeat have separate records. [First native attempt](BLOCK_E_KA10_EXPLICIT_SLEEP_ATTEMPT.md) · [Owner-authorized repeat](BLOCK_E_KA10_EXPLICIT_SLEEP_REPEAT.md)

@@ -1,0 +1,6 @@
+{"utc":"2026-12-04T15:38:32.7243509+00:00","data":{"current":"Online","previous":""},"event":"source","tick":2702138726504}
+{"utc":"2026-12-04T15:38:33.7345118+00:00","data":{"source":"Online"},"event":"unplug-cue","tick":2702148829530}
+{"utc":"2026-12-04T15:38:40.4494739+00:00","data":{"current":"Offline","previous":"Online"},"event":"source","tick":2702215979251}
+{"utc":"2026-12-04T15:38:44.4183018+00:00","data":{"pid":23188,"phase":"BATERÍA","reason":"Invalid baseline or early Start"},"event":"cleanup-cue","tick":2702255667439}
+{"utc":"2026-12-04T15:38:54.0646764+00:00","data":{"source":"Offline"},"event":"reconnect-cue","tick":2702352131309}
+{"utc":"2026-12-04T15:39:00.5967740+00:00","data":{"current":"Online","previous":"Offline"},"event":"source","tick":2702417452124}

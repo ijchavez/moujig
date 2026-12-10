@@ -1,0 +1,37 @@
+{
+  "observedUtc": "2026-12-08T16:31:38.3562989+00:00",
+  "editionId": "Core",
+  "displayVersion": "26H2",
+  "build": "26300.10075",
+  "hypervisorPresent": true,
+  "firmwareVirtualizationReported": false,
+  "sandboxClientFilePresent": false,
+  "sandboxPackagePresent": false,
+  "hyperVHostBinaryPresent": false,
+  "hyperVModulePresent": false,
+  "thirdPartyHypervisorCommandPresent": false,
+  "rdpIncomingDenied": true,
+  "services": [
+    {
+      "name": "vmcompute",
+      "present": true,
+      "status": "Running"
+    },
+    {
+      "name": "vmms",
+      "present": false
+    },
+    {
+      "name": "TermService",
+      "present": true,
+      "status": "Stopped"
+    },
+    {
+      "name": "LanmanServer",
+      "present": true,
+      "status": "Running"
+    }
+  ],
+  "activeAdapterCount": 4,
+  "noMouJigProcesses": true
+}

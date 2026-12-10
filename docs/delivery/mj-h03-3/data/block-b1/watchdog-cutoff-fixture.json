@@ -1,0 +1,14 @@
+{
+  "fixtureOnly": true,
+  "pid": 52640,
+  "session": 3,
+  "creationTicks": 639319303482196697,
+  "startTick": 2050464697468,
+  "frequency": 10000000,
+  "closeReceivedTick": 2050495089011,
+  "forceTick": 2050559869365,
+  "exitTick": 2050560605342,
+  "exitCode": -1,
+  "deadlineSeconds": 10,
+  "pathVerified": true
+}

@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "reviewStatus": "KA10_LOCK_READY_FOR_OWNER_REVIEW",
+  "authorizationCommit": "da2c9778e0fb3eda5dd1dd6b757fce08aefd0ab6",
+  "pid": 49112,
+  "session": 8,
+  "creationTicks": 639324473739246015,
+  "launchTick": 7220864689820,
+  "ticksPerSecond": 10000000,
+  "observedActivations": 1,
+  "activeSecondsUpperBound": 39.1535773,
+  "stopCueSecondsAfterActiveLowerBound": 33.8081135,
+  "lock": {
+    "Kind": "Lock",
+    "Session": 8,
+    "Tick": 7220968615776,
+    "Utc": "2026-12-09T21:09:44.3163256+00:00"
+  },
+  "unlock": {
+    "Kind": "Unlock",
+    "Session": 8,
+    "Tick": 7221255237441,
+    "Utc": "2026-12-09T21:10:12.9784924+00:00"
+  },
+  "lockedSeconds": 28.6621665,
+  "completeQueriesWhileLocked": 39,
+  "systemOnlyDuringCompleteLockedReads": true,
+  "preLock": {
+    "power": {
+      "utc": "2026-12-09T18:09:39.939502-03:00",
+      "completedUtc": "2026-12-09T18:09:39.963307-03:00",
+      "startTick": 7220924847751,
+      "endTick": 7220925085559,
+      "observerPid": 28800,
+      "session": 8,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": [
+        {
+          "category": "SYSTEM",
+          "expectedReason": true
+        }
+      ]
+    },
+    "state": {
+      "start": 7220925623445,
+      "stopped": false,
+      "known": true,
+      "action": "Stop session",
+      "running": true,
+      "pid": 49112,
+      "end": 7220925627406,
+      "enabled": true,
+      "state": "Running"
+    }
+  },
+  "firstPostUnlockState": {
+    "start": 7221255248272,
+    "stopped": false,
+    "known": true,
+    "action": "Stop session",
+    "running": true,
+    "pid": 49112,
+    "end": 7221255273784,
+    "enabled": true,
+    "state": "Running"
+  },
+  "unlockToStateReadCompletedSeconds": 0.0036343,
+  "firstPostUnlockPower": {
+    "utc": "2026-12-09T18:10:13.2850045-03:00",
+    "completedUtc": "2026-12-09T18:10:13.3087246-03:00",
+    "startTick": 7221258302700,
+    "endTick": 7221258539762,
+    "observerPid": 28800,
+    "session": 8,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": [
+      {
+        "category": "SYSTEM",
+        "expectedReason": true
+      }
+    ]
+  },
+  "unlockToPowerReadCompletedSeconds": 0.3302321,
+  "stopped": {
+    "end": 7221620157021,
+    "pid": 49112,
+    "clearSamples": 42,
+    "start": 7221313105261,
+    "seconds": 30.705176,
+    "stateSamples": 227
+  },
+  "observedProcessExitSecondsAfterLaunch": 107.7585892,
+  "exitCode": 0,
+  "forcedTermination": false,
+  "postExitPower": {
+    "utc": "2026-12-09T18:11:22.051667-03:00",
+    "completedUtc": "2026-12-09T18:11:22.0701634-03:00",
+    "startTick": 7221945969304,
+    "endTick": 7221946154153,
+    "observerPid": 28800,
+    "session": 8,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "postExitProcesses": [],
+  "originalSettingsMatch": true,
+  "readerClosedUtc": "2026-12-09T21:11:22.7807247+00:00",
+  "secondsFromLaunchRecordToReaderClosure": 108.807582,
+  "displayRequestsObserved": 0,
+  "totalCompletePowerQueries": 151
+}

@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "scope": "Keep Awake functional isolation only",
+  "ownerConfirmedManualStartFromExplorerTrayStopAndExit": true,
+  "publicationBaseline": "caa3b96b34eb055336bc6a46c0b339857a5fd824",
+  "releaseSource": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+  "pid": 25624,
+  "session": 4,
+  "creationTicks": 639319894201539739,
+  "standardUser": true,
+  "displayOn": false,
+  "readerPid": 9488,
+  "readerCoherent": true,
+  "systemAcquired": true,
+  "displayAbsent": true,
+  "activeSeconds": 5.4930227,
+  "stopCueSeconds": 0.4464715,
+  "sameLivePidStoppedSeconds": 31.5475551,
+  "postStateSamples": 493,
+  "maxPostStateGapSeconds": 0.079116,
+  "postPowerReads": 42,
+  "firstPostReadSeconds": 0.6564902,
+  "checkpoints": [
+    {
+      "targetSeconds": 2,
+      "actualSeconds": 2.1339787,
+      "startUtc": "2026-12-04T10:57:18.1738564-03:00",
+      "ownSystem": 0,
+      "ownDisplay": 0
+    },
+    {
+      "targetSeconds": 5,
+      "actualSeconds": 5.0944902,
+      "startUtc": "2026-12-04T10:57:21.1344273-03:00",
+      "ownSystem": 0,
+      "ownDisplay": 0
+    },
+    {
+      "targetSeconds": 10,
+      "actualSeconds": 10.2478704,
+      "startUtc": "2026-12-04T10:57:26.2880541-03:00",
+      "ownSystem": 0,
+      "ownDisplay": 0
+    },
+    {
+      "targetSeconds": 30,
+      "actualSeconds": 30.161512,
+      "startUtc": "2026-12-04T10:57:46.2007884-03:00",
+      "ownSystem": 0,
+      "ownDisplay": 0
+    }
+  ],
+  "stopwatchFrequency": 10000000,
+  "visibilityChanges": [
+    {
+      "utc": "2026-12-04T10:57:02.8441097-03:00",
+      "visible": true
+    },
+    {
+      "utc": "2026-12-04T10:57:03.7018259-03:00",
+      "visible": false
+    }
+  ],
+  "exitCode": 0,
+  "forced": false,
+  "emergencyClose": false,
+  "elapsedSeconds": 71.6231594,
+  "postExitOwnRequests": 0
+}

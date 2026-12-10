@@ -293,20 +293,24 @@ Keep these runs outside automated CI. The [API decision](../adr/ADR-004-native-w
 
 ## MJ-H03 review inventory
 
-| Review | Evidence to collect in H03 |
+| Review | Evidence and assigned milestone |
 | --- | --- |
 | REV-21 | H03.2 measured the presentation callback and UI dispatch in Stopped, managed Running and controlled transitions. [Performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) |
 | REV-23 | H03.2 observed successful default builds and reproduced the error signature with a known holder on a disposable copy. The original intermittent lock remains open. [Investigation](PERFORMANCE_RESOURCE_MATRIX.md#rev-23--original-incident-not-reproduced) |
 | REV-24 | Measure physical cursor displacement after a tray-initiated session under an eligible interval. [Prior tray result](../delivery/mj-h02-2/DELIVERY_REPORT.md#rev-24--physical-cursor-displacement-during-tray-initiated-session-not-confirmed) |
 | KA-09 and KA-10 | Observe battery and AC behavior, then lock, Sleep and shutdown. Independently verify the effect of Keep Awake on automatic system suspension with controlled Windows power settings. |
 | MJ-06 and MJ-07 | Exercise multimonitor topology, mixed DPI and pointer configuration in motion tests. [Native matrix](NATIVE_VALIDATION_MATRIX.md) |
-| Windows logon | Observe the opt-in startup entry taking effect at Windows sign-in and verify the new process opens Stopped. [Startup ADR](../adr/ADR-012-windows-startup.md) |
-| Reliability, concurrency and security | Exercise contention, transitions, fault and release paths, and standard-user/session boundaries on a controlled host. |
+| Windows logon | In the H04 lab, observe the opt-in startup entry taking effect at Windows sign-in and verify the new process opens Stopped. [Startup ADR](../adr/ADR-012-windows-startup.md) |
+| Reliability, concurrency and security | H03 covers contention, transitions, fault and release paths, and D.1 standard-user same-account and same-session Restore. H04 D.2 covers live cross-account, cross-session, remote and offline boundaries. |
 | Soak and performance | Record 8- and 24-hour runs, CPU, working set, private bytes and resource counts, with the host and measurement method recorded. |
 
 Disruptive, native and long-running H03 campaigns require their own execution record and the applicable owner authorization.
 
-The [roadmap](../architecture/ROADMAP.md) assigns this inventory to H03.1 through H03.5. H03.1 covers managed reliability and fault injection, source review, and temporary same-account IPC. H03.2 owns responsiveness, profiling and REV-23. H03.3 owns native, hardware and separate Windows security checks, including running Release offline. H03.4 owns the soak runs. H03.5 closes the evidence and risks. [H03.1 verification matrix](RELIABILITY_SECURITY_MATRIX.md) · [H03 risk register](H03_RISK_REGISTER.md)
+The [roadmap](../architecture/ROADMAP.md) assigns this inventory across H03 and H04. H03.1 covers managed reliability and fault injection, source review, and temporary same-account IPC. H03.2 owns responsiveness, profiling and REV-23. H03.3 owns the remaining physical and disruptive scenarios and records the accepted D.1 scope. H03.4 owns the six remaining native profiling repetitions and the separate soak runs. H03.5 reviews H03 evidence and carries the open D.2 items into the H04 lab campaign before 1.0.0 approval. [H03.1 verification matrix](RELIABILITY_SECURITY_MATRIX.md) · [H03 risk register](H03_RISK_REGISTER.md)
+
+Run H03.3 against the isolated production Release with the authorized Windows operator. Its [execution protocol](H03_NATIVE_EXECUTION_PROTOCOL.md) defines per-block approvals, evidence and recovery. The [scenario matrix](H03_NATIVE_HARDWARE_MATRIX.md) keeps hardware and manual outcomes outside automatic CI and references the inherited evidence.
+
+Block B separated valid samples, visibility mismatches, verified Stop and verified Exit by process. PERF-05 completed all three repetitions. The approved B.2 functional result fulfills the prerequisite for further native scenarios while the historical PERF-06-2 cause remains unconfirmed. Block C groups REV-24 with MJ-06 and MJ-07. H03.4 needs two valid repetitions each for PERF-03, PERF-04 and PERF-06 in a separate approved short campaign. [Production evidence](../delivery/mj-h03-3/data/BLOCK_B_EVIDENCE.md) · [Block B.2 evidence](../delivery/mj-h03-3/data/BLOCK_B2_EVIDENCE.md)
 
 H03.2 uses an external sampler and a separate managed diagnostic host. The [measurement protocol](PERFORMANCE_MEASUREMENT_PROTOCOL.md) records the method, CPU normalization and bounded authorization for native active profiling. The [performance matrix](PERFORMANCE_RESOURCE_MATRIX.md) links the measured data. Local timing and resource observations remain outside the ordinary CI assertions.
 
