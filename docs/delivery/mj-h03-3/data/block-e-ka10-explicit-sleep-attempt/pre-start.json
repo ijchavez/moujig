@@ -1,0 +1,44 @@
+{
+  "options": {
+    "displayRetention": false,
+    "mode": "Keep Awake"
+  },
+  "handles": {
+    "button": 395808,
+    "window": 789064,
+    "mode": 854700,
+    "display": 395532,
+    "status": 1772118
+  },
+  "identity": {
+    "exe": "%LOCALAPPDATA%\\MouJigEvidence\\[run]\\release\\MouJig.exe",
+    "session": 2,
+    "pid": 27808,
+    "creationTicks": 639325054462429935,
+    "launchUtc": "2026-12-10T13:17:26.2379198+00:00",
+    "launchTick": 41978544022
+  },
+  "power": {
+    "utc": "2026-12-10T10:17:27.1533003-03:00",
+    "completedUtc": "2026-12-10T10:17:27.1704871-03:00",
+    "startTick": 41987667257,
+    "endTick": 41987835956,
+    "observerPid": 18964,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "state": {
+    "state": "Stopped",
+    "running": false,
+    "stopped": true,
+    "start": 41991680594,
+    "end": 41991720559,
+    "known": true,
+    "enabled": true,
+    "action": "Start session",
+    "pid": 27808
+  },
+  "observerHandlesVerified": true
+}

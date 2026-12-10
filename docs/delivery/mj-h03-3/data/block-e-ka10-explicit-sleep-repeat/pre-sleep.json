@@ -1,0 +1,142 @@
+{
+  "preflight": {
+    "labelHwnd": 330438,
+    "source": "178ae4428d2c3b97acd8d1e16073bcda7491a80e",
+    "confirmationHwnd": 395702,
+    "boot": "2026-12-09T23:12:35.5000000Z",
+    "observerPid": 36092,
+    "clock": "QueryUnbiasedInterruptTime",
+    "frequency": 10000000,
+    "bookmark": {
+      "recordId": 67033,
+      "utc": "2026-12-10T13:13:39.5849007Z"
+    },
+    "firstPower": {
+      "utc": "2026-12-10T10:21:10.8480002-03:00",
+      "completedUtc": "2026-12-10T10:21:10.8688719-03:00",
+      "startTick": 44224643640,
+      "endTick": 44224819405,
+      "observerPid": 32680,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    },
+    "standardUser": true,
+    "session": 2,
+    "baseline": {
+      "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+      "planSha256": "2EC9905E4BBD0273FCCBB1B3F70E2B98667DA6709507F97C714FD857421177AE",
+      "timers": {
+        "STANDBYIDLE": {
+          "acSeconds": 0,
+          "dcSeconds": 600
+        },
+        "VIDEOIDLE": {
+          "acSeconds": 0,
+          "dcSeconds": 180
+        }
+      },
+      "originalSettingsSha256": null,
+      "startupPresent": false,
+      "startupSha256": null,
+      "powerSource": "Online"
+    },
+    "listenerHwnd": 1575284,
+    "reviewedHead": "290a29cb6f79e9db7b17616da6c7676eecb747b2",
+    "panelHwnd": 787192,
+    "sleepCapabilities": [
+      "Los siguientes estados de suspensión están disponibles en este sistema:",
+      "    Modo de espera (S3)",
+      "    Hibernar",
+      "    Inicio rápido",
+      "",
+      "Los siguientes estados de suspensión no están disponibles en este sistema:",
+      "    Modo de espera (S1)",
+      "\tEl firmware del sistema no admite este estado de espera.",
+      "",
+      "    Modo de espera (S2)",
+      "\tEl firmware del sistema no admite este estado de espera.",
+      "",
+      "    Modo de espera (inactivo de baja energía S0)",
+      "\tEl firmware del sistema no admite este estado de espera.",
+      "",
+      "    Suspensión híbrida",
+      "\tEl hipervisor no admite este estado de espera.",
+      ""
+    ],
+    "recentPower": {
+      "utc": "2026-12-10T10:21:34.5914691-03:00",
+      "completedUtc": "2026-12-10T10:21:34.607314-03:00",
+      "startTick": 44462049270,
+      "endTick": 44462205769,
+      "observerPid": 32680,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    }
+  },
+  "checkpointAwake": 44933934796,
+  "startCue": 44652631851,
+  "power": {
+    "utc": "2026-12-10T10:22:21.6763016-03:00",
+    "completedUtc": "2026-12-10T10:22:21.6925045-03:00",
+    "startTick": 44932898130,
+    "endTick": 44933056149,
+    "observerPid": 32680,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": [
+      {
+        "expectedReason": true,
+        "category": "SYSTEM"
+      }
+    ]
+  },
+  "releaseHashes": [
+    "MouJig.Application.dll 000EFB91BCADB9FB840AB0ADA3887868D5DE923C4B2BA0158C2B1768BAF56AEA",
+    "MouJig.Application.pdb 80CF7BCAE519E4DC9019DF0B2075E4B70259B7BA99D591A0DC55907F7D326B64",
+    "MouJig.Core.dll 8C2924EB191371B36B791A377C0A04F58E7B1ECB4155880BFD57A0D5402581DB",
+    "MouJig.Core.pdb 7EB1CD5FFB59E81B594B458624AEE45278255336449B56C28537A368354A7796",
+    "MouJig.deps.json C98A34CEC9D0678F3320D0F8EAB15347CB1B5CCFD8B57EAE6A1E9B6B6E6F8B06",
+    "MouJig.dll B77BD867DBEAE94C60E574A150B089535A5FD68E23A990374D983D609C071F26",
+    "MouJig.exe 43D67E0F00B236FE6BDC078C5BCE994B3AAF729D96AE7D6E325BB89AD4B8977D",
+    "MouJig.Infrastructure.Windows.dll C9EDE360AA6289BEE2C1D0F7B47EAAE712D85A80401AE8EE91DB920D43FE0943",
+    "MouJig.Infrastructure.Windows.pdb 902573C0C857D47F6A469AAA6B20D68E7E5DEF1280961AC35E0B1BE07C2259FD",
+    "MouJig.pdb 72907D02AD3CF3E08746B89075C2AB1F9FA43AD20B1F1B5896F27B16D301C59E",
+    "MouJig.runtimeconfig.json 96BC2946DFF8790400D652EC7F8DE7BB043E954980D59470C112788B68A1FBD3"
+  ],
+  "handles": {
+    "window": 657836,
+    "mode": 264752,
+    "display": 133840,
+    "button": 330366,
+    "status": 854706
+  },
+  "running": {
+    "pid": 35084,
+    "start": 44933827404,
+    "end": 44933827404,
+    "stopped": false,
+    "enabled": true,
+    "running": true,
+    "state": "Running",
+    "known": true,
+    "action": "Stop session"
+  },
+  "utc": "2026-12-10T13:22:21.779653+00:00",
+  "identity": {
+    "launchTick": 44468908518,
+    "creationTicks": 639325056952822575,
+    "exe": "%LOCALAPPDATA%\\MouJigEvidence\\[run]\\release\\MouJig.exe",
+    "launchUtc": "2026-12-10T13:21:35.2748463+00:00",
+    "session": 2,
+    "pid": 35084
+  },
+  "options": {
+    "mode": "Keep Awake",
+    "displayRetention": false
+  }
+}

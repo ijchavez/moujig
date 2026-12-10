@@ -1,0 +1,63 @@
+{
+  "result": "INCONCLUSIVE",
+  "pid": 27808,
+  "consoleSession": 2,
+  "awakeClock": "QueryUnbiasedInterruptTime",
+  "awakeTicksPerSecond": 10000000,
+  "matchingReleaseFiles": 11,
+  "activations": 1,
+  "startCueToFirstRunningAwakeSeconds": 40.6571645,
+  "startCueToStoppedAwakeSeconds": 47.5853187,
+  "observedActiveUpperBoundAwakeSeconds": 7.0775585,
+  "exitCode": 0,
+  "postExitRequestRead": {
+    "utc": "2026-12-10T10:19:22.5528923-03:00",
+    "completedUtc": "2026-12-10T10:19:22.5718887-03:00",
+    "startTick": 43141659425,
+    "endTick": 43141852709,
+    "observerPid": 18964,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "release": {
+    "clearSecondsBetweenReadBoundaries": 30.0338154,
+    "first": {
+      "utc": "2026-12-10T10:18:15.5989121-03:00",
+      "completedUtc": "2026-12-10T10:18:15.6204678-03:00",
+      "startTick": 42472122190,
+      "endTick": 42472339647,
+      "observerPid": 18964,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    },
+    "last": {
+      "utc": "2026-12-10T10:18:45.6547374-03:00",
+      "completedUtc": "2026-12-10T10:18:45.6840645-03:00",
+      "startTick": 42772677801,
+      "endTick": 42772968862,
+      "observerPid": 18964,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    },
+    "stoppedStartedAt": 42467738866,
+    "completeClearReads": 42,
+    "stoppedSamples": 218,
+    "maximumBetweenReadGapSeconds": 0.7187759
+  },
+  "forcedTermination": false,
+  "originalSettingsMatch": true,
+  "residualProcesses": [],
+  "readerFinished": true,
+  "campaignWallSeconds": 118.125226,
+  "ownDisplayRequestsObserved": 0,
+  "reason": "The Start window elapsed before the single activation. The owner reported that the MouJig window was behind another window and the local panel was not visible to them.",
+  "completeSystemOnlyReadsDuringRunning": 10,
+  "sleepCues": 0,
+  "windowsTransitions": 0
+}

@@ -4,4 +4,4 @@
 
 The diagnostic launch reached Windows UAC in the physical console session. Windows returned `El usuario ha cancelado la operación` for the read-only reader elevation. There was no ready signal or complete request read on the staged path, so the isolated application launch was withheld. The normal closeout prerequisites for a live run were never reached. The process inventory was empty after UAC closed. [Preflight checks](block-e-ka10-explicit-sleep-preflight/verification.json)
 
-The authorized scenario remains `NOT_EXECUTED`. This preflight consumed zero MouJig launches, activations, Sleep commands and wake actions. The actual Release HWNDs still require verification in Stopped before Start. The elevation can be presented again after the owner confirms another prompt.
+The authorized scenario was `NOT_EXECUTED` at this preflight boundary. This preflight consumed zero MouJig launches, activations, Sleep commands and wake actions. The owner later confirmed a fresh elevation prompt. The later attempt and repeat have separate records. [First native attempt](BLOCK_E_KA10_EXPLICIT_SLEEP_ATTEMPT.md) · [Owner-authorized repeat](BLOCK_E_KA10_EXPLICIT_SLEEP_REPEAT.md)

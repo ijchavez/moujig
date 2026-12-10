@@ -1,0 +1,149 @@
+{
+  "result": "PASS",
+  "pid": 35084,
+  "consoleSession": 2,
+  "awakeClock": "QueryUnbiasedInterruptTime",
+  "awakeTicksPerSecond": 10000000,
+  "matchingReleaseFiles": 11,
+  "activations": 1,
+  "startCueToFirstRunningAwakeSeconds": 27.8410115,
+  "startCueToStoppedAwakeSeconds": 68.0014024,
+  "observedActiveUpperBoundAwakeSeconds": 40.2996221,
+  "exitCode": 0,
+  "postExitRequestRead": {
+    "utc": "2026-12-10T10:25:19.9747697-03:00",
+    "completedUtc": "2026-12-10T10:25:19.9938332-03:00",
+    "startTick": 46503386576,
+    "endTick": 46503581263,
+    "observerPid": 32680,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": []
+  },
+  "release": {
+    "clearSecondsBetweenReadBoundaries": 30.461185,
+    "first": {
+      "utc": "2026-12-10T10:23:23.552794-03:00",
+      "completedUtc": "2026-12-10T10:23:23.5650515-03:00",
+      "startTick": 45339167804,
+      "endTick": 45339287722,
+      "observerPid": 32680,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    },
+    "last": {
+      "utc": "2026-12-10T10:23:54.0258257-03:00",
+      "completedUtc": "2026-12-10T10:23:54.0372313-03:00",
+      "startTick": 45643899572,
+      "endTick": 45644014982,
+      "observerPid": 32680,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": []
+    },
+    "stoppedStartedAt": 45332645875,
+    "completeClearReads": 43,
+    "stoppedSamples": 221,
+    "maximumBetweenReadGapSeconds": 0.7258224
+  },
+  "forcedTermination": false,
+  "originalSettingsMatch": true,
+  "residualProcesses": [],
+  "readerFinished": true,
+  "campaignWallSeconds": 226.527257,
+  "ownDisplayRequestsObserved": 0,
+  "reviewStatus": "KA10_EXPLICIT_SLEEP_READY_FOR_OWNER_REVIEW",
+  "ownerConfirmedBothWindows": true,
+  "ownerWakeAttemptSeconds": "20–30",
+  "ownerUnlocked": true,
+  "preSleepCheckpoint": {
+    "awakeTick": 44933934796,
+    "power": {
+      "utc": "2026-12-10T10:22:21.6763016-03:00",
+      "completedUtc": "2026-12-10T10:22:21.6925045-03:00",
+      "startTick": 44932898130,
+      "endTick": 44933056149,
+      "observerPid": 32680,
+      "session": 2,
+      "exitCode": 0,
+      "parsed": true,
+      "requests": [
+        {
+          "expectedReason": true,
+          "category": "SYSTEM"
+        }
+      ]
+    }
+  },
+  "lastCompleteReadBeforeSuspend": {
+    "utc": "2026-12-10T13:22:31.1823118+00:00",
+    "completedUtc": "2026-12-10T13:22:31.2077465+00:00",
+    "startTick": 45027958050,
+    "endTick": 45028212796,
+    "observerPid": 32680,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": [
+      {
+        "expectedReason": true,
+        "category": "SYSTEM"
+      }
+    ]
+  },
+  "lastCompleteReadToSuspendAwakeSeconds": 1.4251823,
+  "preSuspendSystemOnlyReads": 14,
+  "localSuspend": {
+    "Kind": "Suspend",
+    "ObserverPid": 36092,
+    "Tick": 45042464619,
+    "Utc": "2026-12-10T13:22:32.6335384+00:00"
+  },
+  "localResume": {
+    "Kind": "ResumeAutomatic",
+    "ObserverPid": 36092,
+    "Tick": 45092313035,
+    "Utc": "2026-12-10T13:23:00.7115804+00:00"
+  },
+  "windowsSleepRecordId": 67036,
+  "windowsResumeRecordId": 67042,
+  "windowsClockAdjustmentRecordId": 67043,
+  "windowsPowerTroubleshooterRecordId": 67058,
+  "clockCorrectionMilliseconds": 23088,
+  "windowsReportedTransitionSeconds": 29.272015,
+  "sleepCueToWindowsWakeUpperBoundWallSeconds": 38.914133,
+  "firstPostResumeState": {
+    "pid": 35084,
+    "start": 45104892551,
+    "end": 45105029620,
+    "stopped": false,
+    "enabled": true,
+    "running": true,
+    "state": "Running",
+    "known": true,
+    "action": "Stop session"
+  },
+  "firstPostResumePower": {
+    "utc": "2026-12-10T10:23:02.298534-03:00",
+    "completedUtc": "2026-12-10T10:23:02.4059-03:00",
+    "startTick": 45108232495,
+    "endTick": 45109306923,
+    "observerPid": 32680,
+    "session": 2,
+    "exitCode": 0,
+    "parsed": true,
+    "requests": [
+      {
+        "expectedReason": true,
+        "category": "SYSTEM"
+      }
+    ]
+  },
+  "firstPostResumeStateAwakeSeconds": 1.2716585,
+  "firstPostResumePowerAwakeSeconds": 1.6993888,
+  "postResumeStopCueAwakeSeconds": 2.0195489
+}
